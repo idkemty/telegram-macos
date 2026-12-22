@@ -51,6 +51,9 @@ component EditorChecklistBorder(path) {
 component EditorListMarkerText(text, font) {
     Text(text).font(font).color(.text)
 }
+component EditorPlaceholderText(text, font, code = false) {
+    Text(text).font(font).color(code ? .editorCodePlaceholder : .editorPlaceholder)
+}
 component EditableQuoteMark(name) {
     Image(name).foreground(.quoteMain)
 }

@@ -29,7 +29,7 @@ final class DocumentInkTests: XCTestCase {
             canvas.layoutSubtreeIfNeeded()
             let size = canvas.bounds.size
             let px = try renderRGBA(size: size, dark: dark) {
-                for ink in [canvas.decorationsBelow, canvas.decorationsAbove] { ink.draw(in: $0, dirtyRect: CGRect(origin: .zero, size: size), flipped: true) }
+                for ink in [canvas.decorationsBelow, canvas.decorationsAbove] { _ = ink.paint.draw(in: $0, dirtyRect: CGRect(origin: .zero, size: size), flipped: true) }
             }
             let frames = canvas.boxes.map(\.frame)
             func alpha(_ index: Int, _ x: CGFloat) -> UInt8 { px(Int(frames[index].minX + x), Int(frames[index].midY))[3] }
@@ -46,13 +46,13 @@ final class DocumentInkTests: XCTestCase {
 
     func test_tableFrameAndHandleInk() throws {
         func tablePx(border: CGFloat, dark: Bool = false) throws -> (Int, Int) -> [UInt8] {
-            let g = DocumentTableFrameInk.Geometry(
-                width: 3 * border + 200, height: 3 * border + 60, border: border, headerHeight: 2 * border + 30,
-                cells: [.init(rect: CGRect(x: 100 + 2 * border, y: 30 + 2 * border, width: 100, height: 30), color: RGBAColor(red: 0, green: 0, blue: 1))],
-                verticals: border > 0 ? [100 + border] : [], horizontals: border > 0 ? [30 + border] : [], dark: dark)
-            let p = DocumentTableFrameInk().paint(g)
-            return try renderRGBA(size: CGSize(width: 220, height: 80), dark: dark) {
-                _ = LoomContextPaint.group([p.under, p.over]).draw(in: $0, dirtyRect: CGRect(x: 0, y: 0, width: 220, height: 80), flipped: true)
+            var facts = DocumentTableFrame(border: border, columns: [100, 100], rows: [30, 30], cells: [.init(row: 1, column: 1, color: "#0000FFFF")])
+            let size = CGSize(width: 220, height: 80), theme = dark ? LoomTheme.dark : LoomTheme.light
+            let under = DocumentInk<DocumentTableFrame>().prepare(facts, size: size, theme: theme)
+            facts.over = true
+            let over = DocumentInk<DocumentTableFrame>().prepare(facts, size: size, theme: theme)
+            return try renderRGBA(size: size, dark: dark) {
+                _ = LoomContextPaint.group([under, over]).draw(in: $0, dirtyRect: CGRect(origin: .zero, size: size), flipped: true)
             }
         }
         let light = try tablePx(border: 1)
@@ -65,17 +65,21 @@ final class DocumentInkTests: XCTestCase {
         XCTAssertEqual(borderless(150, 50), [0, 0, 255, 255])
         XCTAssertEqual(borderless(99, 50), [0, 0, 0, 0])
 
-        let accent = CGColor(srgbRed: 0, green: 0, blue: 1, alpha: 1), dot = CGColor(srgbRed: 1, green: 0, blue: 0, alpha: 1), activeDot = CGColor(srgbRed: 0, green: 1, blue: 0, alpha: 1)
-        func handlePx(_ handles: [DocumentTableHandleInk.Handle]) throws -> (Int, Int) -> [UInt8] {
-            let ink = DocumentTableHandleInk()
-            ink.prepare(handles, size: CGSize(width: 40, height: 40), accent: accent, dot: dot, activeDot: activeDot)
-            return try renderRGBA(size: CGSize(width: 40, height: 40)) { _ = ink.paint.draw(in: $0, dirtyRect: CGRect(x: 0, y: 0, width: 40, height: 40), flipped: true) }
+        var theme = LoomTheme.light
+        theme.colors["editorTableSelection"] = CGColor(srgbRed: 0, green: 0, blue: 1, alpha: 1)
+        theme.colors["editorTableHandleDot"] = CGColor(srgbRed: 1, green: 0, blue: 0, alpha: 1)
+        theme.colors["editorTableHandleDotActive"] = CGColor(srgbRed: 0, green: 1, blue: 0, alpha: 1)
+        func handlePx(_ selection: String) throws -> (Int, Int) -> [UInt8] {
+            let size = CGSize(width: 80, height: 80)
+            let facts = DocumentTableControls(table: .init(x: 30, y: 10, border: 0, radius: 8, columns: [40], rows: [40]), rows: .init(0...0),
+                                              columns: .init(0...0), selection: selection, controls: true)
+            let paint = DocumentInk<DocumentTableControls>().prepare(facts, size: size, theme: theme)
+            return try renderRGBA(size: size) { _ = paint.draw(in: $0, dirtyRect: CGRect(origin: .zero, size: size), flipped: true) }
         }
-        let rowH = try handlePx([.init(rect: CGRect(x: 0, y: 0, width: 17, height: 40), active: true, column: false)])
-        XCTAssertTrue((rowH(15, 1), rowH(0, 0), rowH(8, 20)) == ([0, 0, 255, 255], [0, 0, 0, 0], [0, 255, 0, 255]))
-        let colH = try handlePx([.init(rect: CGRect(x: 0, y: 0, width: 40, height: 17), active: true, column: true)])
-        XCTAssertTrue((colH(1, 1), colH(0, 16), colH(13, 8)) == ([0, 0, 255, 255], [0, 0, 0, 0], [0, 255, 0, 255]))
-        let idleH = try handlePx([.init(rect: CGRect(x: 0, y: 0, width: 17, height: 40), active: false, column: false)])
-        XCTAssertTrue((idleH(15, 1), idleH(8, 20)) == ([0, 0, 0, 0], [255, 0, 0, 255]))
+        let rows = try handlePx("rows"), columns = try handlePx("columns"), idle = try handlePx("none")
+        XCTAssertTrue((rows(16, 11), rows(1, 10), rows(9, 30)) == ([0, 0, 255, 255], [0, 0, 0, 0], [0, 255, 0, 255]))
+        XCTAssertTrue((columns(31, 51), columns(30, 66), columns(43, 58)) == ([0, 0, 255, 255], [0, 0, 0, 0], [0, 255, 0, 255]))
+        XCTAssertTrue((idle(16, 11), idle(9, 30), idle(50, 10)) == ([0, 0, 0, 0], [255, 0, 0, 255], [0, 0, 0, 0]))
+        XCTAssertEqual(rows(50, 9), [0, 0, 255, 255])
     }
 }

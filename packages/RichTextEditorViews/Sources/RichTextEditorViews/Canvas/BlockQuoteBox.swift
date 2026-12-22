@@ -1,22 +1,19 @@
-import AppKit
+import CoreGraphics
+import Foundation
 import LoomUI
 import RichTextEditorCore
 
 @available(macOS 12, *)
 final class BlockQuoteBox {
-    static let maxPreviewLines: Int = 3
     static let expandGlyphSize: CGFloat = 16
     static let expandGlyphGap: CGFloat = 6
-    static let leadingInset: CGFloat = 16
-    static let trailingInset: CGFloat = 8
+    static let leadingInset = BlockMetrics.shared["quoteLeading"]
+    static let trailingInset = BlockMetrics.shared["quoteTrailing"]
 
     static func previewAttributes(mapper: AttributedStringMapper) -> [NSAttributedString.Key: Any] {
-        let base = mapper.styleSheet.paragraphStyle(for: .body, attributes: .default)
-        let ps = (base.mutableCopy() as! NSMutableParagraphStyle)
-        ps.lineBreakMode = .byTruncatingTail
-        return [.font: mapper.styleSheet.font(for: .body, attributes: .plain),
-                .foregroundColor: mapper.appearance.defaultForeground,
-                .paragraphStyle: ps]
+        [.font: mapper.styleSheet.font(for: .body, attributes: .plain),
+         .foregroundColor: mapper.appearance.defaultForeground,
+         .paragraphStyle: mapper.styleSheet.paragraphStyle(for: .body, attributes: .default, truncates: true)]
     }
 
     let id: BlockID
@@ -41,8 +38,7 @@ final class BlockQuoteBox {
         let childMapper = mapper.quoteChildrenVariant()
         let stack = BlockStack(boxes: blockQuote.children.compactMap {
             makeBox(for: $0, mapper: childMapper, width: inner)
-        })
-        stack.verticalInsetBase = 0
+        }, nested: true)
         self.children = stack
 
         if blockQuote.collapsed {
@@ -74,7 +70,7 @@ final class BlockQuoteBox {
     }
     private var previewHeight: CGFloat {
         guard let layout = previewLayout else { return 0 }
-        return min(layout.boundingHeight, lineHeight * CGFloat(BlockQuoteBox.maxPreviewLines))
+        return min(layout.boundingHeight, lineHeight * BlockMetrics.shared["quoteLines"])
     }
 
     private struct ChildBlockKey: Equatable {

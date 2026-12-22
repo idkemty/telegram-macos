@@ -43,11 +43,10 @@ final class CanvasChecklistTests: AppKitTestCase {
         let (v, _) = seeded()
         v.setCaret(global: v.boxes[0].textStart + 2)
         v.setList(.checklist)
-        let um = UndoManager(); um.groupsByEvent = false; v.undoManagerOverride = um
         let box = v.boxes[0] as! BlockBox
         XCTAssertEqual(box.listMembership?.checked, false)
 
-        um.beginUndoGrouping(); v.toggleChecklist(box); um.endUndoGrouping()
+        let um = withUndo(v) { v.toggleChecklist(box) }
         XCTAssertEqual((v.boxes[0] as? BlockBox)?.listMembership?.checked, true, "toggle checks it")
 
         um.undo()

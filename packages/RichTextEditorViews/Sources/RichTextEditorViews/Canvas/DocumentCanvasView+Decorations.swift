@@ -1,93 +1,158 @@
 import AppKit
 import LoomCore
+import LoomTelegram
 import LoomUI
 import RichTextEditorCore
 
 @available(macOS 12, *)
-extension DocumentCanvasSession {
-    static let decorationDocument = RichEditorLoom.requiredDocument("rich.editor.block-decorations")
+struct DocumentDecorations: DocumentFacts {
+    static let document = RichEditorLoom.requiredDocument("rich.editor.block-decorations")
 
-    struct Decorations {
-        var below: [Value] = []
-        var above: [Value] = []
-        var size = CGSize.zero
-        var colors: [String: CGColor] = [:]
-        var fonts: [String: NSFont] = [:]
-        var dark = false
+    struct Block: Encodable, Equatable {
+        let id: String
+        let kind: String
+        let frame: DocumentFrame
+        var clip: DocumentFrame?
+        var quote: Quote?
+        var pullQuote: PullQuote?
+        var marker: Marker?
+    }
+
+    struct Quote: Encodable, Equatable {
+        let collapsed: Bool
+        let content: CGFloat
+        let line: CGFloat
+    }
+
+    struct PullQuote: Encodable, Equatable {
+        let height: CGFloat
+        let content: CGFloat
+    }
+
+    struct Marker: Encodable, Equatable {
+        let kind: String
+        let level: Int
+        let ordinal: Int
+        let checked: Bool
+        let font: String
+        let inset: CGFloat
+        let baseline: CGFloat?
+        let multiple: CGFloat
+        let ascent: CGFloat
+        let descent: CGFloat
+        let cap: CGFloat
+        let step: CGFloat
+        let box: CGFloat
+    }
+
+    struct Hint: Encodable, Equatable {
+        let text: String
+        let font: String
+        let x: CGFloat
+        let y: CGFloat
+        var length = 0
+        var ownerLength: Int?
+        var clip: DocumentFrame?
+    }
+
+    var over = false
+    var dark = false
+    var blocks: [Block] = []
+    var hints: [Hint] = []
+}
+
+@available(macOS 12, *)
+extension DocumentCanvasSession {
+    func refreshDocumentTheme() {
+        let codeAccent = editorAppearance.codeAccent ?? editorAppearance.linkColor
+        let colors: [String: NSColor] = [
+            "editorBlockAccent": codeAccent, "editorBlockBody": codeAccent.withAlphaComponent(1),
+            "accent": editorAppearance.linkColor, "text": .labelColor, "separator": .secondaryLabelColor.withAlphaComponent(1),
+            "systemBlue": .systemBlue, "editorTableSelection": .systemBlue,
+            "editorTableHandleDot": .secondaryLabelColor, "editorTableHandleDotActive": .textBackgroundColor,
+            "editorCaret": editorAppearance.caretColor, "editorMarkedText": editorAppearance.defaultForeground,
+            "editorPlaceholder": .placeholderTextColor,
+            "editorCodePlaceholder": editorAppearance.codeLanguagePlaceholder ?? .placeholderTextColor
+        ]
+        documentTheme = editorAppearance.isDark ? .dark : .light
+        documentTheme.colors.merge(colors.mapValues(\.cgColor)) { $1 }
     }
 
     func prepareDecorations(in viewport: CGRect) {
-        let codeAccent = mapper.appearance.codeAccent ?? mapper.appearance.linkColor
-        var next = Decorations(size: bounds.size, colors: [
-            "editorBlockAccent": codeAccent.cgColor, "editorBlockBody": codeAccent.withAlphaComponent(1).cgColor,
-            "accent": editorAppearance.linkColor.cgColor, "text": NSColor.labelColor.cgColor,
-            "separator": NSColor.secondaryLabelColor.withAlphaComponent(1).cgColor, "systemBlue": NSColor.systemBlue.cgColor
-        ], dark: mapper.appearance.isDark)
+        var below = DocumentDecorations(dark: mapper.appearance.isDark), above = below, fonts: [String: NSFont] = [:]
+        above.over = true
         decoratedBoxes = []
-        func add(_ box: CanvasBlock, _ kind: String, _ facts: [String: Value] = [:]) {
-            let block = Value.record(facts.merging(Self.record(box.frame)) { $1 }
-                .merging(["id": .string(Self.id(box)), "kind": .string(kind)]) { $1 })
-            if kind != "marker" { next.below.append(block) }
-            guard kind == "marker" || kind == "quote" else { return }
-            next.above.append(block)
-            decoratedBoxes.append(box)
+        func block(_ box: CanvasBlock, _ kind: String) -> DocumentDecorations.Block {
+            .init(id: Self.id(box), kind: kind, frame: DocumentFrame(box.frame))
+        }
+        func addPullQuote(_ box: PullQuoteBox, clip: CGRect? = nil) {
+            fonts["author"] = box.authorFont
+            let rect = box.authorHintRect
+            above.hints.append(.init(text: quoteAuthorPlaceholderText, font: "author", x: rect.minX + max(0, rect.width - box.authorHintWidth) / 2,
+                                     y: rect.minY, length: box.authorLength, ownerLength: box.textLength,
+                                     clip: DocumentFrame(clip?.intersection(rect) ?? rect)))
         }
         func collect(_ box: CanvasBlock, clip: CGRect?) {
+            let clipFrame = clip.map(DocumentFrame.init)
             if let quote = box as? BlockQuoteBox {
-                add(quote, "quote", ["collapsed": .bool(quote.collapsed), "content": .double(quote.children.contentHeight),
-                                     "line": .double(quote.lineHeight), "clip": clip.map { .record(Self.record($0)) } ?? .null])
+                var next = block(quote, "quote")
+                next.clip = clipFrame
+                next.quote = .init(collapsed: quote.collapsed, content: quote.children.contentHeight, line: quote.lineHeight)
+                below.blocks.append(next)
+                above.blocks.append(next)
+                decoratedBoxes.append(quote)
                 if !quote.collapsed { quote.children.boxes.forEach { collect($0, clip: clip) } }
-            } else if box is CodeBlockBox {
-                add(box, "code")
+            } else if let code = box as? CodeBlockBox {
+                below.blocks.append(block(code, "code"))
+                fonts["language"] = CodeBlockBox.languageFont
+                let origin = code.languageOrigin
+                above.hints.append(.init(text: editorLocalized("RichTextEditor.Placeholder.CodeLanguage", "Language"), font: "language",
+                                         x: origin.x, y: origin.y, length: code.languageLength, clip: clipFrame))
             } else if let table = box as? TableBlockBox {
                 let clip = clip ?? table.visibleRect
                 table.cells.joined().flatMap(\.boxes).forEach { collect($0, clip: clip) }
+            } else if let quote = box as? PullQuoteBox {
+                addPullQuote(quote, clip: clip)
             }
         }
         let visible = root.visibleRange(in: viewport)
         let ordinals = listOrdinals(before: visible.upperBound)
         for index in visible {
             if let quote = boxes[index] as? PullQuoteBox {
-                add(quote, "pullQuote", ["quoteHeight": .double(quote.quoteOnlyHeight), "content": .double(quote.pillContentWidth),
-                                         "padding": .double(PullQuoteBox.horizontalPadding)])
+                var next = block(quote, "pullQuote")
+                next.pullQuote = .init(height: quote.quoteOnlyHeight, content: quote.pillContentWidth)
+                below.blocks.append(next)
+                addPullQuote(quote)
             } else if let paragraph = boxes[index] as? BlockBox {
                 guard let list = paragraph.listMembership else { continue }
                 let font = mapper.styleSheet.font(for: paragraph.style, attributes: .plain), name = "marker-\(paragraph.style.rawValue)"
-                next.fonts[name] = font
-                add(paragraph, "marker", [
-                    "marker": .string(list.marker.rawValue), "level": .int(list.level), "ordinal": .int(ordinals[index]),
-                    "checked": .bool(list.checked == true), "font": .string(name), "inset": .double(paragraph.topInset),
-                    "baseline": paragraph.layout.firstLineBaselineFromTop.map { .double($0) } ?? .null,
-                    "multiple": .double(paragraph.lineHeightMultiple), "ascent": .double(font.ascender),
-                    "descent": .double(font.descender), "cap": .double(font.capHeight),
-                    "step": .double(StyleSheet.listIndentStep), "box": .double(StyleSheet.checkboxSize)
-                ])
+                fonts[name] = font
+                var next = block(paragraph, "marker")
+                next.marker = .init(kind: list.marker.rawValue, level: list.level, ordinal: ordinals[index], checked: list.checked == true,
+                                    font: name, inset: paragraph.topInset, baseline: paragraph.layout.firstLineBaselineFromTop,
+                                    multiple: paragraph.lineHeightMultiple, ascent: font.ascender, descent: font.descender,
+                                    cap: font.capHeight, step: StyleSheet.listIndentStep, box: StyleSheet.checkboxSize)
+                above.blocks.append(next)
+                decoratedBoxes.append(paragraph)
             } else {
                 collect(boxes[index], clip: nil)
             }
         }
-        let previous = decorations
-        decorations = next
-        var theme = next.dark ? LoomTheme.dark : LoomTheme.light
-        theme.colors.merge(next.colors) { $1 }
-        func prepare(_ ink: LoomContextInk, _ part: KeyPath<Decorations, [Value]>, over: Bool) {
-            guard next[keyPath: part] != previous[keyPath: part] || next.size != previous.size || next.colors != previous.colors
-                    || next.dark != previous.dark || over && next.fonts != previous.fonts else { return }
-            ink.prepare(state: ["blocks": .list(next[keyPath: part]), "over": .bool(over), "dark": .bool(next.dark)],
-                        size: next.size, theme: theme, fonts: over ? next.fonts : [:])
+        for draw in placeholderDraws(in: viewport) {
+            let name = "hint-\(draw.style.rawValue)"
+            fonts[name] = mapper.styleSheet.font(for: draw.style, attributes: .plain)
+            above.hints.append(.init(text: draw.text, font: name, x: draw.origin.x, y: draw.origin.y))
         }
-        prepare(decorationsBelow, \.below, over: false)
-        prepare(decorationsAbove, \.above, over: true)
+        var theme = documentTheme
+        theme.nativeFonts = fonts
+        decorationsBelow.prepare(below, size: bounds.size, theme: documentTheme)
+        decorationsAbove.prepare(above, size: bounds.size, theme: theme)
     }
 
     private static func id(_ box: CanvasBlock) -> String { String(UInt(bitPattern: ObjectIdentifier(box))) }
 
-    private static func record(_ rect: CGRect) -> [String: Value] {
-        ["x": .double(rect.minX), "y": .double(rect.minY), "width": .double(rect.width), "height": .double(rect.height)]
-    }
-
     func decorationFrame(_ part: String, of box: CanvasBlock) -> CGRect? {
-        decorationsAbove.geometry(of: "\(part)-\(Self.id(box))")?.frame
+        decorationsAbove.frame(of: "\(part)-\(Self.id(box))")
     }
 
     private func decorationHits(at point: CGPoint) -> [CanvasBlock] {
@@ -107,71 +172,48 @@ extension DocumentCanvasSession {
 }
 
 @available(macOS 12, *)
-private enum DocumentPlaceholderPresentation {
-    private static let document = RichEditorLoom.document("rich.editor.placeholder")
-
-    private static var runtime: LoomRuntime? {
-        let storage = Thread.current.threadDictionary
-        let key = "RichTextEditor.placeholder"
-        if let runtime = storage[key] as? LoomRuntime { return runtime }
-        guard let document else { return nil }
-        let runtime = LoomRuntime(document: document, trust: .app)
-        storage[key] = runtime
-        return runtime
+extension DocumentCanvasSession {
+    private struct PlaceholderFacts: LoomEncodableRecord {
+        let kind: String
+        var style: String?
+        let length: Int
+        var list: String?
+        var firstLineIndent: Double?
+        var start: Int?
+        let x: CGFloat
+        let y: CGFloat
+        let insetY: CGFloat
+        var mediaHeight: CGFloat?
+        var gap: CGFloat?
     }
 
-    static func plan(for boxes: ArraySlice<CanvasBlock>, anchor: Int, head: Int, styleSheet: StyleSheet) -> [DocumentCanvasSession.PlaceholderDraw] {
-        guard let runtime else { return [] }
-        let facts = boxes.compactMap(Self.facts)
-        guard runtime.handle("plan", [.list(facts), .int(anchor), .int(head)]),
-              let output = runtime.value(of: "draws")?.asList else { return [] }
-        return output.compactMap { draw in
-            guard case let .record(fields) = draw,
-                  let font = fields["font"]?.asString.flatMap(ParagraphStyleName.init(rawValue:)),
+    struct PlaceholderDraw: LoomArgument {
+        let text: String
+        let origin: CGPoint
+        let style: ParagraphStyleName
+
+        init?(loomArgument value: Value) {
+            guard case let .record(fields) = value, let style = fields["font"]?.asString.flatMap(ParagraphStyleName.init(rawValue:)),
                   let key = fields["key"]?.asString, let fallback = fields["fallback"]?.asString,
                   let x = fields["x"]?.asFiniteDouble, let y = fields["y"]?.asFiniteDouble else { return nil }
-            return DocumentCanvasSession.PlaceholderDraw(text: editorLocalized(key, fallback), origin: CGPoint(x: x, y: y),
-                                                       font: styleSheet.font(for: font, attributes: .plain))
+            self.style = style
+            text = editorLocalized(key, fallback)
+            origin = CGPoint(x: x, y: y)
         }
     }
-
-    private static func facts(_ box: CanvasBlock) -> Value? {
-        let frame = box.frame
-        if let paragraph = box as? BlockBox {
-            return .record([
-                "kind": .string("paragraph"), "style": .string(paragraph.style.rawValue), "length": .int(paragraph.layout.length),
-                "list": paragraph.listMembership.map { .string($0.marker.rawValue) } ?? .null,
-                "firstLineIndent": .double(paragraph.paragraphAttributes.firstLineIndent), "start": .int(paragraph.textStart),
-                "x": .double(frame.minX), "y": .double(frame.minY), "insetY": .double(paragraph.topInset)
-            ])
-        }
-        if let media = box as? CaptionedMediaBlock {
-            return .record([
-                "kind": .string("caption"), "length": .int(media.caption.length), "x": .double(frame.minX), "y": .double(frame.minY),
-                "insetY": .double(type(of: media).verticalInset), "mediaHeight": .double(media.mediaAreaHeight), "gap": .double(type(of: media).captionGap)
-            ])
-        }
-        return nil
-    }
-}
-
-@available(macOS 12, *)
-extension DocumentCanvasSession {
-    struct PlaceholderDraw { let text: String; let origin: CGPoint; let font: NSFont }
 
     func placeholderDraws(in dirtyRect: NSRect? = nil) -> [PlaceholderDraw] {
-        let range = dirtyRect.map { root.visibleRange(in: $0) } ?? boxes.indices
-        return placeholderDraws(visible: range)
-    }
-
-    private func placeholderDraws(visible range: Range<Int>) -> [PlaceholderDraw] {
-        DocumentPlaceholderPresentation.plan(for: boxes[range], anchor: anchor, head: head, styleSheet: mapper.styleSheet)
-    }
-
-    func placeholderPaint(in viewport: CGRect) -> [LoomContextPaint] {
-        placeholderDraws(in: viewport).map { item in
-            let text = LoomCoreTextBackend.Label(item.text, font: item.font, color: .placeholderTextColor)
-            return .text(LoomContextText(text, at: item.origin))
+        let visible = dirtyRect.map { root.visibleRange(in: $0) } ?? boxes.indices
+        let facts = boxes[visible].compactMap { box -> PlaceholderFacts? in
+            if let paragraph = box as? BlockBox {
+                return .init(kind: "paragraph", style: paragraph.style.rawValue, length: paragraph.layout.length,
+                             list: paragraph.listMembership?.marker.rawValue, firstLineIndent: paragraph.paragraphAttributes.firstLineIndent,
+                             start: paragraph.textStart, x: box.frame.minX, y: box.frame.minY, insetY: paragraph.topInset)
+            }
+            guard let media = box as? CaptionedMediaBlock else { return nil }
+            return .init(kind: "caption", length: media.caption.length, x: box.frame.minX, y: box.frame.minY,
+                         insetY: type(of: media).verticalInset, mediaHeight: media.mediaAreaHeight, gap: type(of: media).captionGap)
         }
+        return RichEditorLoom.evaluate("rich.editor.placeholder", "plan", [facts, anchor, head], output: "draws") ?? []
     }
 }

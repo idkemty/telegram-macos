@@ -8923,6 +8923,13 @@
       "events": {}, "ids": [], "roles": [], "sizes": {},
       "sample": "text: \"1.\", font: 13"
     },
+    "EditorPlaceholderText": {
+      "family": "editor", "version": 1, "protected": false,
+      "summary": "The prompt of an empty paragraph, caption, quote author or code language in the rich editor; code uses the code language ink.",
+      "parameters": ["text", "font", "code = false"],
+      "events": {}, "ids": [], "roles": [], "sizes": {},
+      "sample": "text: \"Type something\", font: 13"
+    },
     "EditableQuoteMark": {
       "family": "editor", "version": 1, "protected": false,
       "summary": "The quote, expand or collapse mark in the corner of a quote block in the message field, in the quote ink.",

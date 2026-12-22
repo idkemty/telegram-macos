@@ -1,4 +1,6 @@
 import AppKit
+import LoomCore
+import LoomTelegram
 import RichTextEditorCore
 
 @available(macOS 12, *)
@@ -39,7 +41,24 @@ final class HostedSpoilerDust {
 
 @available(macOS 12, *)
 extension DocumentCanvasSession {
-    private static let spoilerRectInset: CGFloat = 1
+    private struct SpoilerRange: LoomEncodableRecord {
+        let start: Int
+        let end: Int
+    }
+
+    private struct SpoilerCoverage: LoomArgument {
+        let hidden: [Bool]
+        let selection: SpoilerSelection
+        let inset: CGFloat
+
+        init?(loomArgument value: Value) {
+            guard case let .record(fields) = value, let hidden = fields["hidden"].flatMap([Bool].init(loomArgument:)),
+                  let lower = fields["lower"]?.asInt, let upper = fields["upper"]?.asInt, lower <= upper else { return nil }
+            self.hidden = hidden
+            selection = fields["caret"]?.isTruthy == true ? .caret(lower...upper) : .range
+            inset = CGFloat(fields["inset"]?.asDouble ?? 0)
+        }
+    }
 
     func recomputeDocumentHasSpoilers() {
         spoilerSelection = nil
@@ -64,45 +83,33 @@ extension DocumentCanvasSession {
 
     func syncSpoilers() {
         guard documentHasSpoilers || hasHiddenSpoilers else { return }
-        var covers: [(key: SpoilerKey, canvasLineRects: [CGRect])] = []
-        let caret = head
-        let collapsed = anchor == caret
-        var lower = 0
-        var upper = documentSize
-        var hideChanged = false
-
-        func process(layout: BlockLayout, globalStart: Int, ref: TextNodeRef, canvasOrigin: CGPoint) {
+        var concealed: [(layout: BlockLayout, ref: TextNodeRef, origin: CGPoint, runs: [(range: NSRange, rects: [CGRect])])] = []
+        var ranges: [SpoilerRange] = []
+        root.forEachVisibleTextLayout { layout, start, ref, origin in
             guard layout.hasSpoilers || layout.hasSpoilerHidden else { return }
-            let runs = layout.spoilerRuns()
+            let runs = layout.spoilerRuns().map { ($0.range, $0.rects) }
+            concealed.append((layout, ref, origin, runs))
+            ranges += runs.map { SpoilerRange(start: start + $0.0.location, end: start + NSMaxRange($0.0)) }
+        }
+        let coverage: SpoilerCoverage? = RichEditorLoom.evaluate("rich.editor.spoiler-coverage", "cover",
+                                                                 [ranges, anchor, head, documentSize], output: "coverage")
+        let inset = coverage?.inset ?? 0
+        var covers: [(key: SpoilerKey, canvasLineRects: [CGRect])] = []
+        var hideChanged = false
+        var hidden = (coverage?.hidden ?? ranges.map { _ in true })[...]
+        for (layout, ref, origin, runs) in concealed {
+            let flags = hidden.prefix(runs.count)
+            hidden = hidden.dropFirst(runs.count)
             var local: [NSRange] = []
-            local.reserveCapacity(runs.count)
-            for (index, run) in runs.enumerated() {
-                let range = run.range
-                let start = globalStart + range.location
-                let end = start + range.length
-                if collapsed {
-                    if caret < start {
-                        upper = min(upper, start - 1)
-                    } else if caret > end {
-                        lower = max(lower, end + 1)
-                    } else {
-                        lower = max(lower, start)
-                        upper = min(upper, end)
-                        continue
-                    }
-                }
-                local.append(range)
-                let lines = run.rects.map {
-                    $0.offsetBy(dx: canvasOrigin.x, dy: canvasOrigin.y)
-                        .insetBy(dx: Self.spoilerRectInset, dy: Self.spoilerRectInset)
-                }
-                covers.append((SpoilerKey(ref: ref, runIndex: index), lines))
+            for ((index, run), isHidden) in zip(runs.enumerated(), flags) where isHidden {
+                local.append(run.range)
+                covers.append((SpoilerKey(ref: ref, runIndex: index), run.rects.map {
+                    $0.offsetBy(dx: origin.x, dy: origin.y).insetBy(dx: inset, dy: inset)
+                }))
             }
             if layout.setSpoilerHidden(local) { hideChanged = true }
         }
-
-        root.forEachVisibleTextLayout(process)
-        spoilerSelection = collapsed ? .caret(lower ... upper) : .range
+        spoilerSelection = coverage?.selection
         hasHiddenSpoilers = !covers.isEmpty
         reconcileSpoilerDust(covers)
         if hideChanged { needsDisplay = true }

@@ -5,55 +5,17 @@ import RichTextEditorCore
 
 @available(macOS 12, *)
 final class ListRenderingTests: XCTestCase {
-    private func paragraphStyle(_ block: ParagraphBlock) -> NSParagraphStyle? {
-        AttributedStringMapper().attributedString(for: block)
-            .attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle
-    }
-
-    func test_listParagraph_isIndented_plainIsNot() {
-        let listed = ParagraphBlock(id: BlockID("a"), list: ListMembership(marker: .bullet),
-                                    runs: [TextRun(text: "Item")])
-        let plain = ParagraphBlock(id: BlockID("b"), runs: [TextRun(text: "Item")])
-        XCTAssertGreaterThan(paragraphStyle(listed)?.firstLineHeadIndent ?? 0, 0)
-        XCTAssertEqual(paragraphStyle(plain)?.firstLineHeadIndent ?? -1, 0)
-    }
-
-    func test_deeperLevel_indentsMore() {
-        let l0 = ParagraphBlock(id: BlockID("a"), list: ListMembership(marker: .bullet, level: 0),
-                                runs: [TextRun(text: "A")])
-        let l1 = ParagraphBlock(id: BlockID("b"), list: ListMembership(marker: .bullet, level: 1),
-                                runs: [TextRun(text: "B")])
-        XCTAssertGreaterThan(paragraphStyle(l1)?.headIndent ?? 0, paragraphStyle(l0)?.headIndent ?? 0)
-    }
-
-    func test_markerToTextSpacing_isHalfTheIndentStep() {
-        let listed = ParagraphBlock(id: BlockID("a"), list: ListMembership(marker: .bullet, level: 0),
-                                    runs: [TextRun(text: "Item")])
-        XCTAssertEqual(paragraphStyle(listed)?.firstLineHeadIndent ?? -1, StyleSheet.listIndentStep / 2, accuracy: 0.5)
-        XCTAssertEqual(paragraphStyle(listed)?.headIndent ?? -1, StyleSheet.listIndentStep / 2, accuracy: 0.5)
-    }
-
-    func test_perLevelNestingIndent_isUnchanged() {
-        let l0 = ParagraphBlock(id: BlockID("a"), list: ListMembership(marker: .bullet, level: 0), runs: [TextRun(text: "A")])
-        let l1 = ParagraphBlock(id: BlockID("b"), list: ListMembership(marker: .bullet, level: 1), runs: [TextRun(text: "B")])
-        let step = (paragraphStyle(l1)?.headIndent ?? 0) - (paragraphStyle(l0)?.headIndent ?? 0)
-        XCTAssertEqual(step, StyleSheet.listIndentStep, accuracy: 0.5)
-    }
-
-    func test_orderedList_textInset_is4ptMoreThanBullet() {
-        let ordered = ParagraphBlock(id: BlockID("a"), list: ListMembership(marker: .ordered), runs: [TextRun(text: "x")])
-        let bullet  = ParagraphBlock(id: BlockID("b"), list: ListMembership(marker: .bullet),  runs: [TextRun(text: "x")])
-        let oi = paragraphStyle(ordered)?.firstLineHeadIndent ?? 0
-        let bi = paragraphStyle(bullet)?.firstLineHeadIndent ?? 0
-        XCTAssertEqual(StyleSheet.orderedListTextInset, 4, accuracy: 0.001)
-        XCTAssertEqual(oi - bi, StyleSheet.orderedListTextInset, accuracy: 0.5)
-    }
-
-    func test_orderedList_extraInset_appliesToHeadIndent_andIsFlatAcrossLevels() {
-        let o1 = ParagraphBlock(id: BlockID("a"), list: ListMembership(marker: .ordered, level: 1), runs: [TextRun(text: "x")])
-        let b1 = ParagraphBlock(id: BlockID("b"), list: ListMembership(marker: .bullet,  level: 1), runs: [TextRun(text: "x")])
-        XCTAssertEqual((paragraphStyle(o1)?.headIndent ?? 0) - (paragraphStyle(b1)?.headIndent ?? 0),
-                       StyleSheet.orderedListTextInset, accuracy: 0.5)
+    func test_listIndentsFollowTheMarkerAndLevel() throws {
+        let step = StyleSheet.listIndentStep, inset = StyleSheet.orderedListTextInset
+        XCTAssertEqual(inset, 4, accuracy: 0.001)
+        for (marker, level, expected) in [(nil, 0, 0), (.bullet, 0, step / 2), (.bullet, 1, step * 3 / 2), (.ordered, 0, step / 2 + inset),
+                                          (.ordered, 1, step * 3 / 2 + inset)] as [(ListMarker?, Int, CGFloat)] {
+            let block = ParagraphBlock(id: BlockID("a"), list: marker.map { ListMembership(marker: $0, level: level) }, runs: [TextRun(text: "Item")])
+            let text = AttributedStringMapper().attributedString(for: block)
+            let style = try XCTUnwrap(text.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle)
+            XCTAssertEqual(style.firstLineHeadIndent, expected, accuracy: 0.5)
+            XCTAssertEqual(style.headIndent, expected, accuracy: 0.5)
+        }
     }
 
     private func canvas(_ blocks: [ParagraphBlock]) -> DocumentCanvasSession {
@@ -111,10 +73,8 @@ final class ListRenderingTests: XCTestCase {
     func test_setListNil_clearsMembership_andUndoRestoresIt() {
         let v = canvas([ParagraphBlock(id: BlockID("a"), list: ListMembership(marker: .bullet),
                                        runs: [TextRun(text: "Item")])])
-        let um = UndoManager(); um.groupsByEvent = false
-        v.undoManagerOverride = um
         v.anchor = v.boxes[0].textStart + 1; v.head = v.anchor
-        um.beginUndoGrouping(); v.setList(nil); um.endUndoGrouping()
+        let um = withUndo(v) { v.setList(nil) }
         XCTAssertNil((v.boxes[0] as! BlockBox).listMembership)
         um.undo()
         XCTAssertEqual((v.boxes[0] as! BlockBox).listMembership?.marker, .bullet)
