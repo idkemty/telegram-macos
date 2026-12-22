@@ -1,9 +1,10 @@
 import AppKit
 import Darwin
+import DocumentMessages
 import DocumentRecords
 
 public enum DocumentFilePreview {
-    public static let maximumImageSide: CGFloat = 2048
+    public static let maximumImageSide = DocumentVectorRequest.maximumBoundedSide
     static let imageScale: CGFloat = 2
 
     public static func format(extension value: String, mimeType: String? = nil) -> String? {
@@ -119,7 +120,7 @@ extension DocumentClient {
     @discardableResult
     func renderBoundedImage(data: Data, bounds: CGSize, scale: CGFloat, completion: @escaping (DocumentPDFPage?) -> Void) -> DocumentCancellation {
         let input = DocumentFaviconInput(data: data, size: bounds, scale: scale, allowSVG: false)
-        guard input.isValid, bounds.width >= 1, bounds.height >= 1, bounds.width <= DocumentFilePreview.maximumImageSide, bounds.height <= DocumentFilePreview.maximumImageSide, let bytes = DocumentWire.encode(input) else {
+        guard DocumentVectorRequest(kind: .boundedImage, input: input) != nil, let bytes = DocumentWire.encode(input) else {
             let cancellation = DocumentCancellation()
             DispatchQueue.global(qos: .userInitiated).async { if !cancellation.isCancelled { completion(nil) } }
             return cancellation
