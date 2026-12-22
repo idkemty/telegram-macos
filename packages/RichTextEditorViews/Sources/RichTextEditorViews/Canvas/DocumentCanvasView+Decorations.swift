@@ -118,7 +118,7 @@ extension DocumentCanvasSession {
 
     func placeholderPaint(in viewport: CGRect) -> [LoomContextPaint] {
         placeholderDraws(in: viewport).map { item in
-            let text = LoomCoreTextBackend.Label(item.text, font: item.font, color: .placeholderTextColor)
+            let text = placeholderLabel(item.text, font: item.font)
             return .text(LoomContextText(text, at: item.origin))
         }
     }

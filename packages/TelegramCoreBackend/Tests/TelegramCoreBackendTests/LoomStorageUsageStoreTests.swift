@@ -26,6 +26,39 @@ final class LoomStorageUsageStoreTests: XCTestCase {
         XCTAssertEqual(snapshot.ignoreMsgIds, [first, unchecked])
     }
 
+    func testClearingSelectedChatsHidesOnlyThoseWithoutKeptFiles() {
+        let cleared = MessageId(peerId: PeerId(1), namespace: 0, id: 1)
+        let removed = MessageId(peerId: PeerId(2), namespace: 0, id: 1)
+        let kept = MessageId(peerId: removed.peerId, namespace: 0, id: 2)
+        var snapshot = LoomStorageUsageSession.Snapshot()
+        snapshot.editing = true
+        snapshot.selectedPeers = [cleared.peerId, removed.peerId]
+        snapshot.selectedMessages = [cleared, removed]
+
+        snapshot.clearSelection(removed: [cleared, removed], kept: [kept])
+
+        XCTAssertEqual(snapshot.ignorePeerIds, [cleared.peerId])
+        XCTAssertEqual(snapshot.ignoreMsgIds, [cleared, removed])
+        XCTAssertEqual(snapshot.selectedPeers, [])
+        XCTAssertEqual(snapshot.selectedMessages, [])
+        XCTAssertFalse(snapshot.editing)
+    }
+
+    func testClearingOneChatRemovesOnlyItsSelectionBeforeStatsReload() {
+        let first = MessageId(peerId: PeerId(1), namespace: 0, id: 1)
+        let another = MessageId(peerId: first.peerId, namespace: 0, id: 2)
+        let second = MessageId(peerId: PeerId(2), namespace: 0, id: 1)
+        var snapshot = LoomStorageUsageSession.Snapshot()
+        snapshot.selectedPeers = [first.peerId, second.peerId]
+        snapshot.selectedMessages = [first, another, second]
+
+        snapshot.clearPeer(first.peerId)
+
+        XCTAssertEqual(snapshot.selectedPeers, [second.peerId])
+        XCTAssertEqual(snapshot.selectedMessages, [second])
+        XCTAssertEqual(snapshot.ignorePeerIds, [first.peerId])
+    }
+
     func testClearingInOneScreenReloadsTheStatsOfEveryOpenScreen() {
         let store = LoomStorageUsageStore()
         var cacheSize = 600

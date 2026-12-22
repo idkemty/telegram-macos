@@ -5,12 +5,14 @@ import os
 import re
 import sys
 import time
+from collections import deque
 
 from lint_deps_manifest import Call, ManifestError, SList, evaluate
 
 HUBS = ("TelegramTheme", "TelegramContext", "Localization", "TelegramUtils", "InAppSettings", "InputDataUI", "SharedCore")
 FOUNDATION = ("ApiCredentials", "FoundationUtils", "PlatformMac", "PlatformServices", "Strings")
 UMBRELLAS = ("SharedCore",)
+STANDALONE = ("LoomTelegram",)
 SHARED_COMPONENTS = ("InputView", "InlineStickerLayer")
 ENGINE = ("Loom", "LoomTelegram")
 SHARE_EXTENSION_TARGETS = ("TelegramShare",)
@@ -31,6 +33,7 @@ RULES = {
     "hub_feature": "hub depends on a feature package",
     "foundation_ui": "foundation package depends on UI",
     "xpc_ui": "XPC client package depends on UI",
+    "lottie_isolation": "Lottie renderer linked into the app or share extension",
     "share_product": "*Share product used outside the share extension",
     "core_member": "SharedCore member declared directly",
     "duplicate": "duplicate declaration (a merge kept both sides)",
@@ -41,7 +44,7 @@ RULES = {
 BASELINED = ("unused", "undeclared", "screen_to_screen", "ui_to_ui", "hub_feature", "foundation_ui", "xpc_ui", "share_product", "core_member",
              "duplicate", "cycle", "small_package")
 
-IMPORT_PREFIX = re.compile(r"[ \t]*((?:@[A-Za-z_]+(?:\([^)\n]*\))?[ \t]+)*)(?:(?:public|internal|private|fileprivate|package|open)[ \t]+)?")
+IMPORT_PREFIX = re.compile(r"(?:[^\n;\"/]*;)*[ \t]*((?:@[A-Za-z_]+(?:\([^)\n]*\))?[ \t]+)*)(?:(?:public|internal|private|fileprivate|package|open)[ \t]+)?")
 IMPORT_MODULE = re.compile(r"[ \t]+(?:(?:typealias|struct|class|enum|protocol|let|var|func)[ \t]+)?([A-Za-z_][A-Za-z0-9_]*)")
 MANIFEST = re.compile(r"Package(?:@swift-[0-9.]+)?\.swift$")
 DIRECTIVE = re.compile(r"#(if|elseif|else|endif)\b([^\n]*)")
@@ -299,7 +302,7 @@ class Graph:
                         top[0] = False
                     else:
                         top[0] = None if top[2] and value is True else value
-                    top[1] = top[1] or top[0] is True
+                    top[1] = top[1] or value is True
                     top[2] = top[2] or value is None
                     top[3] = top[3] or "canImport" in condition
                 elif directive == "#else":
@@ -439,7 +442,9 @@ def swift_imports(text):
     i = text.find("import")
     while i >= 0:
         line = text.rfind("\n", 0, i) + 1
-        prefix = IMPORT_PREFIX.fullmatch(text, line, i)
+        prefix = IMPORT_PREFIX.fullmatch(text, text.rfind(";", line, i) + 1 or line, i)
+        if prefix and prefix.start() != line and not text.startswith("import", IMPORT_PREFIX.match(text, line).end()):
+            prefix = None
         if prefix:
             m = IMPORT_MODULE.match(text, i + 6)
             if m:
@@ -589,6 +594,17 @@ def shared_core_members(graph):
     return cached
 
 
+def packages_below(graph, name):
+    below, pending = set(), [graph.packages[name]] if name in graph.packages else []
+    while pending:
+        for ref in pending.pop().ref_elems:
+            other = graph.by_dir.get(ref["path"]) if ref["path"] else None
+            if other is not None and other.dir_name not in below:
+                below.add(other.dir_name)
+                pending.append(other)
+    return below
+
+
 def has_screens(package):
     cached = getattr(package, "_has_screens", None)
     if cached is None:
@@ -636,6 +652,33 @@ def xcode_product_links(root):
         if block:
             links[target] = sorted({products[i] for i in re.findall(r"([0-9A-F]{24})", block.group(1)) if i in products})
     return links
+
+
+def lottie_engine_path(graph, products):
+    pending = deque()
+    for product in products:
+        modules = {name for package in graph.packages.values() for name in package.products.get(product, ())}
+        for module in sorted(modules or {product}):
+            pending.append([product] if module == product else [product, module])
+    seen = set()
+    while pending:
+        path = pending.popleft()
+        module = path[-1]
+        if module == "TLottie":
+            return path
+        if module in seen:
+            continue
+        seen.add(module)
+        target = graph.targets.get(module)
+        if target is None:
+            continue
+        for setting in _elems_values(target.call.arg("linkerSettings")):
+            if isinstance(setting, Call) and setting.name == "linkedLibrary" and setting.arg(None) == "tlottie":
+                return path + ["libtlottie"]
+        for dep in target.dependencies:
+            for child in sorted(dep.modules):
+                pending.append(path + [child])
+    return None
 
 
 def analyze(root, fanout_limit=FANOUT_LIMIT):
@@ -706,6 +749,10 @@ def analyze(root, fanout_limit=FANOUT_LIMIT):
                 if edge_exempt(graph, package, kind, target, dep, other_kind):
                     exempt.setdefault(target.name, set()).add(dep.name)
     for target, products in xcode_product_links(graph.root).items():
+        if target == "Telegram" or target in SHARE_EXTENSION_TARGETS:
+            path = lottie_engine_path(graph, products)
+            if path:
+                add("lottie_isolation", target, path[-1], {"path": [target] + path})
         if target in SHARE_EXTENSION_TARGETS:
             continue
         for product in products:
@@ -774,7 +821,7 @@ def check_package_declarations(graph, package, members, add):
         for (kind, name, ref), count in sorted(seen.items(), key=lambda item: str(item[0])):
             if count > 1:
                 add("duplicate", target.name, name, {"package": package.rel})
-    if package.dir_name == "SharedCore" or package.dir_name in members:
+    if package.dir_name == "SharedCore" or package.dir_name in members or package.dir_name in STANDALONE or package.dir_name in packages_below(graph, "SharedCore"):
         return
     member_refs = {ref["name"] for ref in package.ref_elems if ref["path"] and graph.by_dir.get(ref["path"]) is not None
                    and graph.by_dir[ref["path"]].dir_name in members}
@@ -921,6 +968,7 @@ def evaluate_state(result, baseline, allow):
         exempt_pairs = allowed if rule == "unused" else ({pair for pair in allowed if pair[1] == SMALL_PACKAGE} if rule == "small_package" else set())
         new[rule] = sorted(current - known - exempt_pairs) if rule != "small_package" or rule in baseline else []
         stale[rule] = sorted(known - current)
+    new["lottie_isolation"] = sorted(flatten(found["lottie_isolation"]))
     current_edges = flatten(result["edges"])
     known_edges = flatten(baseline.get("edges", {}))
     exempt = flatten(result["exempt"])
@@ -967,6 +1015,8 @@ def describe(rule, source, item, result):
         return f"{where}: foundation target {source} depends on {item}, which pulls in UI"
     if rule == "xpc_ui":
         return f"{where}: XPC target {source} depends on {item}, which pulls in UI"
+    if rule == "lottie_isolation":
+        return f"{' -> '.join(detail['path'])}: link LottieRenderXPC here and keep the engine in LottieRenderService"
     if rule == "share_product":
         return f"{where}: {source} uses {item}; *Share products are for the share extension only"
     if rule == "core_member":

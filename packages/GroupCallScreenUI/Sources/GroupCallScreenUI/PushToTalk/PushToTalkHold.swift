@@ -15,9 +15,7 @@ struct PushToTalkHold {
         case ended(PushToTalkValue, isCancelled: Bool)
     }
 
-    private static let nothing = PushToTalkValue(keyCodes: [], otherMouse: [], modifierFlags: [], string: "")
-
-    private var held = Self.nothing
+    private var held = PushToTalkValue(keyCodes: [], otherMouse: [], modifierFlags: [], string: "")
     private var isActive = false
 
     var activeCount: Int {
@@ -59,8 +57,63 @@ struct PushToTalkHold {
 
     private func matches(_ binding: PushToTalkValue?) -> Bool {
         guard let binding else { return true }
-        return binding != Self.nothing && binding.keyCodes.allSatisfy(held.keyCodes.contains)
+        guard !binding.keyCodes.isEmpty || !binding.otherMouse.isEmpty || !binding.modifierFlags.isEmpty else { return false }
+        return binding.keyCodes.allSatisfy(held.keyCodes.contains)
             && binding.otherMouse.allSatisfy(held.otherMouse.contains)
-            && binding.modifierFlags.allSatisfy(held.modifierFlags.contains)
+            && matchesModifiers(binding.modifierFlags)
+    }
+
+    private func matchesModifiers(_ required: [PushToTalkValue.ModifierFlag]) -> Bool {
+        var recordedFlags: UInt = 0
+        var pressedFlags: UInt = 0
+        for modifier in required {
+            guard let pressed = held.modifierFlags.first(where: { $0.keyCode == modifier.keyCode }) else { return false }
+            recordedFlags |= modifier.flag
+            pressedFlags |= pressed.flag
+        }
+        return recordedFlags == pressedFlags
+    }
+}
+
+struct PushToTalkCoordinator {
+    private var activeSources: Set<Int> = []
+    private var sharesSpace = false
+
+    var isActive: Bool {
+        !activeSources.isEmpty
+    }
+
+    mutating func reset(sharesSpace: Bool = false) {
+        activeSources.removeAll()
+        self.sharesSpace = sharesSpace
+    }
+
+    mutating func shouldToggle(_ change: PushToTalkHold.Change, from source: Int) -> Bool {
+        switch change {
+        case .began:
+            activeSources.insert(source)
+            return false
+        case let .ended(_, isCancelled):
+            guard activeSources.remove(source) != nil, !isCancelled else { return false }
+            if sharesSpace { activeSources.removeAll() }
+            return true
+        }
+    }
+
+    mutating func apply(_ change: PushToTalkHold.Change, from source: Int) -> PushToTalkHold.Change? {
+        switch change {
+        case .began:
+            let wasIdle = activeSources.isEmpty
+            activeSources.insert(source)
+            return wasIdle ? .began : nil
+        case let .ended(value, isCancelled):
+            guard activeSources.remove(source) != nil else {
+                return nil
+            }
+            guard activeSources.isEmpty else {
+                return nil
+            }
+            return .ended(value, isCancelled: isCancelled)
+        }
     }
 }

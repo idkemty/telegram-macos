@@ -1,4 +1,4 @@
-import AppKit
+import AppKit; import PlatformServices
 import LoomCore
 import struct RichTextEditorCore.Document
 import LoomUI
@@ -357,7 +357,7 @@ final class DocumentCanvasSession {
             emojiWindowObservers = []
             observedEmojiWindow = target
             if let target {
-                emojiWindowObservers = [NSWindow.didBecomeKeyNotification, NSWindow.didResignKeyNotification, NSWindow.didResizeNotification].map { name in
+                emojiWindowObservers = [Platform.current.application.notification(.windowDidBecomeKey), Platform.current.application.notification(.windowDidResignKey), Platform.current.application.notification(.windowDidResize)].map { name in
                     center.addObserver(forName: name, object: target, queue: nil) { [weak self] _ in self?.cullEmojiLayers() }
                 }
             }

@@ -2,9 +2,17 @@
 
 import PackageDescription
 
+#if !os(macOS)
+let package = Package(name: "AvatarEditorUI", targets: [
+    .target(name: "AvatarEditorUI", path: "Sources/AvatarEditorUI/FrameSequence"),
+    .testTarget(name: "AvatarEditorUITests", dependencies: ["AvatarEditorUI"],
+                path: "Tests/AvatarEditorUITests/FrameSequence"),
+])
+#else
 let deps: [(String, String)] = [
     ("SharedCore", "../SharedCore"),
     ("InputDataUI", "../InputDataUI"),
+    ("LoomAppKit", "../LoomAppKit"),
     ("TelegramUtils", "../TelegramUtils"),
     ("TelegramTheme", "../TelegramTheme"),
     ("TelegramContext", "../TelegramContext"),
@@ -33,12 +41,6 @@ let package = Package(
             ] + deps.map { .product(name: $0.0, package: $0.0, condition: nil) },
             path: "Sources/AvatarEditorUI",
             exclude: ["Loom"], plugins: [.plugin(name: "LoomScreensPlugin", package: "LoomTelegram")]),
-        .testTarget(
-            name: "AvatarEditorUITests",
-            dependencies: [
-                "AvatarEditorUI",
-                .product(name: "SharedCore", package: "SharedCore"),
-                .product(name: "TelegramContext", package: "TelegramContext"),
-            ]),
     ]
 )
+#endif

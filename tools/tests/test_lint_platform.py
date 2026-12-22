@@ -1,4 +1,5 @@
 import contextlib
+import errno
 import importlib.machinery
 import importlib.util
 import io
@@ -10,6 +11,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 TOOLS = Path(__file__).resolve().parents[1]
@@ -74,6 +76,13 @@ class LintPlatformTests(unittest.TestCase):
         found = lint.counts_of(lint.scan(self.root))
         self.assertEqual(found, {"packages/Feature/Sources/Feature/Feature.swift":
                                  {"application": 2, "cursor": 1, "input": 1, "pasteboard": 1}})
+
+    def test_raw_string_ending_in_a_backslash_does_not_expose_service_names(self):
+        source = r'let path = #"NSWorkspace\"#' + '\n// NSPasteboard.general\nNSCursor.arrow.set()'
+        masked = lint.masked_source(source)
+        self.assertNotIn("NSWorkspace", masked)
+        self.assertNotIn("NSPasteboard", masked)
+        self.assertEqual(masked.splitlines()[2], "NSCursor.arrow.set()")
 
     def test_native_hosts_are_scanned_but_window_bindings_and_callback_types_are_allowed(self):
         path = "packages/LoomNative/Sources/LoomNative/Editor.swift"
@@ -162,6 +171,27 @@ let text = sender.draggingPasteboard.string(forType: .string)
         self.assertFalse(any(use["path"] == extra for use in filtered))
         self.assertFalse(any(use["path"] == feature for use in filtered))
 
+    @unittest.skipUnless(os.name == "nt", "Windows path casing")
+    def test_path_filter_uses_on_disk_casing_for_matches_and_ceilings(self):
+        feature = "packages/Feature/Sources/Feature/Feature.swift"
+        alias = feature.replace("Feature.swift", "feature.swift")
+        if not os.path.isfile(os.path.join(self.root, alias)):
+            self.skipTest("case-sensitive checkout")
+        subprocess.run(["git", "-C", self.root, "add", "--", feature], check=True)
+        self.assertEqual(self.run_lint("--update-baseline")[0], 0)
+        self.write(feature, FEATURE + "func beep() { NSSound.beep() }\n")
+        code, output = self.run_lint("--json")
+        self.assertEqual(code, 1)
+        full = json.loads(output)
+        platform = "packages/platformmac/Sources/PlatformMac/MacWorkspace.swift"
+        for paths in ([alias], [feature.replace("Feature/", "feature/")], [feature.upper(), alias, platform]):
+            with self.subTest(paths=paths):
+                result, output = self.run_lint("--json", "--paths", *paths)
+                self.assertEqual(result, code)
+                selected = json.loads(output)
+                for key in ("total", "ceiling", "new", "fixed"):
+                    self.assertEqual(selected[key], full[key])
+
     def test_path_filter_skips_other_windows_drives(self):
         feature = "packages/Feature/Sources/Feature/Feature.swift"
         paths = [r"Z:\Outside.swift", feature, r"\\server\share\Other.swift"]
@@ -169,6 +199,51 @@ let text = sender.draggingPasteboard.string(forType: .string)
             selected = lint.selected_paths(r"C:\repo", paths)
         self.assertEqual(selected, [feature])
         self.assertEqual(lint.scan(self.root, selected), lint.scan(self.root))
+
+    def test_path_filter_counts_only_selected_baseline_entries(self):
+        deleted = "packages/Feature/Sources/Feature/Deleted.swift"
+        added = "packages/Feature/Sources/Feature/Added.swift"
+        self.write(deleted, "let cursor = NSCursor.arrow\n")
+        self.assertEqual(self.run_lint("--update-baseline")[0], 0)
+        os.remove(os.path.join(self.root, deleted))
+        self.write(added, "let cursor = NSCursor.arrow\n")
+        code, output = self.run_lint("--json", "--paths", added, deleted, os.path.join(self.root, deleted))
+        result = json.loads(output)
+        self.assertEqual(code, 1)
+        self.assertEqual(result["ceiling"], 1)
+        self.assertEqual(result["fixed"], 1)
+        self.assertEqual([entry["path"] for entry in result["new"]], [added])
+
+    def test_path_filter_does_not_descend_into_a_replaced_file(self):
+        path = "packages/Feature/Sources/Feature/Feature.swift"
+        nested = path + "/Nested.swift"
+        subprocess.run(["git", "-C", self.root, "add", "--", path], check=True)
+        self.assertEqual(self.run_lint("--update-baseline")[0], 0)
+        os.remove(os.path.join(self.root, path))
+        self.write(nested, FEATURE)
+        self.assertEqual(lint.candidate_files(self.root), [nested])
+        self.assertEqual(lint.candidate_files(self.root, [path]), [])
+        self.assertEqual(lint.candidate_files(self.root, [path, nested]), [nested])
+        code, output = self.run_lint("--json", "--paths", path)
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(output)["fixed"], 5)
+
+    def test_repo_path_uses_on_disk_casing_when_windows_root_expands(self):
+        short_root = r"C:\Users\73B5~1\repo"
+        real_root = r"C:\Users\Example\repo"
+        expected = "packages/Feature/Sources/Feature/Feature.swift"
+        alias = short_root + r"\packages\feature\Sources\feature\feature.swift"
+
+        def fake_realpath(path):
+            if path == short_root:
+                return real_root
+            if path == alias:
+                return real_root + r"\packages\Feature\Sources\Feature\Feature.swift"
+            return path
+
+        fake_os = SimpleNamespace(name="nt", path=ntpath, sep=ntpath.sep)
+        with patch.object(lint, "os", fake_os), patch.object(ntpath, "realpath", side_effect=fake_realpath):
+            self.assertEqual(lint.repo_path(short_root, alias), expected)
 
     def test_path_filter_reads_only_the_selected_file(self):
         first = "packages/Feature/Sources/Feature/Feature.swift"
@@ -195,6 +270,62 @@ let text = sender.draggingPasteboard.string(forType: .string)
         self.assertEqual(sorted(path for path in full if path != first), [second])
         self.assertEqual(selected, [first])
         self.assertEqual([path for path in selected if path != first], [])
+
+    def test_oversized_path_filter_matches_full_scan_subset(self):
+        first = "packages/Feature/Sources/Feature/Feature.swift"
+        last = "packages/Feature/Sources/Feature/Has Space.swift"
+        missing = "packages/Feature/Sources/Feature/Deleted.swift"
+        self.write(last, "let point = NSEvent.mouseLocation\n")
+        self.write("packages/Feature/Sources/Feature/Other.swift", FEATURE)
+        selected = [last, missing, first]
+        expected = [use for use in lint.scan(self.root) if use["path"] in selected]
+        run = subprocess.run
+        windows_error = OSError(errno.ENOENT, "Command line too long")
+        windows_error.winerror = 206
+        for error in (windows_error, OSError(errno.E2BIG, "Argument list too long")):
+            def limited_run(command, failure=error, **kwargs):
+                if len(command[command.index("--") + 1:]) > 1:
+                    raise failure
+                return run(command, **kwargs)
+
+            with self.subTest(error=error), patch("subprocess.run", limited_run):
+                with patch("builtins.open", wraps=open) as reads:
+                    self.assertEqual(lint.scan(self.root, selected), expected)
+                self.assertCountEqual([call.args[0] for call in reads.call_args_list],
+                                      [os.path.join(self.root, path) for path in (first, last)])
+
+    def test_path_filter_does_not_retry_unrelated_or_unsplittable_errors(self):
+        paths = ["packages/Feature/One.swift", "packages/Feature/Two.swift"]
+        for selection, code in ((paths, errno.ENOENT), (paths[:1], errno.E2BIG), (None, errno.E2BIG)):
+            error = OSError(code, "Cannot run git")
+            with self.subTest(selection=selection), patch("subprocess.run", side_effect=error) as run:
+                with self.assertRaises(OSError) as raised:
+                    lint.scan(self.root, selection)
+                self.assertIs(raised.exception, error)
+                run.assert_called_once()
+
+    def test_redirected_diagnostics_preserve_the_lint_result(self):
+        path = "packages/Feature/Буфер.swift"
+        source = 'let label = "📋"; NSPasteboard.general.clearContents()\n'
+        self.write(path, source)
+        self.assertEqual(self.run_lint("--update-baseline")[0], 0)
+
+        def run(*args):
+            return subprocess.run([sys.executable, "-B", str(TOOLS / "lint-platform"), "--root", self.root, *args],
+                                  env={**os.environ, "PYTHONIOENCODING": "cp1251:strict"},
+                                  capture_output=True, encoding="cp1251")
+
+        result = run("--paths", path, "--all")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f'{path}:1: [pasteboard] let label = "\\U0001f4cb"', result.stdout)
+        self.assertIn("platform ok", result.stdout)
+
+        self.write(path, source * 2)
+        result = run("--ci")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stderr, "")
+        self.assertIn(f"{path}:2:", result.stdout)
+        self.assertIn(lint.HINT, result.stdout)
 
     def test_path_filter_is_rejected_with_ci_and_baseline_writes(self):
         self.assertEqual(self.run_lint("--update-baseline")[0], 0)

@@ -6,10 +6,10 @@ import Foundation
 import ImageDecodeXPC
 import InAppSettings
 import InputDataUI
-import LocalAuthentication
 import LockdownMode
 import LoomCore
 import LoomUI
+import PlatformServices
 import Postbox
 import SwiftSignalKit
 import TelegramContext
@@ -20,6 +20,11 @@ import LoomAppKit; import Colors; import FoundationUtils
 import WebKit
 import Strings
 
+func webAppMediaRequestUrl(_ url: String) -> String {
+    if URL(string: url) != nil { return url }
+    return url.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? url
+}
+
 private func webAppOrigin(url: URL) -> String? {
     WebAppBridgeSecurity.origin(url: url)
 }
@@ -28,12 +33,11 @@ private func webAppOrigin(securityOrigin: WKSecurityOrigin) -> String? {
     WebAppBridgeSecurity.origin(scheme: securityOrigin.protocol, host: securityOrigin.host, port: securityOrigin.port == 0 ? nil : securityOrigin.port)
 }
 
-private func webAppBiometricTypeString(_ context: LAContext) -> String {
-    guard #available(macOS 10.13.2, *) else { return "finger" }
-    switch context.biometryType {
-    case .faceID: return "face"
-    case .touchID: return "finger"
-    default: return "unknown"
+func webAppBiometricTypeString(_ kind: PlatformBiometryKind?) -> String {
+    switch kind {
+    case .face?: return "face"
+    case .fingerprint?: return "finger"
+    case nil: return "unknown"
     }
 }
 
@@ -264,7 +268,6 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
     private let appearanceDisposable = MetaDisposable()
     private let backDisposable = MetaDisposable()
 
-    private let laContext = LAContext()
     private var biometryState: TelegramBotBiometricsState? = TelegramBotBiometricsState.create()
     private let biometryOperation = WebAppBiometricOperation()
     private var biometryTokenStore: WebAppBiometricTokenStore {
@@ -307,7 +310,7 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
 
     private var hasRecentUserTouch: Bool {
         guard let timestamp = lastTouchTimestamp else { return false }
-        let elapsed = CACurrentMediaTime() - timestamp
+        let elapsed = ProcessInfo.processInfo.systemUptime - timestamp
         return elapsed >= 0 && elapsed <= 10
     }
 
@@ -503,10 +506,10 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
         current.set(mouseHandler: { [weak self] _ in
             guard let self else { return .rejected }
             self.clickCount += 1
-            self.lastTouchTimestamp = CACurrentMediaTime()
+            self.lastTouchTimestamp = ProcessInfo.processInfo.systemUptime
             delay(10, closure: { [weak self] in self?.clickCount = 0 })
             return .rejected
-        }, with: self, for: .leftMouseDown, priority: .supreme)
+        }, with: self, for: .mouseDown, priority: .supreme)
         current.set(escape: { [weak self] _ -> KeyHandlerResult in
             guard let self else { return .rejected }
             _ = (self.controller as? LoomScreenController)?.handle("escape", [.bool(self.isBackButton)])
@@ -637,7 +640,7 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
     func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin, initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType, decisionHandler: @escaping (WKPermissionDecision) -> Void) {
         let result = OneShot(decisionHandler)
         guard let peer = requestData?.bot else { result.finish(.deny); return }
-        if FastSettings.botAccessTo(type, peerId: peer.id) { result.finish(.grant); return }
+        if FastSettings.botAccessTo(type.rawValue, peerId: peer.id) { result.finish(.grant); return }
         let runConfirm: () -> Void = { [weak self] in
             let info = webAppAlertInformation { values in
                 switch type {
@@ -651,7 +654,7 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
             LoomAppUI.ask(plain: info, ok: L.webApp.accessAllow, for: window) { answer in
                 guard answer.ok else { result.finish(.deny); return }
                 result.finish(.grant)
-                FastSettings.allowBotAccessTo(type, peerId: peer.id)
+                FastSettings.allowBotAccessTo(type.rawValue, peerId: peer.id)
             }
         }
         let permission: Signal<Bool, NoError>
@@ -686,16 +689,15 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
         }
         if navigationAction.sourceFrame.isMainFrame, navigationAction.targetFrame?.isMainFrame == true, let url = navigationAction.request.url {
             if bot != nil, url.absoluteString == "tg://resolve" { decisionHandler(.cancel); return }
-            if case .tonConnect = AppActions.perform(.browserClassifyLink, context, url.absoluteString) ?? .other {
+            let isTonConnect: Bool = if case .tonConnect = AppActions.perform(.browserClassifyLink, context, url.absoluteString) ?? .other { true } else { false }
+            if isTonConnect || !WKWebView.handlesURLScheme(url.scheme ?? "") {
                 decisionHandler(.cancel)
-                AppActions.perform(.browserOpenLink, context, (url.absoluteString, window, true, {}))
+                guard isTonConnect || clickCount > 0 else { return }
+                AppActions.perform(.browserOpenLink, context, (url.absoluteString, window, true, { [weak self] in if !isTonConnect { self?.closeAnyway() } }))
                 return
             }
         }
-        guard navigationAction.navigationType == .linkActivated, let url = navigationAction.request.url else {
-            decisionHandler(.allow)
-            return
-        }
+        guard navigationAction.navigationType == .linkActivated, let url = navigationAction.request.url else { decisionHandler(.allow); return }
         if let currentUrl = URL(string: self.url) {
             let linksRule = LockdownMode.effectiveRule(for: .links)
             if webAppOrigin(url: currentUrl) == webAppOrigin(url: url) || (linksRule == .allow && url.scheme == "tg") {
@@ -741,7 +743,7 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
                 let botId = requestData?.bot.id, isAttachMenu = fromMenu, isWhiteListed = isWhiteListedBot
                 _ = (services.attached(botId) |> deliverOnMainQueue).start(next: { [weak self] activated in
                     guard let self else { return }
-                    let currentTimestamp = CACurrentMediaTime()
+                    let currentTimestamp = ProcessInfo.processInfo.systemUptime
                     var fillData = false
                     if isAttachMenu || activated || isWhiteListed,
                        let lastTouchTimestamp = self.lastTouchTimestamp, currentTimestamp < lastTouchTimestamp + 10.0 {
@@ -775,15 +777,16 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
         case "web_app_open_popup": if let json { showPopup(json, in: window) }
         case "web_app_open_link":
             if clickCount > 0, let json, let url = json["url"] as? String {
+                let opensApp = URL(string: url.trimmingCharacters(in: .whitespacesAndNewlines))?.scheme.map { !WKWebView.handlesURLScheme($0) } ?? false
                 if (json["try_instant_view"] as? Bool ?? false) && LockdownMode.effectiveRule(for: .links) == .allow {
                     let signal = pendingToast(AppActions.perform(.browserResolveInstantView, context, url) ?? .single(nil), for: window)
                     _ = signal.start(next: { [weak self] webPage in
                         guard let self else { return }
                         if let webPage { self.browser?.open(.instantView(url: url, webPage: webPage, anchor: nil)) }
-                        else { AppActions.perform(.browserOpenLink, context, (url, self.window, false, {})) }
+                        else { AppActions.perform(.browserOpenLink, context, (url, self.window, opensApp, {})) }
                     })
                 } else {
-                    AppActions.perform(.browserOpenLink, context, (url, window, false, {}))
+                    AppActions.perform(.browserOpenLink, context, (url, window, opensApp, {}))
                 }
             }
             clickCount = 0
@@ -832,7 +835,7 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
             if let biometryState { sendBiometricInfo(biometryState: biometryState) }
         case "web_app_biometry_request_access":
             guard let botPeer = requestData?.bot, var biometryState = self.biometryState else { return }
-            var string = webAppBiometricTypeString(laContext) == "finger" ? L.webApp.biometryConfirmTouchId(botPeer.displayTitle) : L.webApp.biometryConfirmFaceId(botPeer.displayTitle)
+            var string = webAppBiometricTypeString(Platform.current.userVerification.biometry.kind) == "finger" ? L.webApp.biometryConfirmTouchId(botPeer.displayTitle) : L.webApp.biometryConfirmFaceId(botPeer.displayTitle)
             if let reason = json?["reason"] as? String { string += "\n\n" + reason }
             let accountId = context.peerId
             guard !biometryState.accessGranted, let operation = biometryOperation.begin() else {
@@ -1089,9 +1092,13 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
                 })
             })
         }
-        LoomScreens.present("webapp.transferdata", context: context, native: [
-            "peer": EnginePeer(bot), "storedKeys": storedKeys, "completion": completion,
-        ], window: window)
+        let result = OneShot(completion, onDeinit: { nil })
+        LoomScreens.present("webapp.transferdata", context: context, state: ["model": .record([
+            "bot": WebAppLoomPeer.model(bot), "botId": .string(String(bot.id.toInt64())),
+            "accounts": .list(storedKeys.map { .record(["name": .string($0.accountName), "timestamp": .int(Int($0.timestamp))]) })
+        ])], native: ["avatarPeers": [bot]], window: window, onResult: { value in
+            if let index = value.asInt, storedKeys.indices.contains(index) { result.finish(storedKeys[index].uuid) }
+        })
     }
 
     private func sendThemeChangedEvent() {
@@ -1157,7 +1164,7 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
     }
 
     private func fetchMediaData(url: String, window: Window) -> Signal<Data, NoError> {
-        pendingToast(fetchHttpResource(url: url), for: window)
+        pendingToast(fetchHttpResource(url: webAppMediaRequestUrl(url), preserveExactUrl: true), for: window)
         |> map(Optional.init)
         |> `catch` { _ in .single(nil) }
         |> mapToSignal { value in
@@ -1287,12 +1294,10 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
         let reason = L.webpage.modalControllerAccessMiniAppToken(bot.displayTitle)
         DispatchQueue.global().async { [weak self] in
             let result: Result<Data?, Swift.Error> = Result {
-                let authentication = LAContext()
-                authentication.localizedReason = reason
                 if importLegacy {
                     return try store.importLegacy(accountId: accountId, botId: botId, reason: reason, accessGranted: true, userConfirmed: true, isCurrent: { biometryOperation.isCurrent(operation) })
                 }
-                return try store.read(accountId: accountId, botId: botId, accessGranted: true, authentication: authentication)
+                return try store.read(accountId: accountId, botId: botId, accessGranted: true, reason: reason)
             }
             DispatchQueue.main.async {
                 guard let self, self.biometryOperation.isCurrent(operation) else { return }
@@ -1333,8 +1338,8 @@ private final class WebpageModalSession: NSObject, WKNavigationDelegate, WKUIDel
     }
 
     private func sendBiometricInfo(biometryState: TelegramBotBiometricsState) {
-        let type = webAppBiometricTypeString(laContext)
-        let available = laContext.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil)
+        let biometry = Platform.current.userVerification.biometry
+        let type = webAppBiometricTypeString(biometry.kind), available = biometry.isAvailable
         let tokenSaved = requestData.map {
             biometryTokenStore.tokenSaved(accountId: context.peerId.toInt64(), botId: $0.bot.id.toInt64(), legacyOwner: biometryState.opaqueToken != nil)
         } ?? false

@@ -1,7 +1,7 @@
 import ChatCore
 import ChatHistoryModel
 import HeaderStackFacts
-import LoomAppKit; import FoundationUtils
+import LoomUI; import FoundationUtils
 import SwiftSignalKit
 import TelegramCore
 import OnDeviceSpeech
@@ -397,7 +397,6 @@ public class ChatHeaderController {
     private func updateDocumentLayout(size: NSSize, containerFrame: NSRect, inlinePinnedFrame: NSRect?, transition: ContainedViewLayoutTransition, document: ChatHeaderDocumentView) {
         let state = self.state
         let origin = document.frame.origin
-        let stackFrame = containerFrame.offsetBy(dx: -origin.x, dy: -origin.y)
         let inlineFrame = inlinePinnedFrame.map { $0.offsetBy(dx: -origin.x, dy: -origin.y) }
         let inlineView: ChatHeaderLoomPanelView?
         if inlinePinnedFrame == nil {
@@ -437,7 +436,7 @@ public class ChatHeaderController {
             inlineView.updateLayout(size: inlineFrame.size, transition: transition)
         }
         let motion = ChatHeaderLoomMotion.named(transition)
-        let stack = ChatHeaderDocumentStack(slots, frame: size.height > 0 ? stackFrame : nil, motion: motion, animated: documentAnimated)
+        let stack = ChatHeaderDocumentStack(slots, frame: size.height > 0 ? containerFrame : nil, relativeTo: origin, motion: motion, animated: documentAnimated)
         let inline = ChatHeaderDocumentInline(inlineSlot, frame: inlineFrame, motion: motion, animated: documentAnimated)
         document.update(stack: stack, inline: inline, preserveMotion: true)
         hasLayout = true
@@ -445,12 +444,12 @@ public class ChatHeaderController {
 }
 
 public struct ChatSearchInteractions {
-    public let jump:(Message)->Void
+    public let jump: (Message, TableScrollState?) -> Void
     public let calendarAction:(Date)->Void
     public let cancel:()->Void
     public let searchRequest:(String, PeerId?, SearchMessagesState?, [EmojiTag]) -> Signal<([Message], SearchMessagesState?, Int32), NoError>
 
-    public init(jump: @escaping (Message) -> Void, calendarAction: @escaping (Date) -> Void, cancel: @escaping () -> Void, searchRequest: @escaping (String, PeerId?, SearchMessagesState?, [EmojiTag]) -> Signal<([Message], SearchMessagesState?, Int32), NoError>) {
+    public init(jump: @escaping (Message, TableScrollState?) -> Void, calendarAction: @escaping (Date) -> Void, cancel: @escaping () -> Void, searchRequest: @escaping (String, PeerId?, SearchMessagesState?, [EmojiTag]) -> Signal<([Message], SearchMessagesState?, Int32), NoError>) {
         self.jump = jump
         self.calendarAction = calendarAction
         self.cancel = cancel

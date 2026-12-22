@@ -52,7 +52,7 @@ struct DocumentImageRenderer: DocumentVectorRenderer {
     func size(of image: NSImage) -> CGSize { image.size }
 
     func render(prepared: Data, size: CGSize, scale: CGFloat) -> NSImage? {
-        renderPreparedImage(prepared, size, .clear, scale)
+        createPreparedSvgImage(prepared, size, .clear, scale).map { NSImage(cgImage: $0, size: size) }
     }
 
     func resize(_ image: NSImage, to size: CGSize) -> NSImage? {
