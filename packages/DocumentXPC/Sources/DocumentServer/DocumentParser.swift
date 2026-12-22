@@ -1,6 +1,7 @@
 import AppKit
 import CoreServices
 import PDFKit
+import Svg
 import Vision
 import IOSurface
 import DocumentMessages
@@ -286,5 +287,64 @@ enum DocumentParser {
     @available(macOS 10.15, *)
     private static func record(_ kind: DocumentRecognition.Kind, _ text: String, _ observation: VNRectangleObservation) -> DocumentRecognition {
         DocumentRecognition(kind: kind, text: text, topLeft: observation.topLeft, topRight: observation.topRight, bottomLeft: observation.bottomLeft, bottomRight: observation.bottomRight, boundingBox: observation.boundingBox)
+    }
+}
+
+struct DocumentPicture: DocumentPageSource {
+    private let data: Data
+    private let source: NSImage
+    private let representation: NSPDFImageRep?
+
+    init?(data: Data) {
+        guard let source = NSImage(data: data) else { return nil }
+        self.data = data
+        self.source = source
+        representation = source.representations.first as? NSPDFImageRep
+    }
+
+    var pageCount: Int? { representation?.pageCount }
+    var isBitmap: Bool { source.representations.first is NSBitmapImageRep }
+    var size: CGSize { source.size }
+
+    func select(_ page: Int) {
+        guard let representation, representation.currentPage != page else { return }
+        representation.currentPage = page
+        source.size = representation.size
+    }
+
+    func image(scale: CGFloat?) -> CGImage? {
+        guard let scale else { return source.cgImage(forProposedRect: nil, context: nil, hints: nil) }
+        var rect = CGRect(origin: .zero, size: source.size)
+        return source.cgImage(forProposedRect: &rect, context: nil, hints: [.ctm: AffineTransform(scale: scale)])
+    }
+
+    func content(page: Int, includeText: Bool) -> (text: String, size: CGSize)? {
+        if includeText {
+            guard let page = PDFDocument(data: data)?.page(at: page) else { return nil }
+            return (page.string ?? "", page.bounds(for: .mediaBox).size)
+        }
+        guard let provider = CGDataProvider(data: data as CFData), let document = CGPDFDocument(provider), document.numberOfPages == pageCount, let page = document.page(at: page + 1) else { return nil }
+        return ("", page.getBoxRect(.mediaBox).size)
+    }
+}
+
+struct DocumentImageRenderer: DocumentVectorRenderer {
+    func decode(_ data: Data) -> NSImage? { NSImage(data: data) }
+    func prepare(_ svg: Data) -> Data? { prepareSvgImage(svg) }
+    func size(of image: NSImage) -> CGSize { image.size }
+
+    func render(prepared: Data, size: CGSize, scale: CGFloat) -> NSImage? {
+        createPreparedSvgImage(prepared, size, .clear, scale).map { NSImage(cgImage: $0, size: size) }
+    }
+
+    func resize(_ image: NSImage, to size: CGSize) -> NSImage? {
+        guard let representation = image.bestRepresentation(for: CGRect(origin: .zero, size: size), context: nil, hints: nil) else { return nil }
+        let resized = NSImage(size: size)
+        resized.addRepresentation(representation)
+        return resized
+    }
+
+    func raster(_ image: NSImage) -> DocumentImagePreview? {
+        image.cgImage(forProposedRect: nil, context: nil, hints: nil).flatMap { DocumentImagePreview(image: $0, size: CGSize(width: $0.width, height: $0.height)) }
     }
 }
