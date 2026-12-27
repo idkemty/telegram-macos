@@ -1,0 +1,55 @@
+name: Selection tests
+
+on:
+  push:
+    branches: ['ci-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  AFTER: d07c054f00a5233cde55dad66d6256243b26d5b9
+  BEFORE: f4da260f89a7f87f29510c1a8a55af984c63a099
+
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [after, before]
+    name: macOS ${{ matrix.side }}
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: ci/macos.sh ${{ matrix.side }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "macos-${{ matrix.side }}", path: "${{ runner.temp }}/out", retention-days: 7 }
+
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [desktop, package]
+    name: Linux ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: ci/swift.sh
+      - run: ci/${{ matrix.part }}.sh
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "linux-${{ matrix.part }}", path: "${{ runner.temp }}/out", retention-days: 7 }
