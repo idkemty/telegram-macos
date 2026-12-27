@@ -58,6 +58,7 @@ def supply(folder, data):
         text = place.read_text(encoding="utf-8")
         for name, value in states.items():
             text, count = (re.subn(r"^meta host = .*\n", "", text, flags=re.M) if name == "without_host" else
+                           re.subn(r"^requires .*\n", "requires account\n", text, flags=re.M) if name == "without_caller" else
                            re.subn(rf"^state {name} = .*$", lambda _: f"state {name} = {loom(value)}", text, flags=re.M))
             if count != 1 and name != "without_host":
                 raise SystemExit(f"{file} has {count} states named {name}")
