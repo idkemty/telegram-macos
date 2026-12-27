@@ -1,0 +1,57 @@
+name: Selection tests of Loom
+
+# No secrets, read-only token, only actions/*. The sources come from the public fork of Loom.
+on:
+  push:
+    branches: ['ci-*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selection-${{ github.sha }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  AFTER: 30812c8b46cc8caeb914c8ee52c712a43d1c4624
+  BEFORE: f20c293343fae51cc546ac1ac99e3dbca0fc6d6f
+
+jobs:
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [xcode-27, macos-26]
+        side: [after, before]
+    name: ${{ matrix.os }} ${{ matrix.side }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: ci/macos.sh ${{ matrix.side }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "${{ matrix.os }}-${{ matrix.side }}", path: "${{ runner.temp }}/out", retention-days: 7 }
+
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [desktop, package]
+        side: [after, before]
+    name: Linux ${{ matrix.part }} ${{ matrix.side }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: ci/swift.sh
+      - run: ci/${{ matrix.part }}.sh ${{ matrix.side }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "linux-${{ matrix.part }}-${{ matrix.side }}", path: "${{ runner.temp }}/out", retention-days: 7 }
