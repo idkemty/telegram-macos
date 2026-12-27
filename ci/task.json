@@ -1,5 +1,4 @@
 {
-  "app": "2b0012a5568593ec16ffac09fdfe9dd1b7fe8000",
-  "scenarios": ["sent-emoji-alone", "sent-emoji-with-text", "sent-emoji-two", "emoji-pack", "sticker-pack", "sticker-chat"],
+  "tests": { "eb8d4f1d738896a05a8f567a2956cd2494572e19": ["AIAssistantUI"] },
   "systems": ["ubuntu-24.04"]
 }

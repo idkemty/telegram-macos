@@ -1,5 +1,6 @@
 #!/bin/bash
-# tests.sh <folder> <package>: builds and runs the tests of packages/<package> of the checkout in <folder>/t, one class after the other.
+# tests.sh <folder> <package>: builds and runs the tests of packages/<package> of the checkout in <folder>/t, one class after the other,
+# and then the tests of its pages, <page>.test.loom.
 set -uo pipefail
 root=$1 package=$2; cd "$root/t"
 python="$(command -v python3 || command -v python)"
@@ -18,12 +19,12 @@ for try in 1 2 3 4 5; do
     [ $result = 0 ] && break
     sed 's/\x1b\[[0-9;]*m//g' "$root/tests-build-$try.log" | grep -aE 'error: |fatal|undefined' | sort -u | cut -c1-400 | head -30
 done
-[ $result = 0 ] || exit 1
+[ $result = 0 ] || grep -q 'no tests found' "$root"/tests-build-*.log || exit 1
 
-bad=0
+bad=0 none=
 classes="$(swift test list --skip-build "${all[@]}" 2> "$root/list.log" | tr -d '\r' | grep -oE '^\w+\.\w+' | sort -u)"
-[ -z "$classes" ] && grep -q 'no tests found' "$root"/*.log && { echo "packages/$package has no tests on this system"; exit 0; }
-[ -n "$classes" ] || { tail -20 "$root/list.log"; exit 1; }
+[ -z "$classes" ] && grep -q 'no tests found' "$root"/*.log && { echo "packages/$package has no tests on this system"; none=1; }
+[ -n "$classes$none" ] || { tail -20 "$root/list.log"; exit 1; }
 for class in $classes; do
     timeout 600 swift test --skip-build "${all[@]}" --filter "$class/" > "$root/class.log" 2>&1; result=$?
     echo "$class: exit $result; $(grep -aoE 'Executed [1-9][0-9]* tests?, with.*failures?|Test run with [1-9].*' "$root/class.log" | sort -u | tr '\n' ';')"
@@ -32,4 +33,12 @@ for class in $classes; do
         grep -aE 'error: |[Ff]atal|crashed' "$root/class.log" | cut -c1-400 | tail -20 | sed 's/^/    /'
     fi
 done
+
+pages="packages/$package/Sources/$package/Loom"
+if [ -n "$(find "$pages" -name '*.test.loom' 2>/dev/null | head -1)" ]; then
+    bash tools/loom/loom test "$pages" > "$root/pages.log" 2>&1; result=$?
+    echo "Pages of $package: exit $result after $SECONDS s"
+    grep -aiE 'fail|error' "$root/pages.log" | cut -c1-400 | head -40; tail -3 "$root/pages.log" | cut -c1-400
+    [ $result = 0 ] || bad=1
+fi
 exit $bad
