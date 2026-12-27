@@ -1,12 +1,27 @@
 {
   "page_tests": {
-    "ChatUI/chat.dice.stake": [
-      "6e07dbbda56a308737aa0d816dac89d824d1ee75",
+    "ChannelSettingsUI/channel.visibility": [
+      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
+      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
+    ],
+    "ChatListUI/channel.create": [
+      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
+      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
+    ],
+    "ChatListUI/group.create": [
+      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
+      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
+    ],
+    "StarsUI/stars.selfauction": [
+      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
+      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
+    ],
+    "StarsUI/stars.auctionpreview": [
+      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
       "010dd8e37493bc87c41a48f84463b17c42c4cde3"
     ]
   },
   "systems": [
-    "windows-2022",
     "ubuntu-24.04"
   ]
 }
