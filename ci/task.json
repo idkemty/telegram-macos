@@ -1,8 +1,12 @@
 {
-  "app": "dac6dbc5b2cf8afa68b6e3c613def0de7b740ada",
-  "pages": "a0f28bf4fe273931f0179e22fe501e1e6dd51f7a",
-  "pages_base": "02e3c069be898dd665281e30bd4a64c2a3986fa8",
+  "app": "2b0012a5568593ec16ffac09fdfe9dd1b7fe8000",
+  "systems": [
+    "ubuntu-24.04"
+  ],
   "scenarios": [
-    "stake-typed"
+    "sent-emoji-alone",
+    "sent-emoji-with-text",
+    "sent-emoji-two",
+    "emoji-pack"
   ]
 }
