@@ -5,7 +5,6 @@ from the folder of --sample. Its name in the program is replaced by one of the s
 no helper is touched. A click on it opens the article, which DocumentFastService prepares.
 """
 import hashlib
-import json
 import os
 import shutil
 import subprocess
@@ -21,7 +20,7 @@ out.mkdir(parents=True, exist_ok=True)
 OLD, NEW = b"Quarterly Report.pdf", b"Quarterly Reports.md"
 HELPER = "DocumentFastService"
 GONE = [b"DocumentHTMLCodeUnit", b"replacingFormulas", b"rawTags", b"tagEnds"]
-SIZE, PAGE = (1000, 800), (760, 2300)
+SIZE, DOCUMENT, PAGE = (1000, 800), (350, 379), (760, 2300)
 lines = []
 
 
@@ -66,25 +65,6 @@ def picture(name, window="root"):
     ask("import", "-window", window, out / f"{name}.png")
 
 
-def place(node, found):
-    """The frames of the elements whose text is the new name."""
-    if isinstance(node, dict):
-        if isinstance(node.get("text"), str) and NEW.decode() in node["text"]:
-            found.append(node.get("frame"))
-        for value in node.values():
-            place(value, found)
-    elif isinstance(node, list):
-        for value in node:
-            place(value, found)
-    return found
-
-
-def center(frame):
-    if isinstance(frame, dict):
-        frame = [frame[key] for key in ("x", "y", "width" if "width" in frame else "w", "height" if "height" in frame else "h")]
-    return round(frame[0] + frame[2] / 2), round(frame[1] + frame[3] / 2)
-
-
 def run(name, side, theme):
     folder = folders[side]
     home = Path(tempfile.mkdtemp())
@@ -93,17 +73,7 @@ def run(name, side, theme):
     shutil.copyfile(here / "document.md", media / "document.pdf")
     environment = dict(os.environ, TG_LOOM_SOURCE_ROOT="", HOME=str(home), XDG_CONFIG_HOME=str(home / "config"), XDG_DATA_HOME=str(home / "data"),
                        XDG_CACHE_HOME=str(home / "cache"), LD_LIBRARY_PATH=str(folder))
-    common = ["--sample", media, f"--{theme}", "--size", "x".join(map(str, SIZE)), "--open", "chat.screen", "--peer", "7770002"]
-    if "at" not in spot:
-        tree = out / "chat.json"
-        done = subprocess.run([str(part) for part in (folder / "Telegram", "--root", home / "first", *common, "--wait", "12", "--wait", "1", "--shot", out / "chat.png", "--tree", tree)],
-                              capture_output=True, timeout=300, env=environment, cwd=home)
-        frames = place(json.loads(tree.read_text(encoding="utf-8")), []) if tree.is_file() else []
-        say(f"The chat drawn without a window: exit {done.returncode}, the document at {frames}")
-        if not frames:
-            say(done.stderr.decode("utf-8", "replace")[-3000:])
-            return
-        spot["at"] = center(frames[-1])
+    command = [folder / "Telegram", "--root", home / "root", "--sample", media, f"--{theme}", "--size", "x".join(map(str, SIZE)), "--open", "chat.screen", "--peer", "7770002"]
     helpers = {}
     ended = threading.Event()
 
@@ -118,7 +88,7 @@ def run(name, side, theme):
     watcher = threading.Thread(target=follow)
     watcher.start()
     log = (out / f"{name}.log").open("wb")
-    program = subprocess.Popen([str(part) for part in (folder / "Telegram", "--root", home / "root", *common)], stdout=log, stderr=log, env=environment, cwd=home)
+    program = subprocess.Popen([str(part) for part in command], stdout=log, stderr=log, env=environment, cwd=home)
     try:
         for _ in range(120):
             time.sleep(1)
@@ -134,7 +104,7 @@ def run(name, side, theme):
         ask("xdotool", "windowmove", main, 0, 0)
         time.sleep(2)
         picture(f"{name}-chat")
-        ask("xdotool", "mousemove", "--window", main, *spot["at"])
+        ask("xdotool", "mousemove", "--window", main, *DOCUMENT)
         time.sleep(0.5)
         ask("xdotool", "click", 1)
         second = {}
@@ -145,7 +115,7 @@ def run(name, side, theme):
                 break
         time.sleep(4)
         picture(f"{name}-screen")
-        say(f"{name}: clicked at {spot['at']}, second window {second}, helpers " + ("; ".join(helpers.values()) or "none"))
+        say(f"{name}: clicked at {DOCUMENT}, second window {second}, helpers " + ("; ".join(helpers.values()) or "none"))
         if not second:
             return
         page = next(iter(second))
@@ -180,7 +150,6 @@ def differ(one, two):
     return f"{done.stderr.strip()} different pixels"
 
 
-spot = {}
 screen = subprocess.Popen(["Xvfb", ":77", "-screen", "0", "1700x2400x24", "-nolisten", "tcp"])
 os.environ["DISPLAY"] = ":77"
 time.sleep(2)
