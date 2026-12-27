@@ -10,7 +10,7 @@ from pathlib import Path
 root = Path(sys.argv[1] + "/")
 task = json.loads(Path("ci/task.json").read_text(encoding="utf-8"))
 UPSTREAM, FORK = "https://github.com/TelegramMessenger/telegram-macos", "https://github.com/idkemty/telegram-macos"
-PLACES = ["/packages/", "/Telegram-Mac/en.lproj/", "/skins/"]
+PLACES = ["/packages/", "/Telegram-Mac/en.lproj/", "/skins/", "/Resources/tgs/"]
 
 
 def git(folder, *arguments, text=None):

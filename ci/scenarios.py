@@ -48,7 +48,7 @@ WEEK = {"ready": True, "enabled": True, "timezone": "Europe/London", "days": [{"
 COUNTRIES = [{"title": title, "words": [title.lower()]} for title in ("Austria", "Belgium", "Canada", "Denmark", "Finland", "France", "Germany", "Greece", "Ireland", "Italy", "Japan", "Norway")]
 AWAY = {"enabled": True, "shortcutId": "away", "recipientMode": "all", "include": [], "exclude": [], "schedule": "custom", "start": 1798880400, "end": 1799485200, "offline": True, "period": 7}
 PAID_GROUP = {"ready": True, "kind": "channel", "isForum": False, "isPublic": False, "defaultFlags": 1, "maxStars": 10000, "commissionPermille": 850, "gigagroup": False, "isCreator": True,
-              "memberCount": 100, "maxSupergroupMembers": 200000, "paidMessagesAvailable": True, "price": 1200, "slowMode": 0, "boosters": 3, "kickedCount": 0, "exceptions": []}
+              "memberCount": 100, "maxSupergroupMembers": 200000, "paidMessagesAvailable": True, "price": 1200, "slowMode": 10, "boosters": 3, "kickedCount": 0, "exceptions": []}
 LINKED_GROUP = {"ready": True, "kind": "supergroup", "addressName": "loom_chat", "prefix": "https://t.me/", "displayPrefix": "t.me/", "isNew": False, "link": {"url": "https://t.me/+sample", "joined": 2},
                 "joined": [], "canOpenLink": True, "admined": [], "adminedCount": 0, "isPremium": False, "premiumIsBlocked": False, "freeLimit": 10, "premiumLimit": 20, "usernames": [],
                 "discussion": True, "joinToSend": True, "requestToJoin": True, "copyProtected": False}
@@ -77,7 +77,7 @@ SCENARIOS = {
     },
     "group-price-and-boosts": {
         "steps": [*opened("peer.permissions", "--peer", GROUP), *tap("chargeStars", "chargeStars", "restrictBoosters", "restrictBoosters")], "first": 6, "size": "1000x1700",
-        "only_for_this_check": {MODERATION + "peer.permissions.loom": {"chat": None, "data": PAID_GROUP, "seeded": True, "price": 1200, "boosters": 3}},
+        "only_for_this_check": {MODERATION + "peer.permissions.loom": {"chat": PAID_GROUP, "data": PAID_GROUP, "seeded": True, "price": 1200, "boosters": 3}},
     },
     "group-approval": {
         "steps": [*opened("channel.visibility"), *tap("everyone", "members")], "first": 4, "size": "1000x1300",
@@ -99,6 +99,6 @@ SCENARIOS = {
     },
     # one-pack-reference: a sticker of the repository stands for the ones of the account
     "sticker-chat": {
-        "steps": steps(f"--open chat.screen --peer {GROUP} --wait 9"), "media": {"sticker.tgs": "Resources/tgs"}, "size": "1100x900",
+        "steps": steps(f"--open chat.screen --peer {GROUP} --wait 9"), "media": {"sticker.tgs": "Resources/tgs/birthday_cake.tgs"}, "size": "1100x900",
     },
 }
