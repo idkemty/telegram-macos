@@ -118,6 +118,13 @@ SCENARIOS = {
     "sticker-panel": {
         "steps": [*steps(f"--open chat.screen --peer {FRIEND} --wait 6"), *tap("k3.tap.entertainments", wait=6)], "media": STICKER, "size": "1100x900",
     },
+    # First the panel, then an emoji and a sticker of the packs of the account as sent messages.
+    "emoji-pack": {
+        "steps": [*steps(f"--open chat.screen --peer {FRIEND} --wait 6"), *tap("k3.tap.entertainments", "pack_8800002", "a.set_8800002.8_8820002", wait=4), *steps("--key return --wait 5")], "first": 14, "media": STICKER, "size": "1100x900",
+    },
+    "sticker-pack": {
+        "steps": [*steps(f"--open chat.screen --peer {FRIEND} --wait 6"), *tap("k3.tap.entertainments", wait=4), *steps("--click 918,864 --wait 4"), *tap("cell.pack.0_8800001.8810002", wait=5)], "first": 14, "media": STICKER, "size": "1100x900",
+    },
     "message-lab": {
         "steps": steps(f"--open chat.screen --peer {MESSAGE_LAB} --wait 9"), "media": STICKER, "environment": {"TG_OFFLINE_SEED_MESSAGES": "1"}, "size": "1100x1600",
     },
