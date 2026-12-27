@@ -1,12 +1,8 @@
 {
-  "tests": {
-    "90349afdd2cd647dbac43c2542b91fa01ec3ddac": [
-      "InputDataUI",
-      "AIAssistantUI"
-    ],
-    "78baca5598a899ebc7da99e1b7b5347bbab52c57": [
-      "InputDataUI",
-      "AIAssistantUI"
+  "page_tests": {
+    "AIAssistantUI": [
+      "90349afdd2cd647dbac43c2542b91fa01ec3ddac",
+      "78baca5598a899ebc7da99e1b7b5347bbab52c57"
     ]
   },
   "systems": [

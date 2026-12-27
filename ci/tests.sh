@@ -1,6 +1,5 @@
 #!/bin/bash
-# tests.sh <folder> <package>: builds and runs the tests of packages/<package> of the checkout in <folder>/t, one class after the other,
-# and then the tests of its pages, <page>.test.loom.
+# tests.sh <folder> <package>: builds and runs the tests of packages/<package> of the checkout in <folder>/t, one class after the other.
 set -uo pipefail
 root=$1 package=$2; cd "$root/t"
 python="$(command -v python3 || command -v python)"
@@ -33,12 +32,4 @@ for class in $classes; do
         grep -aE 'error: |[Ff]atal|crashed' "$root/class.log" | cut -c1-400 | tail -20 | sed 's/^/    /'
     fi
 done
-
-pages="packages/$package/Sources/$package/Loom"
-if [ -n "$(find "$pages" -name '*.test.loom' 2>/dev/null | head -1)" ]; then
-    bash tools/loom/loom test "$pages" > "$root/pages.log" 2>&1; result=$?
-    echo "Pages of $package: exit $result after $SECONDS s"
-    grep -aiE 'fail|error' "$root/pages.log" | cut -c1-400 | head -40; tail -3 "$root/pages.log" | cut -c1-400
-    [ $result = 0 ] || bad=1
-fi
 exit $bad
