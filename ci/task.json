@@ -1,15 +1,15 @@
 {
   "tests": {
-    "9d697da01dbac452fc3c8a966e3081b9ac6a487d": [
-      "ChatExportUI",
-      "ChatExportUI/lean"
+    "f00bf29d9f4f654074828109c0343de4bcac7846": [
+      "QrStudioUI",
+      "QrStudioUI/lean"
     ],
-    "f41eb37d1d77f2d9c7016f0f6282e57956a1f610": [
-      "ChatExportUI",
-      "ChatExportUI/lean"
+    "01ad01a7734f7cdda9a93ce38068440c16cd32dd": [
+      "QrStudioUI",
+      "QrStudioUI/lean"
     ]
   },
-  "cargo_tests": "export_text",
+  "cargo_tests": "gift_pattern",
   "systems": [
     "ubuntu-24.04"
   ]
