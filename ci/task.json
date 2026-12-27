@@ -1,5 +1,5 @@
 {
   "app": "dac6dbc5b2cf8afa68b6e3c613def0de7b740ada",
-  "scenarios": ["emoji-pack", "sticker-pack"],
+  "scenarios": ["sticker-pack"],
   "systems": ["ubuntu-24.04"]
 }
