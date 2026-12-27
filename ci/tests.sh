@@ -26,6 +26,18 @@ rm -rf "$root"/e/cache/lean-*
 export TELEGRAM_ENGINE="$root/e"
 cargo build --release --manifest-path "$root/e/native/Cargo.toml" > "$root/cargo.log" 2>&1 || { tail -40 "$root/cargo.log"; exit 1; }
 echo "Engine ready after $SECONDS s"
+# The Rust part of the app is a library of its own. A program with the engine expects it in the library of the window, which the tests
+# of a package don't have, so they are linked with it here.
+if [ -f rust/app/build.sh ]; then
+    (cd rust && rustup show active-toolchain || rustup toolchain install) 2>&1 | tail -1
+    bash rust/app/build.sh > "$root/rust-app.log" 2>&1 || { tail -40 "$root/rust-app.log" | cut -c1-400; exit 1; }
+    if [ "$RUNNER_OS" = Windows ]; then
+        for library in "$(cygpath -m "$PWD/rust/app/build/loom_bridge.lib")" ntdll.lib userenv.lib ws2_32.lib dbghelp.lib; do flags+=(-Xlinker "$library"); done
+    else
+        flags+=(-Xlinker "$PWD/rust/app/build/libloom_bridge.a")
+    fi
+    echo "Rust part of the app ready after $SECONDS s"
+fi
 
 all=(--package-path "packages/$package" --scratch-path "$root/p" "${flags[@]}")
 for try in 1 2 3 4 5; do
