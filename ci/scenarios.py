@@ -12,7 +12,8 @@ import json
 from pathlib import Path
 
 LONG = ("A channel about the daily work in the lab. " * 8)[:300]
-CHANNEL, GROUP = "8597704793", "4302737396"
+FRIEND, GROUP, MESSAGE_LAB = "7770002", "4302737396", "4302737596"
+STICKER = {"sticker.tgs": "Resources/tgs/birthday_cake.tgs"}
 SETTINGS, BUSINESS = "packages/SettingsUI/Sources/SettingsUI/Loom/", "packages/BusinessUI/Sources/BusinessUI/Loom/"
 MODERATION, VISIBILITY = "packages/PeerModerationUI/Sources/PeerModerationUI/Loom/", "packages/ChannelSettingsUI/Sources/ChannelSettingsUI/Loom/"
 VALUES = "packages/InputDataUI/Sources/InputDataUI/Loom/"
@@ -80,7 +81,7 @@ SCENARIOS = {
         "only_for_this_check": {MODERATION + "peer.permissions.loom": {"chat": PAID_GROUP, "data": PAID_GROUP, "seeded": True, "price": 1200, "boosters": 3}},
     },
     "group-approval": {
-        "steps": [*opened("channel.visibility"), *tap("everyone", "members")], "first": 4, "size": "1000x1300",
+        "steps": [*opened("channel.visibility"), *tap("everyone", "members", wait=4)], "first": 4, "size": "1000x1300",
         "only_for_this_check": {VISIBILITY + "channel.visibility.loom": {"isChannel": False, "data": LINKED_GROUP}},
     },
     # sessions-page-without-empty-parts
@@ -99,6 +100,12 @@ SCENARIOS = {
     },
     # one-pack-reference: a sticker of the repository stands for the ones of the account
     "sticker-chat": {
-        "steps": steps(f"--open chat.screen --peer {GROUP} --wait 9"), "media": {"sticker.tgs": "Resources/tgs/birthday_cake.tgs"}, "size": "1100x900",
+        "steps": steps(f"--open chat.screen --peer {FRIEND} --wait 9"), "media": STICKER, "size": "1100x900",
+    },
+    "sticker-panel": {
+        "steps": [*steps(f"--open chat.screen --peer {FRIEND} --wait 6"), *tap("k3.tap.entertainments", wait=6)], "media": STICKER, "size": "1100x900",
+    },
+    "message-lab": {
+        "steps": steps(f"--open chat.screen --peer {MESSAGE_LAB} --wait 9"), "media": STICKER, "environment": {"TG_OFFLINE_SEED_MESSAGES": "1"}, "size": "1100x1600",
     },
 }

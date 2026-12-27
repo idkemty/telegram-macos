@@ -148,5 +148,5 @@ def runs():
 
 
 results = [run(*one) for one in runs()]
-(out / "summary.txt").write_text("\n".join([f"{platform.system()}, app {task['app'][:8]}, pages {task.get('pages', '')[:8]}", *(line for line, _ in results)]) + "\n", encoding="utf-8")
+(out / "summary.txt").write_text("\n".join([f"{platform.system()}, app {task.get('app', '')[:8]}, pages {task.get('pages', '')[:8]}", *(line for line, _ in results)]) + "\n", encoding="utf-8")
 sys.exit(not all(good for _, good in results))
