@@ -16,6 +16,7 @@ FRIEND, GROUP, MESSAGE_LAB = "7770002", "4302737396", "4302737596"
 STICKER = {"sticker.tgs": "Resources/tgs/birthday_cake.tgs"}
 SETTINGS, BUSINESS = "packages/SettingsUI/Sources/SettingsUI/Loom/", "packages/BusinessUI/Sources/BusinessUI/Loom/"
 MODERATION, VISIBILITY = "packages/PeerModerationUI/Sources/PeerModerationUI/Loom/", "packages/ChannelSettingsUI/Sources/ChannelSettingsUI/Loom/"
+CHATS = "packages/ChatListUI/Sources/ChatListUI/Loom/"
 VALUES = "packages/InputDataUI/Sources/InputDataUI/Loom/"
 
 
@@ -64,6 +65,11 @@ SCENARIOS = {
     "channel-over-limit-shakes": {
         "steps": [*CHANNEL_STEPS, *tap("navigation.action.done", wait=0.1)],
         "words": ["New Channel"], "controls": ["navigation.action.done", "about"],
+    },
+    "bot-name-over-limit": {
+        "steps": [*opened("compose.createbot"), *tap("bot_name"), "--type", "The bot of the lab " * 3 + "The bot of us", "--wait", "3"],
+        "only_for_this_check": {CHATS + "compose.createbot.loom": {"without_host": True, "managerId": FRIEND, "botUsername": "lab_samplebot", "usernameCheck": {"username": "lab_samplebot", "status": "valid"}}},
+        "words": ["Create"], "controls": ["modal.accept"],
     },
     # switched-off-and-on-keeps-what-was-set
     "charge-for-messages": {
