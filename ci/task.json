@@ -1,17 +1,16 @@
 {
-  "tests": {
-    "e7c8cdb300184c2114705149bba82c8597376f95": [
-      "DocumentXPC/lean"
-    ],
-    "e7db120f35a286243f01b86e175192ffcf76f250": [
-      "DocumentXPC/lean"
+  "page_tests": {
+    "ChatUI/chat.dice.stake": [
+      "6e07dbbda56a308737aa0d816dac89d824d1ee75",
+      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
     ]
   },
   "lints": [
-    "e7c8cdb300184c2114705149bba82c8597376f95",
-    "e7db120f35a286243f01b86e175192ffcf76f250"
+    "6e07dbbda56a308737aa0d816dac89d824d1ee75",
+    "010dd8e37493bc87c41a48f84463b17c42c4cde3"
   ],
   "systems": [
+    "windows-2022",
     "ubuntu-24.04"
   ]
 }
