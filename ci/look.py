@@ -102,8 +102,14 @@ def controls(node, wanted, found):
     return found
 
 
+# The window draws one frame per step, and an animation starts with the frame that sees the change. So one wait, however long, can show
+# the state before the change, while the tree already has the final one.
+SETTLE = ["--wait", "1", "--wait", "1"]
+
+
 def run(name, side, steps, title):
     scenario = SCENARIOS[name]
+    steps = [*steps, *([] if scenario.get("moving") else SETTLE)]
     home = Path(tempfile.mkdtemp())
     media = home / "sample"
     media.mkdir()

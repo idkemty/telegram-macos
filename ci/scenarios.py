@@ -1,6 +1,7 @@
 """What the app is asked to do. The steps are the options of a window in Loom's Devkit/desktop/README.md.
 
 steps                 passed on as they are
+moving                a picture in the middle of an animation: without the two waits that look.py adds at the end
 first                 also takes a picture after this many of them, with the old pages
 environment           TG_OFFLINE_SEED_... of the made-up account
 media                 files for the folder of --sample: name there, place in the repository
@@ -63,7 +64,7 @@ SCENARIOS = {
         "words": ["New Channel"], "controls": ["navigation.action.done"],
     },
     "channel-over-limit-shakes": {
-        "steps": [*CHANNEL_STEPS, *tap("navigation.action.done", wait=0.1)],
+        "steps": [*CHANNEL_STEPS, *tap("navigation.action.done", wait=0.1)], "moving": True,
         "words": ["New Channel"], "controls": ["navigation.action.done", "about"],
     },
     "bot-name-over-limit": {
