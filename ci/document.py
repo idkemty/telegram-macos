@@ -43,6 +43,15 @@ def digest(file):
 
 def prepare(side):
     folder = root / ("app-before" if side == "before" or not (root / "app").is_dir() else "app")
+    changed = root / "app-before/changed" / HELPER
+    if side == "after" and changed.is_file():
+        # The same app, and only this helper is another one.
+        folder = root / "app-after"
+        ask("cp", "-al", root / "app-before", folder, check=True)
+        (folder / HELPER).unlink()
+        shutil.copy2(changed, folder / HELPER)
+        say(f"after: {(root / 'app-before/changed/change.txt').read_text().strip()}")
+        say("after: files unlike those of before: " + (ask("diff", "-rq", root / "app-before", folder) or "none"))
     program = folder / "Telegram"
     data = program.read_bytes()
     if NEW not in data:
@@ -160,7 +169,7 @@ folders = {side: prepare(side) for side in ("before", "after")}
 RUNS = [("before", "before", "day"), ("after", "after", "day"), ("before-again", "before", "day"), ("before-night", "before", "night"), ("after-night", "after", "night")]
 for one in RUNS:
     run(*one)
-for pair in (("before", "after"), ("before", "before-again"), ("before-night", "after-night")):
+for pair in (("before", "after"), ("before-opened", "after-opened"), ("before", "before-again"), ("before-night", "after-night"), ("before-night-opened", "after-night-opened")):
     say(f"{pair[0]} and {pair[1]}: {differ(*pair)}")
 manager.terminate()
 screen.terminate()

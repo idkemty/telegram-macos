@@ -3,6 +3,7 @@
 app        optional: commit whose app is built (loom, or a branch that changes Swift), and looked at when there are scenarios
 after_app  optional: a second app for "after", when the branch changes Swift
 pages      optional: a branch commit whose page documents are laid over those of app for "after", as a change since pages_base
+helper_change optional: [package, helper, before, after]: also builds this helper of app with the change between two commits, for "after"
 document   optional: true opens ci/document.md in real windows of both apps, on Linux
 tests      optional: commit: packages whose tests are run; "<package>@<commit>" with the Sources of the package from that commit,
            "<package>/lean" built without the engine
@@ -22,7 +23,10 @@ task = json.loads(Path("ci/task.json").read_text(encoding="utf-8"))
 before = task.get("app")
 after = task.get("after_app") or before
 tests, page_tests = task.get("tests", {}), task.get("page_tests", {})
-for sha in filter(None, (before, after, task.get("pages"), task.get("pages_base"), *tests, *(sha for commits in page_tests.values() for sha in commits), *task.get("lints", []))):
+helper = task.get("helper_change") or []
+if helper and (len(helper) != 4 or not all(re.fullmatch(r"\w+", name) for name in helper[:2])):
+    raise SystemExit(f"{helper} is not a package, a helper and two commits")
+for sha in filter(None, (*helper[2:], before, after, task.get("pages"), task.get("pages_base"), *tests, *(sha for commits in page_tests.values() for sha in commits), *task.get("lints", []))):
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise SystemExit(f"{sha} is not a full commit id")
 for name in (*(name.split("/")[0] for name in page_tests), *(name for packages in tests.values() for name in packages)):
@@ -32,7 +36,7 @@ cargo = task.get("cargo_tests", "")
 if not re.fullmatch(r"\w*", cargo):
     raise SystemExit(f"{cargo} is not a part of a test's name")
 systems = [name for name in task.get("systems", ROOTS) if name in ROOTS]
-builds = [{"os": name, "root": ROOTS[name], "sha": sha, "short": sha[:8]} for sha in dict.fromkeys(filter(None, (before, after))) for name in systems]
+builds = [{"os": name, "root": ROOTS[name], "sha": sha, "short": sha[:8], "helper": " ".join(helper) if sha == before else ""} for sha in dict.fromkeys(filter(None, (before, after))) for name in systems]
 looks = [{"os": name, "root": ROOTS[name], "before": before, "after": after, "scenarios": bool(task.get("scenarios")), "document": bool(task.get("document"))} for name in systems if before and (task.get("scenarios") or task.get("document"))]
 suites = [{"os": name, "root": ROOTS[name], "sha": sha, "short": sha[:8] + (" with old sources" if "@" in package else ""), "package": package, "name": package.split("@")[0].replace("/", " "), "cargo": cargo} for sha, packages in tests.items() for package in packages for name in systems]
 page_suites = [{"os": name, "root": ROOTS[name], "sha": commits[0], "commits": " ".join(commits), "package": package, "name": package.replace("/", " ")} for package, commits in page_tests.items() for name in systems]
