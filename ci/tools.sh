@@ -1,7 +1,7 @@
 #!/bin/bash
 # Installs what README.md of TelegramHost, the engine and the call library name:
 # Swift from swift.org with its signature checked, Rust and Git of the runner,
-# apt packages of Ubuntu, GNU Make of the runner, NASM from nasm.us, Meson and Ninja from PyPI.
+# apt packages of Ubuntu, GNU Make from its source at gnu.org, NASM from nasm.us, Meson and Ninja from PyPI.
 # "tools.sh run" installs only what the finished app needs on Linux.
 set -euo pipefail
 swift=6.4.4
@@ -48,9 +48,13 @@ else
     for folder in "$home"/Toolchains/*/usr/bin "$home"/Runtimes/*/usr/bin; do
         ls -d "$folder"; cygpath -w "$folder" >> "$GITHUB_PATH"; export PATH="$folder:$PATH"
     done
-    # GNU Make lies in the Perl of the runner, NASM comes from nasm.us; only these two go on PATH.
+    # GNU Make is built from its source, because the 4.2.1 in the Perl of the runner crashes on libvpx. NASM comes from nasm.us.
     mkdir -p /d/tools
-    cp /c/Strawberry/c/bin/gmake.exe /d/tools/make.exe
+    curl -fsSL --retry 5 -O https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz
+    echo "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3  make-4.4.1.tar.gz" | sha256sum -c
+    tar xzf make-4.4.1.tar.gz
+    (cd make-4.4.1 && cmd //c "build_w32.bat --without-guile" > ../make.log 2>&1) || { tail -30 make.log; exit 1; }
+    cp make-4.4.1/WinRel/gnumake.exe /d/tools/make.exe
     curl -fsSL --retry 5 -o nasm.zip https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/win64/nasm-2.16.03-win64.zip
     echo "3ee4782247bcb874378d02f7eab4e294a84d3d15f3f6ee2de2f47a46aa7226e6  nasm.zip" | sha256sum -c
     python -m zipfile -e nasm.zip nasm && cp nasm/*/nasm.exe /d/tools/
