@@ -1,0 +1,9509 @@
+[
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0",
+    "source" : "document:27:1",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.0.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "rect",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.0.0.0.0.0.0",
+    "role" : "none",
+    "source" : "document:5:30",
+    "style" : {
+      "background" : "#FFFFFFFF",
+      "backgroundFrom" : "rgba(4294967295)"
+    },
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.1.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.1.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.2.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.3.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.3.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.4.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "rect",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.4.0.0.0.0.0",
+    "role" : "none",
+    "source" : "document:5:30",
+    "style" : {
+      "background" : "#EFEFF3FF",
+      "backgroundFrom" : "rgba(4025480191)"
+    },
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.4.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.5.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.5.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      300,
+      0,
+      700,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 700.0"
+    },
+    "path" : "@0.0.6.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      300,
+      0,
+      700,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 700.0"
+    },
+    "path" : "@0.0.7.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      300,
+      0,
+      700,
+      800
+    ],
+    "kind" : "rect",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 700.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            700,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 700.0"
+    },
+    "path" : "@0.0.7.0.0.0.0.0",
+    "role" : "none",
+    "source" : "document:5:30",
+    "style" : {
+      "background" : "#EFEFF3FF",
+      "backgroundFrom" : "rgba(4025480191)"
+    },
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      300,
+      0,
+      700,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 700.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            700,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 700.0"
+    },
+    "path" : "@0.0.7.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      64
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 64.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.8.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      64
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 64.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            1000,
+            64
+          ]
+        }
+      ],
+      "height" : "fixed 64.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.8.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.9.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.9.0.0.0.5.0",
+    "role" : "none",
+    "source" : "document:10:26",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.10.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.10.0.0.0.5.0",
+    "role" : "none",
+    "source" : "document:10:26",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.11.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.12.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.12.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.13.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.14.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.14.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.15.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.16.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.16.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.17.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.17.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.18.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.18.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.19.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.20.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.20.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      90,
+      300,
+      710
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 710.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.21.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      90,
+      300,
+      710
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 710.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.22.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "clippedBy" : [
+      "zstack@609"
+    ],
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 710.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            710
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.22.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.23.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.23.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      10,
+      50,
+      280,
+      30
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 280.0"
+    },
+    "path" : "@0.0.24.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      10,
+      50,
+      280,
+      30
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 280.0",
+            "fixed 30.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            280,
+            30
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 280.0"
+    },
+    "path" : "@0.0.24.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      121,
+      57,
+      169,
+      21
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 21.0",
+      "width" : "fixed 169.0"
+    },
+    "path" : "@0.0.25.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "clippedBy" : [
+      "zstack@609"
+    ],
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      121,
+      57,
+      219,
+      21
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 169.0",
+            "fixed 21.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            169,
+            21
+          ]
+        }
+      ],
+      "height" : "fixed 21.0",
+      "width" : "fixed 219.0"
+    },
+    "path" : "@0.0.25.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      10,
+      50,
+      280,
+      30
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 280.0"
+    },
+    "path" : "@0.0.26.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      10,
+      50,
+      280,
+      30
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 280.0",
+            "fixed 30.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            280,
+            30
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 280.0"
+    },
+    "path" : "@0.0.26.0.0.0.5.0",
+    "role" : "none",
+    "source" : "document:10:26",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.27.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.27.0.0.0.5.0",
+    "role" : "none",
+    "source" : "document:10:26",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.28.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.28.0.0.0.5.0",
+    "role" : "none",
+    "source" : "document:10:26",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.29.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.29.0.0.0.5.0",
+    "role" : "none",
+    "source" : "document:10:26",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.30.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.30.0.0.0.5.0",
+    "role" : "none",
+    "source" : "document:10:26",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.31.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.32.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.32.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.33.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.33.0.0.0.5.0",
+    "role" : "none",
+    "source" : "document:10:26",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      664,
+      300,
+      80
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 80.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.34.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      664,
+      300,
+      80
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 80.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.35.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "clippedBy" : [
+      "zstack@609"
+    ],
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      664,
+      340,
+      80
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 80.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            80
+          ]
+        }
+      ],
+      "height" : "fixed 80.0",
+      "width" : "fixed 340.0"
+    },
+    "path" : "@0.0.35.0.0.0.4.0",
+    "source" : "document:9:25",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.36.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.36.0.0.0.5.0",
+    "role" : "none",
+    "source" : "document:10:26",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@668",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.37.0.0.0",
+    "source" : "document:4:5",
+    "visible" : true
+  },
+  {
+    "components" : [
+      "Shown@document:18:9",
+      "Cut@document:74:9"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@609",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.37.0.0.0.5.0",
+    "role" : "none",
+    "source" : "document:10:26",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "hovered" : true,
+    "id" : "wallpaper",
+    "kind" : "rect",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@14",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0",
+    "role" : "none",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      0,
+      0
+    ],
+    "id" : "pane:1",
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@14",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 0.0",
+      "width" : "fixed 0.0"
+    },
+    "path" : "@0.1.0.0",
+    "visible" : false
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      0,
+      0
+    ],
+    "id" : "pane:2",
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@14",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 0.0",
+      "width" : "fixed 0.0"
+    },
+    "path" : "@0.1.1.0",
+    "visible" : false
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      295,
+      0,
+      10,
+      800
+    ],
+    "id" : "handle",
+    "kind" : "rect",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@14",
+          "size" : [
+            1000,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 10.0"
+    },
+    "path" : "@0.3.0",
+    "role" : "none",
+    "tappable" : true,
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "hovered" : true,
+    "kind" : "spacer",
+    "layout" : {
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      1000,
+      800
+    ],
+    "hovered" : true,
+    "kind" : "spacer",
+    "layout" : {
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      700,
+      800
+    ],
+    "kind" : "scroll",
+    "layout" : {
+      "height" : "fill",
+      "width" : "content"
+    },
+    "path" : "@0",
+    "style" : {
+      "background" : "#EFEFF3FF",
+      "backgroundFrom" : "token(\"background\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      50,
+      700,
+      261
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "align" : "leading",
+      "containers" : [
+        {
+          "kind" : "scroll",
+          "parent" : "scroll@93",
+          "size" : [
+            700,
+            800
+          ]
+        }
+      ],
+      "height" : "content",
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      30,
+      50,
+      640,
+      261
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "align" : "leading",
+      "alignSelf" : "center",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@92",
+          "size" : [
+            700,
+            261
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "spacing" : 0,
+      "width" : "max 640.0"
+    },
+    "path" : "@0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      30,
+      50,
+      0,
+      20
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@91",
+          "size" : [
+            640,
+            261
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 20.0",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.0",
+    "visible" : false
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      30,
+      70,
+      146,
+      25
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@91",
+          "size" : [
+            640,
+            261
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        4,
+        34,
+        7,
+        20
+      ],
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 92,
+      "fullWidth" : 92,
+      "lines" : 0,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.1.0",
+    "style" : {
+      "font" : ".SystemUIFont 11.5",
+      "fontFrom" : "caption",
+      "foreground" : "#6D6D71FF",
+      "foregroundFrom" : "token(\"listGray\")"
+    },
+    "text" : "CHANNEL NAME",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      30,
+      95,
+      640,
+      74
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@91",
+          "size" : [
+            640,
+            261
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        0,
+        20,
+        0,
+        20
+      ],
+      "spacing" : 0,
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      50,
+      95,
+      600,
+      74
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "vstack",
+          "padding" : [
+            0,
+            20,
+            0,
+            20
+          ],
+          "parent" : "vstack@23",
+          "size" : [
+            640,
+            74
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.0",
+    "style" : {
+      "background" : "#FFFFFFFF",
+      "backgroundFrom" : "token(\"card\")",
+      "cornerRadius" : 20
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      50,
+      95,
+      600,
+      74
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "kind" : "vstack",
+          "parent" : "vstack@22",
+          "size" : [
+            600,
+            74
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        0,
+        14,
+        0,
+        14
+      ],
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      64,
+      95,
+      572,
+      74
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "padding" : [
+            0,
+            14,
+            0,
+            14
+          ],
+          "parent" : "zstack@19",
+          "size" : [
+            600,
+            74
+          ]
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        11,
+        0,
+        13,
+        20
+      ],
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 7,
+    "frame" : [
+      64,
+      131,
+      62,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "hstack",
+          "padding" : [
+            11,
+            0,
+            13,
+            20
+          ],
+          "parent" : "hstack@6",
+          "size" : [
+            572,
+            74
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "fixed 62.0"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0",
+    "visible" : false
+  },
+  {
+    "depth" : 7,
+    "frame" : [
+      126,
+      117,
+      490,
+      28
+    ],
+    "id" : "name",
+    "kind" : "textField",
+    "label" : "Channel Name",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "hstack",
+          "padding" : [
+            11,
+            0,
+            13,
+            20
+          ],
+          "parent" : "hstack@6",
+          "size" : [
+            572,
+            74
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.1",
+    "style" : {
+      "background" : "#F4F4F4FF",
+      "backgroundFrom" : "token(\"surface\")"
+    },
+    "tappable" : true,
+    "text" : "Lab News",
+    "value" : 0,
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      64,
+      107,
+      52,
+      52
+    ],
+    "id" : "photo",
+    "kind" : "zstack",
+    "label" : "Update photo",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "padding" : [
+            0,
+            14,
+            0,
+            14
+          ],
+          "parent" : "zstack@19",
+          "size" : [
+            600,
+            74
+          ]
+        }
+      ],
+      "height" : "fixed 52.0",
+      "width" : "fixed 52.0"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.2",
+    "role" : "button",
+    "tappable" : true,
+    "visible" : true
+  },
+  {
+    "depth" : 7,
+    "frame" : [
+      64,
+      107,
+      52,
+      52
+    ],
+    "kind" : "rect",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 52.0",
+            "fixed 52.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "photo",
+          "size" : [
+            52,
+            52
+          ]
+        }
+      ],
+      "height" : "fixed 52.0",
+      "width" : "fixed 52.0"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.2.0.0",
+    "style" : {
+      "borderColor" : "#9E9E9EFF",
+      "borderColorFrom" : "token(\"grayIcon\")",
+      "borderWidth" : 1,
+      "cornerRadius" : 25
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 7,
+    "frame" : [
+      64,
+      107,
+      50,
+      50
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 52.0",
+            "fixed 52.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "photo",
+          "size" : [
+            52,
+            52
+          ]
+        }
+      ],
+      "height" : "fixed 50.0",
+      "width" : "fixed 50.0"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.2.0.1",
+    "visible" : true
+  },
+  {
+    "depth" : 8,
+    "frame" : [
+      74,
+      117,
+      30,
+      30
+    ],
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fixed 50.0",
+            "fixed 50.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@13",
+          "size" : [
+            50,
+            50
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.2.0.1.0",
+    "role" : "none",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      350,
+      169,
+      0,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "vstack",
+          "parent" : "vstack@22",
+          "size" : [
+            600,
+            74
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 0.0",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.0.1",
+    "visible" : false
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      30,
+      169,
+      0,
+      20
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@91",
+          "size" : [
+            640,
+            261
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 20.0",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.5",
+    "visible" : false
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      30,
+      189,
+      131,
+      25
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@91",
+          "size" : [
+            640,
+            261
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        4,
+        34,
+        7,
+        20
+      ],
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 77,
+      "fullWidth" : 77,
+      "lines" : 0,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.6.0",
+    "style" : {
+      "font" : ".SystemUIFont 11.5",
+      "fontFrom" : "caption",
+      "foreground" : "#6D6D71FF",
+      "foregroundFrom" : "token(\"listGray\")"
+    },
+    "text" : "DESCRIPTION",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      30,
+      214,
+      640,
+      52
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@91",
+          "size" : [
+            640,
+            261
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        0,
+        20,
+        0,
+        20
+      ],
+      "spacing" : 0,
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.7",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      50,
+      214,
+      600,
+      52
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "vstack",
+          "padding" : [
+            0,
+            20,
+            0,
+            20
+          ],
+          "parent" : "vstack@86",
+          "size" : [
+            640,
+            52
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.7.0",
+    "style" : {
+      "background" : "#FFFFFFFF",
+      "backgroundFrom" : "token(\"card\")",
+      "cornerRadius" : 20
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      50,
+      214,
+      600,
+      51
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "bottomTrailing",
+      "containers" : [
+        {
+          "kind" : "vstack",
+          "parent" : "vstack@85",
+          "size" : [
+            600,
+            52
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        12,
+        14,
+        11,
+        14
+      ],
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.7.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      64,
+      226,
+      572,
+      28
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "bottomTrailing",
+          "kind" : "zstack",
+          "padding" : [
+            12,
+            14,
+            11,
+            14
+          ],
+          "parent" : "zstack@82",
+          "size" : [
+            600,
+            51
+          ]
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        0,
+        0,
+        0,
+        20
+      ],
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.7.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 7,
+    "focused" : true,
+    "frame" : [
+      64,
+      226,
+      552,
+      28
+    ],
+    "id" : "about",
+    "kind" : "textField",
+    "label" : "Description",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            20
+          ],
+          "parent" : "hstack@78",
+          "size" : [
+            572,
+            28
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.7.0.0.0.0.0",
+    "style" : {
+      "background" : "#F4F4F4FF",
+      "backgroundFrom" : "token(\"surface\")"
+    },
+    "tappable" : true,
+    "text" : "A channel about the daily work in the lab. A channel about the daily work in the lab. A channel about the daily work in the lab. A channel about the daily work in the lab. A channel about the daily work in the lab. A channel about the daily work in the lab",
+    "value" : 0,
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      614,
+      241,
+      22,
+      13
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "bottomTrailing",
+          "kind" : "zstack",
+          "padding" : [
+            12,
+            14,
+            11,
+            14
+          ],
+          "parent" : "zstack@82",
+          "size" : [
+            600,
+            51
+          ]
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        0,
+        0,
+        0,
+        2
+      ],
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 20,
+      "fullWidth" : 20,
+      "lines" : 0,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.7.0.0.0.1.0",
+    "style" : {
+      "font" : ".SystemUIFont 11.0",
+      "fontFrom" : ".font",
+      "foreground" : "#FF3B30FF",
+      "foregroundFrom" : "token(\"red\")"
+    },
+    "text" : "-45",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      350,
+      265,
+      0,
+      1
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "vstack",
+          "parent" : "vstack@85",
+          "size" : [
+            600,
+            52
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 1.0",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.7.0.1",
+    "visible" : false
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      30,
+      266,
+      365,
+      25
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@91",
+          "size" : [
+            640,
+            261
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        9,
+        34,
+        2,
+        20
+      ],
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 311,
+      "fullWidth" : 311,
+      "lines" : 0,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.8",
+    "style" : {
+      "font" : ".SystemUIFont 11.5",
+      "fontFrom" : "caption",
+      "foreground" : "#6D6D71FF",
+      "foregroundFrom" : "token(\"listGray\")"
+    },
+    "text" : "You can provide an optional description for your channel.",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      30,
+      291,
+      640,
+      20
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@91",
+          "size" : [
+            640,
+            261
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 20.0",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.1",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      1000,
+      64
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "height" : "fixed 64.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      1000,
+      64
+    ],
+    "id" : "navigation.edge",
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 64.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@51",
+          "size" : [
+            1000,
+            64
+          ]
+        }
+      ],
+      "height" : "fixed 64.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.0.0",
+    "role" : "none",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      64
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 64.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "navigation.edge",
+          "size" : [
+            1000,
+            64
+          ]
+        }
+      ],
+      "height" : "fixed 64.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      1000,
+      64
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 64.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "navigation.edge",
+          "size" : [
+            1000,
+            64
+          ]
+        }
+      ],
+      "height" : "fixed 64.0",
+      "width" : "fixed 1000.0"
+    },
+    "path" : "@0.0.0.0.1",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      300,
+      0,
+      700,
+      64
+    ],
+    "id" : "navigation.content",
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 1000.0",
+            "fixed 64.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@51",
+          "size" : [
+            1000,
+            64
+          ]
+        }
+      ],
+      "height" : "fixed 64.0",
+      "width" : "fixed 700.0"
+    },
+    "path" : "@0.1.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      300,
+      0,
+      700,
+      64
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "align" : "center",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 700.0",
+            "fixed 64.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "navigation.content",
+          "size" : [
+            700,
+            64
+          ]
+        }
+      ],
+      "height" : "fixed 64.0",
+      "spacing" : 0,
+      "width" : "fixed 700.0"
+    },
+    "path" : "@0.1.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      606,
+      22,
+      88,
+      19
+    ],
+    "id" : "navigation.title",
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fixed 700.0",
+            "fixed 64.0"
+          ],
+          "kind" : "vstack",
+          "parent" : "vstack@12",
+          "size" : [
+            700,
+            64
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        0,
+        0,
+        2,
+        0
+      ],
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 88,
+      "fullWidth" : 88,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.1.0.0.0.0.0",
+    "role" : "staticTextValue",
+    "style" : {
+      "font" : ".SystemUIFont 14.0",
+      "fontFrom" : ".font",
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "text" : "New Channel",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      300,
+      0,
+      700,
+      64
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "center",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 700.0",
+            "fixed 64.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "navigation.content",
+          "size" : [
+            700,
+            64
+          ]
+        }
+      ],
+      "height" : "fixed 64.0",
+      "padding" : [
+        0,
+        12,
+        0,
+        12
+      ],
+      "spacing" : 0,
+      "width" : "fixed 700.0"
+    },
+    "path" : "@0.1.0.0.1",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      312,
+      12,
+      40,
+      40
+    ],
+    "id" : "navigation.back",
+    "kind" : "button",
+    "label" : "Back",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fixed 700.0",
+            "fixed 64.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            12,
+            0,
+            12
+          ],
+          "parent" : "hstack@40",
+          "size" : [
+            700,
+            64
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 40.0",
+      "spacing" : 0,
+      "width" : "fixed 40.0"
+    },
+    "path" : "@0.1.0.0.1.0.0",
+    "role" : "button",
+    "tappable" : true,
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      328,
+      25,
+      8,
+      14
+    ],
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fixed 40.0",
+            "fixed 40.0"
+          ],
+          "kind" : "button",
+          "parent" : "navigation.back",
+          "size" : [
+            40,
+            40
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.1.0.0.1.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      352,
+      32,
+      585,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fixed 700.0",
+            "fixed 64.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            12,
+            0,
+            12
+          ],
+          "parent" : "hstack@40",
+          "size" : [
+            700,
+            64
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.1.0.0.1.1",
+    "visible" : false
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      937,
+      12,
+      51,
+      40
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "center",
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fixed 700.0",
+            "fixed 64.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            12,
+            0,
+            12
+          ],
+          "parent" : "hstack@40",
+          "size" : [
+            700,
+            64
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "spacing" : 10,
+      "width" : "content"
+    },
+    "path" : "@0.1.0.0.1.2",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "disabled" : true,
+    "frame" : [
+      937,
+      12,
+      51,
+      40
+    ],
+    "id" : "navigation.action.done",
+    "kind" : "button",
+    "label" : "Next",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "kind" : "hstack",
+          "parent" : "hstack@39",
+          "size" : [
+            51,
+            40
+          ],
+          "spacing" : 10
+        }
+      ],
+      "height" : "fixed 40.0",
+      "padding" : [
+        0,
+        10,
+        0,
+        10
+      ],
+      "spacing" : 6,
+      "width" : "content"
+    },
+    "path" : "@0.1.0.0.1.2.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      947,
+      23,
+      31,
+      18
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "center",
+      "containers" : [
+        {
+          "frame" : [
+            "content",
+            "fixed 40.0"
+          ],
+          "kind" : "button",
+          "padding" : [
+            0,
+            10,
+            0,
+            10
+          ],
+          "parent" : "navigation.action.done",
+          "size" : [
+            51,
+            40
+          ],
+          "spacing" : 6
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.1.0.0.1.2.0.0.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      947,
+      23,
+      31,
+      17
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "kind" : "zstack",
+          "parent" : "zstack@22",
+          "size" : [
+            31,
+            18
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 31,
+      "fullWidth" : 31,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.1.0.0.1.2.0.0.0.0.0.0.0",
+    "style" : {
+      "font" : ".SystemUIFont 14.0",
+      "fontFrom" : ".font",
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")",
+      "opacity" : 0
+    },
+    "text" : "Next",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      953,
+      23,
+      18,
+      18
+    ],
+    "kind" : "infiniteProgress",
+    "label" : "Loading",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "kind" : "zstack",
+          "parent" : "zstack@22",
+          "size" : [
+            31,
+            18
+          ]
+        }
+      ],
+      "height" : "fixed 18.0",
+      "width" : "fixed 18.0"
+    },
+    "path" : "@0.1.0.0.1.2.0.0.0.0.0.0.1",
+    "style" : {
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@18",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "id" : "background",
+    "kind" : "rect",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@2",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0",
+    "style" : {
+      "background" : "#FFFFFFFF",
+      "backgroundFrom" : "token(\"card\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "disabled" : true,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "id" : "glass",
+    "kind" : "rect",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@2",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0.0.1",
+    "role" : "none",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@18",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fill",
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.1.0",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "id" : "main-tabs",
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "hstack",
+          "parent" : "hstack@7",
+          "size" : [
+            300,
+            800
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0.1.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      300,
+      400,
+      0,
+      0
+    ],
+    "id" : "pane-edge",
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "hstack",
+          "parent" : "hstack@7",
+          "size" : [
+            300,
+            800
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 0.0",
+      "width" : "fixed 0.0"
+    },
+    "offscreen" : true,
+    "path" : "@0.1.0.1.0",
+    "role" : "none",
+    "visible" : false
+  },
+  {
+    "clippedBy" : [
+      "viewport"
+    ],
+    "depth" : 1,
+    "frame" : [
+      0,
+      664,
+      340,
+      80
+    ],
+    "id" : "connection-slot",
+    "kind" : "vstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@18",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 80.0",
+      "spacing" : 0,
+      "width" : "fixed 340.0"
+    },
+    "path" : "@0.1.2.0",
+    "visible" : true
+  },
+  {
+    "clippedBy" : [
+      "viewport"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      664,
+      340,
+      80
+    ],
+    "id" : "hosted-pane",
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fixed 340.0",
+            "fixed 80.0"
+          ],
+          "kind" : "vstack",
+          "parent" : "connection-slot",
+          "size" : [
+            340,
+            80
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0.1.2.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "id" : "page.2j7f4nj7zeepv",
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@5",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "id" : "tabbar",
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@5",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0.1.0",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      90,
+      300,
+      710
+    ],
+    "id" : "viewport",
+    "kind" : "vstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@20",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 710.0",
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0",
+    "visible" : true
+  },
+  {
+    "clippedBy" : [
+      "viewport"
+    ],
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fill",
+            "fixed 710.0"
+          ],
+          "kind" : "vstack",
+          "parent" : "viewport",
+          "size" : [
+            300,
+            710
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 800.0",
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "clippedBy" : [
+      "viewport"
+    ],
+    "depth" : 3,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "id" : "list.rows.1",
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fill",
+            "fixed 800.0"
+          ],
+          "kind" : "vstack",
+          "parent" : "vstack@1",
+          "size" : [
+            300,
+            800
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      50
+    ],
+    "id" : "drag-region",
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@20",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 50.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.2.0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "id" : "header",
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@20",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0.4.0",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "scroll",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@6203",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fill",
+      "width" : "content"
+    },
+    "path" : "@0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      300,
+      440
+    ],
+    "kind" : "list",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "scroll",
+          "parent" : "scroll@6185",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "content",
+      "spacing" : 0,
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      0,
+      0,
+      300,
+      90
+    ],
+    "id" : "space",
+    "kind" : "hstack",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "list",
+          "parent" : "list@6184",
+          "size" : [
+            300,
+            440
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 90.0",
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+    "role" : "none",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      0,
+      45,
+      300,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fill",
+            "fixed 90.0"
+          ],
+          "kind" : "hstack",
+          "parent" : "space",
+          "size" : [
+            300,
+            90
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+    "visible" : false
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      0,
+      90,
+      300,
+      70
+    ],
+    "id" : "cp8597704793.8597704793.-1",
+    "kind" : "zstack",
+    "label" : "Lab Channel",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "kind" : "list",
+          "parent" : "list@6184",
+          "size" : [
+            300,
+            440
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 70.0",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0",
+    "role" : "button",
+    "tappable" : true,
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      10,
+      100,
+      50,
+      50
+    ],
+    "id" : "avatar-cp8597704793.8597704793.-1",
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp8597704793.8597704793.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "fixed 50.0",
+      "width" : "fixed 50.0"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.3.0.1.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      0,
+      90,
+      300,
+      59
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "align" : "leading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp8597704793.8597704793.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        8,
+        70,
+        0,
+        7
+      ],
+      "spacing" : 2,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      70,
+      98,
+      223,
+      17
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "center",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "padding" : [
+            8,
+            70,
+            0,
+            7
+          ],
+          "parent" : "vstack@4581",
+          "size" : [
+            300,
+            59
+          ],
+          "spacing" : 2
+        }
+      ],
+      "height" : "fixed 17.0",
+      "padding" : [
+        0,
+        0,
+        0,
+        2
+      ],
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      107,
+      0,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 0.0",
+      "width" : "fixed 0.0"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.0.0.1",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      98,
+      83,
+      17
+    ],
+    "kind" : "text",
+    "layout" : {
+      "alignSelf" : "top",
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 83,
+      "fullWidth" : 83,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.0.0.2.0",
+    "style" : {
+      "font" : ".SystemUIFont 14.0",
+      "fontFrom" : "chatListSearchTitle",
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "text" : "Lab Channel",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      157,
+      98,
+      44,
+      17
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 17.0",
+      "width" : "fixed 44.0"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.0.0.5.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 7,
+    "frame" : [
+      157,
+      100,
+      44,
+      17
+    ],
+    "id" : "mono-forum-cp8597704793.8597704793.-1",
+    "kind" : "zstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 44.0",
+            "fixed 17.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@4328",
+          "size" : [
+            44,
+            17
+          ]
+        }
+      ],
+      "height" : "fixed 17.0",
+      "width" : "fixed 44.0"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.0.0.5.0.0.0",
+    "role" : "none",
+    "style" : {
+      "background" : "#99999926",
+      "backgroundFrom" : "alpha(LoomCore.ColorRef.token(\"secondary\"), 0.15)"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 8,
+    "frame" : [
+      159,
+      102,
+      40,
+      13
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fixed 44.0",
+            "fixed 17.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "mono-forum-cp8597704793.8597704793.-1",
+          "size" : [
+            44,
+            17
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 40,
+      "fullWidth" : 40,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.0.0.5.0.0.0.0",
+    "style" : {
+      "font" : ".SystemUIFont 11.0",
+      "fontFrom" : "chatListMonoForum",
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")"
+    },
+    "text" : "DIRECT",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      201,
+      107,
+      85,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.0.0.6",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      286,
+      107,
+      5,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "fixed 5.0"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.0.0.7",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      291,
+      99,
+      0,
+      15
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.0.0.10.0",
+    "style" : {
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")",
+      "opacity" : 0
+    },
+    "visible" : false
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      70,
+      117,
+      223,
+      32
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "top",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "padding" : [
+            8,
+            70,
+            0,
+            7
+          ],
+          "parent" : "vstack@4581",
+          "size" : [
+            300,
+            59
+          ],
+          "spacing" : 2
+        }
+      ],
+      "height" : "fixed 32.0",
+      "spacing" : 3,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.1",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      117,
+      217,
+      34
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "align" : "leading",
+      "containers" : [
+        {
+          "align" : "top",
+          "frame" : [
+            "fill",
+            "fixed 32.0"
+          ],
+          "kind" : "hstack",
+          "parent" : "hstack@4580",
+          "size" : [
+            223,
+            32
+          ],
+          "spacing" : 3
+        }
+      ],
+      "grow" : 1,
+      "height" : "content",
+      "spacing" : 0,
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.1.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 7,
+    "frame" : [
+      70,
+      118,
+      98,
+      17
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@4520",
+          "size" : [
+            217,
+            34
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 17.0",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.1.0.0.0.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 8,
+    "frame" : [
+      70,
+      118,
+      98,
+      16
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "content",
+            "fixed 17.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@4483",
+          "size" : [
+            98,
+            17
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 98,
+      "fullWidth" : 98,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.1.0.0.0.0.0.0.0.0.0",
+    "style" : {
+      "font" : ".SystemUIFont 13.0",
+      "fontFrom" : "body",
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "text" : "🤡 Lab Channel",
+    "visible" : true
+  },
+  {
+    "depth" : 7,
+    "frame" : [
+      70,
+      135,
+      177,
+      16
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@4520",
+          "size" : [
+            217,
+            34
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.1.0.0.0.0.0.1.0",
+    "visible" : true
+  },
+  {
+    "depth" : 8,
+    "frame" : [
+      70,
+      135,
+      177,
+      16
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@4512",
+          "size" : [
+            177,
+            16
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 177,
+      "fullWidth" : 177,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.1.0.0.0.0.0.1.0.0.0",
+    "style" : {
+      "font" : ".SystemUIFont 13.0",
+      "fontFrom" : "body",
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")"
+    },
+    "text" : "Send us your ideas for a post",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      290,
+      117,
+      3,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "top",
+          "frame" : [
+            "fill",
+            "fixed 32.0"
+          ],
+          "kind" : "hstack",
+          "parent" : "hstack@4580",
+          "size" : [
+            223,
+            32
+          ],
+          "spacing" : 3
+        }
+      ],
+      "height" : "content",
+      "width" : "fixed 3.0"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.0.1.1.0.0",
+    "visible" : false
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      0,
+      90,
+      300,
+      24
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topTrailing",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp8597704793.8597704793.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.1.0",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      291,
+      99,
+      0,
+      15
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topTrailing",
+          "kind" : "zstack",
+          "parent" : "zstack@4583",
+          "size" : [
+            300,
+            24
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.1.0.0",
+    "role" : "none",
+    "style" : {
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")"
+    },
+    "visible" : false
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      70,
+      159,
+      229,
+      1
+    ],
+    "kind" : "divider",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp8597704793.8597704793.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.0.0.0.0.0.0.8.5.0",
+    "role" : "none",
+    "style" : {
+      "foreground" : "#EAEAEAFF",
+      "foregroundFrom" : "token(\"separator\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      0,
+      160,
+      300,
+      70
+    ],
+    "id" : "cp8597704792.8597704792.-1",
+    "kind" : "zstack",
+    "label" : "Lab Channel",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "kind" : "list",
+          "parent" : "list@6184",
+          "size" : [
+            300,
+            440
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 70.0",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0",
+    "role" : "button",
+    "tappable" : true,
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      10,
+      170,
+      50,
+      50
+    ],
+    "id" : "avatar-cp8597704792.8597704792.-1",
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp8597704792.8597704792.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "fixed 50.0",
+      "width" : "fixed 50.0"
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0.0.3.0.1.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      0,
+      160,
+      300,
+      59
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "align" : "leading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp8597704792.8597704792.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        8,
+        70,
+        0,
+        7
+      ],
+      "spacing" : 2,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0.0.8.0",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      70,
+      168,
+      223,
+      17
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "center",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "padding" : [
+            8,
+            70,
+            0,
+            7
+          ],
+          "parent" : "vstack@4581",
+          "size" : [
+            300,
+            59
+          ],
+          "spacing" : 2
+        }
+      ],
+      "height" : "fixed 17.0",
+      "padding" : [
+        0,
+        0,
+        0,
+        2
+      ],
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0.0.8.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      177,
+      0,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 0.0",
+      "width" : "fixed 0.0"
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0.0.8.0.0.0.1",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      168,
+      83,
+      17
+    ],
+    "kind" : "text",
+    "layout" : {
+      "alignSelf" : "center",
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 83,
+      "fullWidth" : 83,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0.0.8.0.0.0.2.0",
+    "style" : {
+      "font" : ".SystemUIFont 14.0",
+      "fontFrom" : ".font",
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "text" : "Lab Channel",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      153,
+      177,
+      105,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0.0.8.0.0.0.6",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      258,
+      177,
+      3,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "fixed 3.0"
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0.0.8.0.0.0.7",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      261,
+      169,
+      30,
+      15
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 30,
+      "fullWidth" : 30,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0.0.8.0.0.0.10.0",
+    "style" : {
+      "font" : ".SystemUIFont 12.0",
+      "fontFrom" : ".font",
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")"
+    },
+    "text" : "10:16",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      70,
+      187,
+      223,
+      32
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "top",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "padding" : [
+            8,
+            70,
+            0,
+            7
+          ],
+          "parent" : "vstack@4581",
+          "size" : [
+            300,
+            59
+          ],
+          "spacing" : 2
+        }
+      ],
+      "height" : "fixed 32.0",
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0.0.8.0.1",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      187,
+      223,
+      16
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "top",
+          "frame" : [
+            "fill",
+            "fixed 32.0"
+          ],
+          "kind" : "hstack",
+          "parent" : "hstack@4580",
+          "size" : [
+            223,
+            32
+          ],
+          "spacing" : 0
+        }
+      ],
+      "grow" : 1,
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 223,
+      "fullWidth" : 216,
+      "lines" : 2,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0.0.8.0.1.0.0",
+    "style" : {
+      "font" : ".SystemUIFont 13.0",
+      "fontFrom" : "body",
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")"
+    },
+    "text" : "Results are in: every sample passed",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      70,
+      229,
+      229,
+      1
+    ],
+    "kind" : "divider",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp8597704792.8597704792.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.1.0.0.0.0.0.8.5.0",
+    "role" : "none",
+    "style" : {
+      "foreground" : "#EAEAEAFF",
+      "foregroundFrom" : "token(\"separator\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      0,
+      230,
+      300,
+      70
+    ],
+    "id" : "cp4302737396.4302737396.-1",
+    "kind" : "zstack",
+    "label" : "Lab Group",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "kind" : "list",
+          "parent" : "list@6184",
+          "size" : [
+            300,
+            440
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 70.0",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0",
+    "role" : "button",
+    "tappable" : true,
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      10,
+      240,
+      50,
+      50
+    ],
+    "id" : "avatar-cp4302737396.4302737396.-1",
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp4302737396.4302737396.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "fixed 50.0",
+      "width" : "fixed 50.0"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.3.0.1.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      0,
+      230,
+      300,
+      59
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "align" : "leading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp4302737396.4302737396.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        8,
+        70,
+        0,
+        7
+      ],
+      "spacing" : 2,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      70,
+      238,
+      223,
+      17
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "center",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "padding" : [
+            8,
+            70,
+            0,
+            7
+          ],
+          "parent" : "vstack@4581",
+          "size" : [
+            300,
+            59
+          ],
+          "spacing" : 2
+        }
+      ],
+      "height" : "fixed 17.0",
+      "padding" : [
+        0,
+        0,
+        0,
+        2
+      ],
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      247,
+      0,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 0.0",
+      "width" : "fixed 0.0"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.0.0.1",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      238,
+      69,
+      17
+    ],
+    "kind" : "text",
+    "layout" : {
+      "alignSelf" : "center",
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 69,
+      "fullWidth" : 69,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.0.0.2.0",
+    "style" : {
+      "font" : ".SystemUIFont 14.0",
+      "fontFrom" : ".font",
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "text" : "Lab Group",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      139,
+      247,
+      104,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.0.0.6",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      243,
+      247,
+      0,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "fixed 0.0"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.0.0.7",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      245,
+      241,
+      12,
+      12
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.0.0.9.0",
+    "visible" : true
+  },
+  {
+    "depth" : 7,
+    "frame" : [
+      245,
+      241,
+      12,
+      12
+    ],
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@4343",
+          "size" : [
+            12,
+            12
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.0.0.9.0.0.0",
+    "role" : "none",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      259,
+      239,
+      32,
+      15
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 32,
+      "fullWidth" : 32,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.0.0.10.0",
+    "style" : {
+      "font" : ".SystemUIFont 12.0",
+      "fontFrom" : ".font",
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")"
+    },
+    "text" : "10:04",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      70,
+      257,
+      223,
+      32
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "top",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "padding" : [
+            8,
+            70,
+            0,
+            7
+          ],
+          "parent" : "vstack@4581",
+          "size" : [
+            300,
+            59
+          ],
+          "spacing" : 2
+        }
+      ],
+      "height" : "fixed 32.0",
+      "spacing" : 3,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.1",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      257,
+      217,
+      34
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "align" : "leading",
+      "containers" : [
+        {
+          "align" : "top",
+          "frame" : [
+            "fill",
+            "fixed 32.0"
+          ],
+          "kind" : "hstack",
+          "parent" : "hstack@4580",
+          "size" : [
+            223,
+            32
+          ],
+          "spacing" : 3
+        }
+      ],
+      "grow" : 1,
+      "height" : "content",
+      "spacing" : 0,
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.1.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 7,
+    "frame" : [
+      70,
+      258,
+      23,
+      17
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@4520",
+          "size" : [
+            217,
+            34
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 17.0",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.1.0.0.0.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 8,
+    "frame" : [
+      70,
+      258,
+      23,
+      16
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "content",
+            "fixed 17.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@4483",
+          "size" : [
+            23,
+            17
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 23,
+      "fullWidth" : 23,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.1.0.0.0.0.0.0.0.0.0",
+    "style" : {
+      "font" : ".SystemUIFont 13.0",
+      "fontFrom" : "body",
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "text" : "You",
+    "visible" : true
+  },
+  {
+    "depth" : 7,
+    "frame" : [
+      70,
+      275,
+      49,
+      16
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "parent" : "vstack@4520",
+          "size" : [
+            217,
+            34
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.1.0.0.0.0.0.1.0",
+    "visible" : true
+  },
+  {
+    "depth" : 8,
+    "frame" : [
+      70,
+      275,
+      49,
+      16
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@4512",
+          "size" : [
+            49,
+            16
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 49,
+      "fullWidth" : 49,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.1.0.0.0.0.0.1.0.0.0",
+    "style" : {
+      "font" : ".SystemUIFont 13.0",
+      "fontFrom" : "body",
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")"
+    },
+    "text" : "Contact",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      290,
+      257,
+      3,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "top",
+          "frame" : [
+            "fill",
+            "fixed 32.0"
+          ],
+          "kind" : "hstack",
+          "parent" : "hstack@4580",
+          "size" : [
+            223,
+            32
+          ],
+          "spacing" : 3
+        }
+      ],
+      "height" : "content",
+      "width" : "fixed 3.0"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.0.1.1.0.0",
+    "visible" : false
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      70,
+      299,
+      229,
+      1
+    ],
+    "kind" : "divider",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp4302737396.4302737396.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.2.0.0.0.0.0.8.5.0",
+    "role" : "none",
+    "style" : {
+      "foreground" : "#EAEAEAFF",
+      "foregroundFrom" : "token(\"separator\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      0,
+      300,
+      300,
+      70
+    ],
+    "id" : "cp7770002.7770002.-1",
+    "kind" : "zstack",
+    "label" : "Alice Cooper",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "kind" : "list",
+          "parent" : "list@6184",
+          "size" : [
+            300,
+            440
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 70.0",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0",
+    "role" : "button",
+    "tappable" : true,
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      10,
+      310,
+      50,
+      50
+    ],
+    "id" : "avatar-cp7770002.7770002.-1",
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp7770002.7770002.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "fixed 50.0",
+      "width" : "fixed 50.0"
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.3.0.1.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      0,
+      300,
+      300,
+      59
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "align" : "leading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp7770002.7770002.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        8,
+        70,
+        0,
+        7
+      ],
+      "spacing" : 2,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.0",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      70,
+      308,
+      223,
+      17
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "center",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "padding" : [
+            8,
+            70,
+            0,
+            7
+          ],
+          "parent" : "vstack@4581",
+          "size" : [
+            300,
+            59
+          ],
+          "spacing" : 2
+        }
+      ],
+      "height" : "fixed 17.0",
+      "padding" : [
+        0,
+        0,
+        0,
+        2
+      ],
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      317,
+      0,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 0.0",
+      "width" : "fixed 0.0"
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.0.0.0.1",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      308,
+      85,
+      17
+    ],
+    "kind" : "text",
+    "layout" : {
+      "alignSelf" : "center",
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 85,
+      "fullWidth" : 85,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.0.0.0.2.0",
+    "style" : {
+      "font" : ".SystemUIFont 14.0",
+      "fontFrom" : ".font",
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "text" : "Alice Cooper",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      155,
+      317,
+      86,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.0.0.0.6",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      241,
+      317,
+      0,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "fixed 0.0"
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.0.0.0.7",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      243,
+      311,
+      12,
+      12
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.0.0.0.9.0",
+    "visible" : true
+  },
+  {
+    "depth" : 7,
+    "frame" : [
+      243,
+      311,
+      12,
+      12
+    ],
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@4343",
+          "size" : [
+            12,
+            12
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.0.0.0.9.0.0.0",
+    "role" : "none",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      257,
+      309,
+      34,
+      15
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 34,
+      "fullWidth" : 34,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.0.0.0.10.0",
+    "style" : {
+      "font" : ".SystemUIFont 12.0",
+      "fontFrom" : ".font",
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")"
+    },
+    "text" : "09:38",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      70,
+      327,
+      223,
+      32
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "top",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "padding" : [
+            8,
+            70,
+            0,
+            7
+          ],
+          "parent" : "vstack@4581",
+          "size" : [
+            300,
+            59
+          ],
+          "spacing" : 2
+        }
+      ],
+      "height" : "fixed 32.0",
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.0.1",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      327,
+      223,
+      32
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "top",
+          "frame" : [
+            "fill",
+            "fixed 32.0"
+          ],
+          "kind" : "hstack",
+          "parent" : "hstack@4580",
+          "size" : [
+            223,
+            32
+          ],
+          "spacing" : 0
+        }
+      ],
+      "grow" : 1,
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 223,
+      "fullWidth" : 292,
+      "lines" : 2,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.0.1.0.0",
+    "style" : {
+      "font" : ".SystemUIFont 13.0",
+      "fontFrom" : "body",
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")"
+    },
+    "text" : "the album is on example.org\/trip with code 4815",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      70,
+      369,
+      229,
+      1
+    ],
+    "kind" : "divider",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp7770002.7770002.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.3.0.0.0.0.0.8.5.0",
+    "role" : "none",
+    "style" : {
+      "foreground" : "#EAEAEAFF",
+      "foregroundFrom" : "token(\"separator\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      0,
+      370,
+      300,
+      70
+    ],
+    "id" : "cp7770001.7770001.-1",
+    "kind" : "zstack",
+    "label" : "Saved Messages",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "kind" : "list",
+          "parent" : "list@6184",
+          "size" : [
+            300,
+            440
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 70.0",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0",
+    "role" : "button",
+    "tappable" : true,
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      10,
+      380,
+      50,
+      50
+    ],
+    "id" : "avatar-cp7770001.7770001.-1",
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp7770001.7770001.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "fixed 50.0",
+      "width" : "fixed 50.0"
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0.0.3.0.1.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      0,
+      370,
+      300,
+      59
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "align" : "leading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp7770001.7770001.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        8,
+        70,
+        0,
+        7
+      ],
+      "spacing" : 2,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0.0.8.0",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      70,
+      378,
+      223,
+      17
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "center",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "padding" : [
+            8,
+            70,
+            0,
+            7
+          ],
+          "parent" : "vstack@4581",
+          "size" : [
+            300,
+            59
+          ],
+          "spacing" : 2
+        }
+      ],
+      "height" : "fixed 17.0",
+      "padding" : [
+        0,
+        0,
+        0,
+        2
+      ],
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0.0.8.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      387,
+      0,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 0.0",
+      "width" : "fixed 0.0"
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0.0.8.0.0.0.1",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      378,
+      111,
+      17
+    ],
+    "kind" : "text",
+    "layout" : {
+      "alignSelf" : "center",
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 111,
+      "fullWidth" : 111,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0.0.8.0.0.0.2.0",
+    "style" : {
+      "font" : ".SystemUIFont 14.0",
+      "fontFrom" : ".font",
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "text" : "Saved Messages",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      181,
+      387,
+      73,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0.0.8.0.0.0.6",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      254,
+      387,
+      3,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "fixed 3.0"
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0.0.8.0.0.0.7",
+    "visible" : false
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      257,
+      379,
+      34,
+      15
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "center",
+          "frame" : [
+            "fill",
+            "fixed 17.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            0,
+            0,
+            2
+          ],
+          "parent" : "hstack@4348",
+          "size" : [
+            223,
+            17
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 34,
+      "fullWidth" : 34,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0.0.8.0.0.0.10.0",
+    "style" : {
+      "font" : ".SystemUIFont 12.0",
+      "fontFrom" : ".font",
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")"
+    },
+    "text" : "09:35",
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      70,
+      397,
+      223,
+      32
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "top",
+      "containers" : [
+        {
+          "align" : "leading",
+          "kind" : "vstack",
+          "padding" : [
+            8,
+            70,
+            0,
+            7
+          ],
+          "parent" : "vstack@4581",
+          "size" : [
+            300,
+            59
+          ],
+          "spacing" : 2
+        }
+      ],
+      "height" : "fixed 32.0",
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0.0.8.0.1",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      70,
+      397,
+      223,
+      16
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "top",
+          "frame" : [
+            "fill",
+            "fixed 32.0"
+          ],
+          "kind" : "hstack",
+          "parent" : "hstack@4580",
+          "size" : [
+            223,
+            32
+          ],
+          "spacing" : 0
+        }
+      ],
+      "grow" : 1,
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 223,
+      "fullWidth" : 87,
+      "lines" : 2,
+      "truncated" : false
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0.0.8.0.1.0.0",
+    "style" : {
+      "font" : ".SystemUIFont 13.0",
+      "fontFrom" : "body",
+      "foreground" : "#999999FF",
+      "foregroundFrom" : "token(\"secondary\")"
+    },
+    "text" : "📎 The report",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      70,
+      439,
+      229,
+      1
+    ],
+    "kind" : "divider",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fill",
+            "fixed 70.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "cp7770001.7770001.-1",
+          "size" : [
+            300,
+            70
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.0.0.2.4.0.0.0.0.0.8.5.0",
+    "role" : "none",
+    "style" : {
+      "foreground" : "#EAEAEAFF",
+      "foregroundFrom" : "token(\"separator\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      10,
+      50,
+      280,
+      30
+    ],
+    "id" : "header-search",
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@155",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 280.0"
+    },
+    "path" : "@0.0.3.2.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@155",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 800.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.3.4",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      10,
+      50,
+      280,
+      30
+    ],
+    "id" : "search-border",
+    "kind" : "rect",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@152",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 280.0"
+    },
+    "path" : "@0.0.3.4.1.0.0",
+    "role" : "none",
+    "style" : {
+      "borderColor" : "#EAEAEABF",
+      "borderColorFrom" : "alpha(LoomCore.ColorRef.token(\"separator\"), 0.75)",
+      "borderWidth" : 1,
+      "cornerRadius" : 15
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      130,
+      13,
+      39,
+      20
+    ],
+    "id" : "header-title",
+    "kind" : "zstack",
+    "label" : "Chats",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@152",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 20.0",
+      "width" : "fixed 39.0"
+    },
+    "path" : "@0.0.3.4.6.0.0",
+    "role" : "button",
+    "tappable" : true,
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      130,
+      14,
+      39,
+      17
+    ],
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 39.0",
+            "fixed 20.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "header-title",
+          "size" : [
+            39,
+            20
+          ]
+        }
+      ],
+      "height" : "fixed 17.0",
+      "width" : "fixed 39.0"
+    },
+    "measurement" : {
+      "availableWidth" : 39,
+      "fullWidth" : 39,
+      "lines" : 1,
+      "truncated" : false
+    },
+    "path" : "@0.0.3.4.6.0.0.0",
+    "role" : "none",
+    "style" : {
+      "font" : ".SystemUIFont 14.0",
+      "fontFrom" : "row",
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "text" : "Chats",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      256,
+      10,
+      30,
+      30
+    ],
+    "id" : "header-compose",
+    "kind" : "button",
+    "label" : "Compose",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@152",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 30.0"
+    },
+    "path" : "@0.0.3.4.7.0.0.0",
+    "role" : "button",
+    "tappable" : true,
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      256,
+      10,
+      30,
+      30
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fixed 30.0",
+            "fixed 30.0"
+          ],
+          "kind" : "button",
+          "parent" : "header-compose",
+          "size" : [
+            30,
+            30
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 30.0"
+    },
+    "path" : "@0.0.3.4.7.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      256,
+      10,
+      30,
+      30
+    ],
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fixed 30.0",
+            "fixed 30.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@126",
+          "size" : [
+            30,
+            30
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.3.4.7.0.0.0.0.0.0",
+    "role" : "none",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      226,
+      10,
+      30,
+      30
+    ],
+    "id" : "header-proxy",
+    "kind" : "button",
+    "label" : "Proxy settings",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@152",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 30.0"
+    },
+    "path" : "@0.0.3.4.8.0.0.0",
+    "role" : "button",
+    "tappable" : true,
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      226,
+      10,
+      30,
+      30
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fixed 30.0",
+            "fixed 30.0"
+          ],
+          "kind" : "button",
+          "parent" : "header-proxy",
+          "size" : [
+            30,
+            30
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 30.0"
+    },
+    "path" : "@0.0.3.4.8.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      226,
+      10,
+      30,
+      30
+    ],
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fixed 30.0",
+            "fixed 30.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@142",
+          "size" : [
+            30,
+            30
+          ]
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "path" : "@0.0.3.4.8.0.0.0.0.0.0",
+    "role" : "none",
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      235,
+      19,
+      11,
+      11
+    ],
+    "kind" : "spinner",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fixed 30.0",
+            "fixed 30.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@142",
+          "size" : [
+            30,
+            30
+          ]
+        }
+      ],
+      "height" : "fixed 11.0",
+      "width" : "fixed 11.0"
+    },
+    "path" : "@0.0.3.4.8.0.0.0.0.1.0.0",
+    "role" : "none",
+    "style" : {
+      "foreground" : "#2481CCFF",
+      "foregroundFrom" : "token(\"accentIcon\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      0,
+      89,
+      300,
+      1
+    ],
+    "id" : "header-border",
+    "kind" : "divider",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 300.0",
+            "fixed 800.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@152",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "fixed 1.0",
+      "width" : "fixed 300.0"
+    },
+    "path" : "@0.0.3.4.9",
+    "role" : "none",
+    "style" : {
+      "foreground" : "#EAEAEAFF",
+      "foregroundFrom" : "token(\"separator\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      280,
+      30
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "height" : "fixed 30.0",
+      "width" : "fixed 280.0"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      280,
+      30
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 280.0",
+            "fixed 30.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@21",
+          "size" : [
+            280,
+            30
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 280.0"
+    },
+    "path" : "@0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      0,
+      0,
+      280,
+      30
+    ],
+    "kind" : "rect",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 280.0",
+            "fixed 30.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@10",
+          "size" : [
+            280,
+            30
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 280.0"
+    },
+    "path" : "@0.0.0.0.0",
+    "role" : "none",
+    "style" : {
+      "background" : "#FFFFFFFF",
+      "backgroundFrom" : "rgba(4294967295)"
+    },
+    "visible" : true
+  },
+  {
+    "clippedBy" : [
+      "viewport"
+    ],
+    "depth" : 2,
+    "frame" : [
+      88,
+      0,
+      280,
+      30
+    ],
+    "id" : "search-holder",
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 280.0",
+            "fixed 30.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@10",
+          "size" : [
+            280,
+            30
+          ]
+        }
+      ],
+      "height" : "fixed 30.0",
+      "width" : "fixed 280.0"
+    },
+    "path" : "@0.0.0.0.1",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      92,
+      9,
+      12,
+      12
+    ],
+    "id" : "search-icon",
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 280.0",
+            "fixed 30.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "search-holder",
+          "size" : [
+            280,
+            30
+          ]
+        }
+      ],
+      "height" : "fixed 12.0",
+      "width" : "fixed 12.0"
+    },
+    "path" : "@0.0.0.0.1.0",
+    "role" : "none",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      113,
+      7,
+      80,
+      15
+    ],
+    "id" : "search-placeholder",
+    "kind" : "image",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 280.0",
+            "fixed 30.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "search-holder",
+          "size" : [
+            280,
+            30
+          ]
+        }
+      ],
+      "height" : "fixed 15.0",
+      "width" : "fixed 80.0"
+    },
+    "path" : "@0.0.0.0.1.1.0",
+    "role" : "none",
+    "visible" : true
+  },
+  {
+    "clippedBy" : [
+      "viewport"
+    ],
+    "depth" : 2,
+    "frame" : [
+      111,
+      7,
+      219,
+      21
+    ],
+    "id" : "search-editor",
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 280.0",
+            "fixed 30.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@10",
+          "size" : [
+            280,
+            30
+          ]
+        }
+      ],
+      "height" : "fixed 21.0",
+      "width" : "fixed 219.0"
+    },
+    "path" : "@0.0.0.0.2",
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      219,
+      21
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      219,
+      17
+    ],
+    "id" : "query",
+    "kind" : "textField",
+    "label" : "Search (⌘K)",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "parent" : "zstack@1",
+          "size" : [
+            219,
+            21
+          ]
+        }
+      ],
+      "height" : "fixed 17.0",
+      "width" : "fill"
+    },
+    "path" : "@0.0",
+    "style" : {
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "rgba(255)"
+    },
+    "tappable" : true,
+    "value" : 0,
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "top",
+      "height" : "fill",
+      "width" : "fill"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      800
+    ],
+    "kind" : "vstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "top",
+          "kind" : "zstack",
+          "parent" : "zstack@45",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        712,
+        0,
+        0,
+        0
+      ],
+      "spacing" : 0,
+      "width" : "content"
+    },
+    "path" : "@0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      0,
+      712,
+      300,
+      88
+    ],
+    "id" : "fade",
+    "kind" : "rect",
+    "layout" : {
+      "containers" : [
+        {
+          "kind" : "vstack",
+          "padding" : [
+            712,
+            0,
+            0,
+            0
+          ],
+          "parent" : "vstack@1",
+          "size" : [
+            300,
+            800
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 88.0",
+      "width" : "fill"
+    },
+    "path" : "@0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      0,
+      0,
+      300,
+      784
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "top",
+          "kind" : "zstack",
+          "parent" : "zstack@45",
+          "size" : [
+            300,
+            800
+          ]
+        }
+      ],
+      "height" : "content",
+      "padding" : [
+        736,
+        0,
+        0,
+        0
+      ],
+      "spacing" : 0,
+      "width" : "fill"
+    },
+    "path" : "@0.1.0",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      20,
+      736,
+      260,
+      48
+    ],
+    "id" : "tabs",
+    "kind" : "zstack",
+    "label" : "Tabs",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "kind" : "hstack",
+          "padding" : [
+            736,
+            0,
+            0,
+            0
+          ],
+          "parent" : "hstack@40",
+          "size" : [
+            300,
+            784
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 48.0",
+      "width" : "fixed 260.0"
+    },
+    "path" : "@0.1.0.0",
+    "role" : "tabGroup",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      20,
+      736,
+      260,
+      48
+    ],
+    "id" : "tabs.items",
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 260.0",
+            "fixed 48.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "tabs",
+          "size" : [
+            260,
+            48
+          ]
+        }
+      ],
+      "height" : "fixed 48.0",
+      "width" : "fixed 260.0"
+    },
+    "path" : "@0.1.0.0.0",
+    "style" : {
+      "background" : "#00000000",
+      "backgroundFrom" : "rgba(0)"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      24,
+      740,
+      63,
+      40
+    ],
+    "hoverable" : true,
+    "id" : "tabs.item.2isc0g3k63byu",
+    "kind" : "zstack",
+    "label" : "Contacts",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 260.0",
+            "fixed 48.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "tabs.items",
+          "size" : [
+            260,
+            48
+          ]
+        }
+      ],
+      "height" : "fixed 40.0",
+      "width" : "fixed 63.0"
+    },
+    "path" : "@0.1.0.0.0.0.0.0",
+    "role" : "radioButton",
+    "style" : {
+      "background" : "#00000000",
+      "backgroundFrom" : "rgba(0)"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      24,
+      740,
+      63,
+      40
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 63.0",
+            "fixed 40.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "tabs.item.2isc0g3k63byu",
+          "size" : [
+            63,
+            40
+          ]
+        }
+      ],
+      "height" : "fixed 40.0",
+      "width" : "fixed 63.0"
+    },
+    "path" : "@0.1.0.0.0.0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      32,
+      736,
+      48,
+      48
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 63.0",
+            "fixed 40.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@31",
+          "size" : [
+            63,
+            40
+          ]
+        }
+      ],
+      "height" : "fixed 48.0",
+      "width" : "fixed 48.0"
+    },
+    "path" : "@0.1.0.0.0.0.0.0.0.0.0",
+    "style" : {
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      87,
+      740,
+      63,
+      40
+    ],
+    "hoverable" : true,
+    "id" : "tabs.item.1ylznbtyhslzx",
+    "kind" : "zstack",
+    "label" : "Recent Calls",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 260.0",
+            "fixed 48.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "tabs.items",
+          "size" : [
+            260,
+            48
+          ]
+        }
+      ],
+      "height" : "fixed 40.0",
+      "width" : "fixed 63.0"
+    },
+    "path" : "@0.1.0.0.0.0.1.0",
+    "role" : "radioButton",
+    "style" : {
+      "background" : "#00000000",
+      "backgroundFrom" : "rgba(0)"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      87,
+      740,
+      63,
+      40
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 63.0",
+            "fixed 40.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "tabs.item.1ylznbtyhslzx",
+          "size" : [
+            63,
+            40
+          ]
+        }
+      ],
+      "height" : "fixed 40.0",
+      "width" : "fixed 63.0"
+    },
+    "path" : "@0.1.0.0.0.0.1.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      95,
+      736,
+      48,
+      48
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 63.0",
+            "fixed 40.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@31",
+          "size" : [
+            63,
+            40
+          ]
+        }
+      ],
+      "height" : "fixed 48.0",
+      "width" : "fixed 48.0"
+    },
+    "path" : "@0.1.0.0.0.0.1.0.0.0.0",
+    "style" : {
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      150,
+      740,
+      63,
+      40
+    ],
+    "hoverable" : true,
+    "id" : "tabs.item.2j7f4nj7zeepv",
+    "kind" : "zstack",
+    "label" : "Chats",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 260.0",
+            "fixed 48.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "tabs.items",
+          "size" : [
+            260,
+            48
+          ]
+        }
+      ],
+      "height" : "fixed 40.0",
+      "width" : "fixed 63.0"
+    },
+    "path" : "@0.1.0.0.0.0.2.0",
+    "role" : "radioButton",
+    "style" : {
+      "background" : "#00000000",
+      "backgroundFrom" : "rgba(0)"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      150,
+      740,
+      63,
+      40
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 63.0",
+            "fixed 40.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "tabs.item.2j7f4nj7zeepv",
+          "size" : [
+            63,
+            40
+          ]
+        }
+      ],
+      "height" : "fixed 40.0",
+      "width" : "fixed 63.0"
+    },
+    "path" : "@0.1.0.0.0.0.2.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      158,
+      736,
+      48,
+      48
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 63.0",
+            "fixed 40.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@31",
+          "size" : [
+            63,
+            40
+          ]
+        }
+      ],
+      "height" : "fixed 48.0",
+      "width" : "fixed 48.0"
+    },
+    "path" : "@0.1.0.0.0.0.2.0.0.0.0",
+    "style" : {
+      "foreground" : "#2481CCFF",
+      "foregroundFrom" : "token(\"accentIcon\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      213,
+      740,
+      63,
+      40
+    ],
+    "hoverable" : true,
+    "id" : "tabs.item.2izdnkvpw99zs",
+    "kind" : "zstack",
+    "label" : "Settings",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 260.0",
+            "fixed 48.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "tabs.items",
+          "size" : [
+            260,
+            48
+          ]
+        }
+      ],
+      "height" : "fixed 40.0",
+      "width" : "fixed 63.0"
+    },
+    "path" : "@0.1.0.0.0.0.3.0",
+    "role" : "radioButton",
+    "style" : {
+      "background" : "#00000000",
+      "backgroundFrom" : "rgba(0)"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      213,
+      740,
+      63,
+      40
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 63.0",
+            "fixed 40.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "tabs.item.2izdnkvpw99zs",
+          "size" : [
+            63,
+            40
+          ]
+        }
+      ],
+      "height" : "fixed 40.0",
+      "width" : "fixed 63.0"
+    },
+    "path" : "@0.1.0.0.0.0.3.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 6,
+    "frame" : [
+      221,
+      736,
+      48,
+      48
+    ],
+    "kind" : "media",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 63.0",
+            "fixed 40.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "zstack@31",
+          "size" : [
+            63,
+            40
+          ]
+        }
+      ],
+      "height" : "fixed 48.0",
+      "width" : "fixed 48.0"
+    },
+    "path" : "@0.1.0.0.0.0.3.0.0.0.0",
+    "style" : {
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "visible" : true
+  },
+  {
+    "depth" : 0,
+    "frame" : [
+      0,
+      0,
+      340,
+      80
+    ],
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "height" : "fill",
+      "padding" : [
+        20,
+        20,
+        20,
+        20
+      ],
+      "width" : "fill"
+    },
+    "path" : "@0",
+    "visible" : true
+  },
+  {
+    "depth" : 1,
+    "frame" : [
+      20,
+      20,
+      40,
+      40
+    ],
+    "hoverable" : true,
+    "id" : "connecting",
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "kind" : "zstack",
+          "padding" : [
+            20,
+            20,
+            20,
+            20
+          ],
+          "parent" : "zstack@14",
+          "size" : [
+            340,
+            80
+          ]
+        }
+      ],
+      "height" : "fixed 40.0",
+      "width" : "fixed 40.0"
+    },
+    "path" : "@0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      20,
+      20,
+      40,
+      40
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 40.0",
+            "fixed 40.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "connecting",
+          "size" : [
+            40,
+            40
+          ]
+        }
+      ],
+      "height" : "fixed 40.0",
+      "padding" : [
+        0,
+        10,
+        0,
+        2
+      ],
+      "spacing" : 0,
+      "width" : "fixed 40.0"
+    },
+    "path" : "@0.0.0.0",
+    "visible" : true
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      30,
+      40,
+      28,
+      0
+    ],
+    "kind" : "spacer",
+    "layout" : {
+      "containers" : [
+        {
+          "frame" : [
+            "fixed 40.0",
+            "fixed 40.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            10,
+            0,
+            2
+          ],
+          "parent" : "hstack@9",
+          "size" : [
+            40,
+            40
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "fixed 28.0"
+    },
+    "path" : "@0.0.0.0.0",
+    "visible" : false
+  },
+  {
+    "depth" : 3,
+    "frame" : [
+      58,
+      20,
+      0,
+      40
+    ],
+    "id" : "text-clip",
+    "kind" : "zstack",
+    "layout" : {
+      "align" : "topLeading",
+      "containers" : [
+        {
+          "frame" : [
+            "fixed 40.0",
+            "fixed 40.0"
+          ],
+          "kind" : "hstack",
+          "padding" : [
+            0,
+            10,
+            0,
+            2
+          ],
+          "parent" : "hstack@9",
+          "size" : [
+            40,
+            40
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "fixed 40.0",
+      "width" : "fixed 0.0"
+    },
+    "path" : "@0.0.0.0.1",
+    "visible" : false
+  },
+  {
+    "depth" : 4,
+    "frame" : [
+      58,
+      20,
+      0,
+      40
+    ],
+    "kind" : "hstack",
+    "layout" : {
+      "align" : "leading",
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 0.0",
+            "fixed 40.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "text-clip",
+          "size" : [
+            0,
+            40
+          ]
+        }
+      ],
+      "height" : "fixed 40.0",
+      "spacing" : 0,
+      "width" : "fixed 0.0"
+    },
+    "path" : "@0.0.0.0.1.0.0",
+    "visible" : false
+  },
+  {
+    "depth" : 5,
+    "frame" : [
+      58,
+      32,
+      0,
+      16
+    ],
+    "id" : "text",
+    "kind" : "text",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "leading",
+          "frame" : [
+            "fixed 0.0",
+            "fixed 40.0"
+          ],
+          "kind" : "hstack",
+          "parent" : "hstack@5",
+          "size" : [
+            0,
+            40
+          ],
+          "spacing" : 0
+        }
+      ],
+      "height" : "content",
+      "width" : "content"
+    },
+    "measurement" : {
+      "availableWidth" : 0,
+      "fullWidth" : 140,
+      "lines" : 1,
+      "truncated" : true
+    },
+    "path" : "@0.0.0.0.1.0.0.0",
+    "role" : "staticText",
+    "style" : {
+      "font" : ".SystemUIFont 13.0",
+      "fontFrom" : "headline",
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "text" : "Connecting To Proxy...",
+    "visible" : false
+  },
+  {
+    "depth" : 2,
+    "frame" : [
+      30,
+      30,
+      20,
+      20
+    ],
+    "id" : "progress",
+    "kind" : "infiniteProgress",
+    "layout" : {
+      "containers" : [
+        {
+          "align" : "topLeading",
+          "frame" : [
+            "fixed 40.0",
+            "fixed 40.0"
+          ],
+          "kind" : "zstack",
+          "parent" : "connecting",
+          "size" : [
+            40,
+            40
+          ]
+        }
+      ],
+      "height" : "fixed 20.0",
+      "width" : "fixed 20.0"
+    },
+    "path" : "@0.0.0.1",
+    "style" : {
+      "foreground" : "#000000FF",
+      "foregroundFrom" : "token(\"text\")"
+    },
+    "visible" : true
+  }
+]

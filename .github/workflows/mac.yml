@@ -1,0 +1,36 @@
+name: A package on the Mac
+
+on:
+  push:
+    branches: ['ci-*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        # After and before the change.
+        sha: [fd223111a5df2bb1a90d81b90e0cb5db7046edfc, 7d3ddda87c853fd1a9e1acd6b9cd554d7a532582]
+    name: LoomStore ${{ matrix.sha }}
+    # The Apple machines are often out of capacity.
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: ci/package.sh ${{ matrix.sha }} LoomStore
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "mac-${{ matrix.sha }}", path: "${{ runner.temp }}/out", retention-days: 7 }

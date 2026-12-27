@@ -1,0 +1,13 @@
+sandbox_extension_issue_file_to_process failed for /Users/idkemty/tg-windows-fix/packages/TelegramHost/.build/debug/Telegram gpui.app: 1 (Operation not permitted)
+2026-12-27 10:25:56.596 Telegram[57770:124471878] OfflineAccountSeed: switched to the offline account
+2026-12-27 10:25:56.679 Telegram[57770:124471808] Loom checkout chatlist.shell: compiling in-process, the compile service failed: no Loom compiler is installed in this process
+2026-12-27 10:25:56.686 Telegram[57770:124471808] Loom checkout chatlist.shell: 1:8: ./chatlist.header-plan.loom: module importer leaves the source directory
+2026-12-27 10:25:56.736 Telegram[57770:124471808] Loom checkout settings.root: 23:8: ./settings.peer-title.shared.loom: module importer leaves the source directory
+2026-12-27 10:25:56.754 Telegram[57770:124471808] Loom checkout main.tabbar: 1:8: ./chatlist.shared.loom: module importer leaves the source directory
+2026-12-27 10:25:56.768 Telegram[57770:124471808] Loom checkout chatlist.header: 3:8: ./chatlist.header-button.view.loom: module importer leaves the source directory
+2026-12-27 10:25:56.847 Telegram[57770:124471760] Loom checkout chatlist.list: 9:8: ./chatlist.banners.loom: module importer leaves the source directory
+2026-12-27 10:25:57.011 Telegram[57770:124471808] Loom checkout channel.create: 10:8: ./compose.username_status.loom: module importer leaves the source directory
+SQL error 1: no such table: t19 on SQL
+SQL error 1: no such table: t19 on SQL
+SQL error 1: no such table: t19 on SQL
+SQL error 1: no such table: t19 on SQL
