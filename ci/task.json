@@ -1,26 +1,6 @@
 {
-  "page_tests": {
-    "ChannelSettingsUI/channel.visibility": [
-      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
-      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
-    ],
-    "ChatListUI/channel.create": [
-      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
-      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
-    ],
-    "ChatListUI/group.create": [
-      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
-      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
-    ],
-    "StarsUI/stars.selfauction": [
-      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
-      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
-    ],
-    "StarsUI/stars.auctionpreview": [
-      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
-      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
-    ]
-  },
+  "app": "aaa0d3680fde1587f5e4e10e0526169a74aa4427",
+  "after_app": "8fbc4d28bc00768bde73ffea56c11c6545ad3943",
   "systems": [
     "ubuntu-24.04"
   ]
