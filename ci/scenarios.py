@@ -104,6 +104,13 @@ SCENARIOS = {
         "only_for_this_check": {VALUES + "input.values.loom": {"promptTitle": "Country", "values": COUNTRIES}},
         "words": ["Country", "Germany"],
     },
+    # more-refused-changes-are-shown: nobody has this id, so the app itself refuses the request
+    "username-refused": {
+        "steps": [*opened("settings.username"), *tap("lab_archive", wait=2), *tap("primary", wait=4)], "first": 6,
+        "only_for_this_check": {SETTINGS + "settings.username.loom": {"me": {"id": "7779999"}, "name": "lab_notes", "seeded": True, "usernames": {"username": "lab_notes", "items": [
+            {"username": "lab_notes", "active": True, "editable": True}, {"username": "lab_news", "active": True, "editable": False}, {"username": "lab_archive", "active": False, "editable": False}]}}},
+        "words": ["An error occurred"], "controls": ["lab_archive"],
+    },
     # one-pack-reference: a sticker of the repository stands for the ones of the account
     "sticker-chat": {
         "steps": steps(f"--open chat.screen --peer {FRIEND} --wait 9"), "media": STICKER, "size": "1100x900",
