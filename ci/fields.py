@@ -129,11 +129,11 @@ def run(scene, side, theme):
         picture(f"{name}-0-start", main)
         say(f"{name}: runs " + "; ".join(f"{ask('readlink', f'/proc/{one}/exe')} {digest(f'/proc/{one}/exe')}" for one in running))
 
-        def click(place):
+        def click(place, wait=1.5):
             ask("xdotool", "mousemove", "--window", main, *place)
             time.sleep(0.4)
             ask("xdotool", "click", 1)
-            time.sleep(1.5)
+            time.sleep(wait)
 
         def rest():
             ask("xdotool", "mousemove", "--window", main, *what.get("rest", (640, 400)))
@@ -163,8 +163,10 @@ def run(scene, side, theme):
                 ask("xdotool", "key", what["elsewhere"])
                 time.sleep(1.5)
             else:
-                click(what["elsewhere"])
-            rest()
+                # A story goes on soon after its field has lost the keyboard.
+                click(what["elsewhere"], what.get("quick", 1.5))
+            if not what.get("quick"):
+                rest()
             picture(f"{name}-5-other-field", main)
     finally:
         if other and other.poll() is None:
