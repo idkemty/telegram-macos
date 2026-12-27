@@ -1,6 +1,6 @@
 {
-  "tests": {
-    "d15b0a6415f7de871b4b28e4cb6b6d56b51dfbd1": ["InputDataUI"],
-    "8d1956c3aa930c8f51d80549f2649f6a3863aa2f": ["InputDataUI"]
-  }
+  "app": "ad5ec317298a0ce79272fa85a7631a216c1972ff",
+  "after_app": "60c151e0266f23926279d244944fffe087f68cee",
+  "scenarios": ["sticker-chat", "sticker-panel", "message-lab"],
+  "systems": ["ubuntu-24.04"]
 }

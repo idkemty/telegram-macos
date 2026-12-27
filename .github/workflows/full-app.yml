@@ -20,13 +20,15 @@ defaults:
 env:
   PYTHONUTF8: "1"
   PYTHONDONTWRITEBYTECODE: "1"
-  GIT_CONFIG_COUNT: 3
+  GIT_CONFIG_COUNT: 4
   GIT_CONFIG_KEY_0: core.longpaths
   GIT_CONFIG_VALUE_0: "true"
   GIT_CONFIG_KEY_1: core.symlinks
   GIT_CONFIG_VALUE_1: "true"
   GIT_CONFIG_KEY_2: url.https://github.com/.insteadOf
   GIT_CONFIG_VALUE_2: "git@github.com:"
+  GIT_CONFIG_KEY_3: core.autocrlf
+  GIT_CONFIG_VALUE_3: "false"
 
 jobs:
   plan:
