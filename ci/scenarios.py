@@ -36,7 +36,7 @@ def opened(screen, *more):
 
 
 def pack_emoji(number):
-    return tap("k3.tap.entertainments", "pack_8800002", f"a.set_8800002.8_{number}", wait=3)
+    return tap("k3.tap.entertainments", "pack_8800002", f"a.set_8800002.5_{number}", wait=3)
 
 
 def session(number, device, platform, app, **more):
@@ -122,7 +122,7 @@ SCENARIOS = {
     "stake-typed": {
         "steps": [*opened("chat.dice.stake"), *tap("stake"), "--type", "5", "--wait", "1", *tap("title", wait=2)], "first": 10,
         "only_for_this_check": {"packages/ChatUI/Sources/ChatUI/Loom/chat.dice.stake.loom": {
-            "game": {"parameters": [], "previousStake": 1000000000}, "funds": {"available": True, "balance": 90000000000}, "configuredMin": 100000000, "configuredMax": 50000000000,
+            "without_host": True, "game": {"parameters": [], "previousStake": 1000000000}, "funds": {"available": True, "balance": 90000000000}, "configuredMin": 100000000, "configuredMax": 50000000000,
             "presets": [2000000000], "usdRate": 3, "stake": "1",
             "replace": {'.id("title")': '.id("title").onTap { game = ["parameters": [], "previousStake": 20000000000]; emit("change", "game") }'}}},
         "controls": ["stake", "usd"],
@@ -136,7 +136,7 @@ SCENARIOS = {
     },
     # First the panel, then an emoji and a sticker of the packs of the account as sent messages.
     "emoji-pack": {
-        "steps": [*steps(f"--open chat.screen --peer {FRIEND} --wait 6"), *tap("k3.tap.entertainments", "pack_8800002", "a.set_8800002.8_8820002", wait=4), *steps("--key return --wait 5")], "first": 14, "media": STICKER, "size": "1100x900",
+        "steps": [*steps(f"--open chat.screen --peer {FRIEND} --wait 6"), *tap("k3.tap.entertainments", "pack_8800002", "a.set_8800002.5_8820002", wait=4), *steps("--key return --wait 5")], "first": 14, "media": STICKER, "size": "1100x900",
     },
     "sticker-pack": {
         "steps": [*steps(f"--open chat.screen --peer {FRIEND} --wait 6"), *tap("k3.tap.entertainments", wait=4), *steps("--click 918,864 --wait 4"), *steps("--click 846,334 --wait 5")], "first": 14, "media": STICKER, "size": "1100x900",
@@ -145,7 +145,7 @@ SCENARIOS = {
     **{f"sent-emoji-{name}": {
         "steps": [*steps(f"--open chat.screen --peer {FRIEND} --wait 6"), *said, *steps("--key return --wait 2 --wait 1 --wait 1 --wait 1 --wait 1 --wait 1 --wait 1")], "media": STICKER, "size": "1100x900",
     } for name, said in {
-        "alone": pack_emoji("8820002"), "with-text": [*pack_emoji("8820002"), "--type", " and a text", "--wait", "1"], "two": [*pack_emoji("8820003"), *tap("a.set_8800002.8_8820004")],
+        "alone": pack_emoji("8820002"), "with-text": [*pack_emoji("8820002"), "--type", " and a text", "--wait", "1"], "two": [*pack_emoji("8820003"), *tap("a.set_8800002.5_8820004")],
         "ordinary": [*tap("k3.tap.entertainments", wait=3), "--type", "\U0001F600", "--wait", "1"], "ordinary-with-text": [*tap("k3.tap.entertainments", wait=3), "--type", "\U0001F600 and a text", "--wait", "1"],
     }.items()},
     "message-lab": {

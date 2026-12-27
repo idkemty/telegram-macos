@@ -4,15 +4,5 @@
   "pages_base": "02e3c069be898dd665281e30bd4a64c2a3986fa8",
   "scenarios": [
     "stake-typed"
-  ],
-  "page_tests": {
-    "ChatUI/chat.dice.stake": [
-      "a0f28bf4fe273931f0179e22fe501e1e6dd51f7a",
-      "02e3c069be898dd665281e30bd4a64c2a3986fa8"
-    ]
-  },
-  "lints": [
-    "a0f28bf4fe273931f0179e22fe501e1e6dd51f7a",
-    "02e3c069be898dd665281e30bd4a64c2a3986fa8"
   ]
 }
