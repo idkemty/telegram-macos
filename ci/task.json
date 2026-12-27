@@ -1,13 +1,14 @@
 {
   "tests": {
-    "90349afdd2cd647dbac43c2542b91fa01ec3ddac": [
-      "AIAssistantUI"
+    "e709ebc484e2c5c84fff740356c7d042672a28c8": [
+      "ChatUI",
+      "ChatUI@78baca5598a899ebc7da99e1b7b5347bbab52c57"
     ],
     "78baca5598a899ebc7da99e1b7b5347bbab52c57": [
-      "AIAssistantUI"
+      "ChatUI"
     ]
   },
   "systems": [
-    "windows-2022"
+    "ubuntu-24.04"
   ]
 }
