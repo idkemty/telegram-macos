@@ -1,12 +1,7 @@
 {
-  "app": "dac6dbc5b2cf8afa68b6e3c613def0de7b740ada",
-  "pages": "4f24a514173fc6e642c7dfc0eb1ba6d23ebd83d0",
-  "pages_base": "d15b0a6415f7de871b4b28e4cb6b6d56b51dfbd1",
-  "scenarios": [
-    "channel-over-limit",
-    "channel-over-limit-shakes"
-  ],
-  "systems": [
-    "windows-2022"
-  ]
+  "tests": {
+    "ef11391f88526ba34c33e5a500617424fd8a4879": ["BusinessUI", "ChannelSettingsUI", "PeerModerationUI", "SettingsUI"],
+    "435571c8e6c0f6063f847d08245b1ca46810dce0": ["SettingsUI"],
+    "f9b24fe0ff34182fdd720e61aa456151a12195fb": ["BusinessUI", "InputDataUI"]
+  }
 }
