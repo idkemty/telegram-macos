@@ -14,12 +14,19 @@ for target in x86_64-apple-macosx10.13 x86_64-apple-macosx10.14 arm64-apple-maco
     if swiftc -typecheck -target "$target" "$here/line.swift" > "$out/line-$target.log" 2>&1; then echo "$target: compiles"; else echo "$target: $(grep -aoE 'error: .*' "$out/line-$target.log" | sort -u | tr '\n' ';')"; fi
 done
 
+echo "== The same line in a test of a package for macOS 10.13"
+swift test --package-path "$here/LineCheck" --scratch-path "$RUNNER_TEMP/p-line" -v > "$out/line.log" 2>&1; result=$?
+targets() { grep -aE "module-name $1 " "$out/line.log" | grep -oE -- '-target [^ ]+' | sort -u | tr '\n' ' '; }
+echo "exit $result; the library is compiled with $(targets LineCheck), its tests with $(targets LineCheckTests)"
+grep -aE "error: |^Test Case .*(passed|failed)" "$out/line.log" | sort -u | cut -c1-300
+[ $result = 0 ] || bad=1
+
 errors() { grep -aE 'error: |fatal|[Uu]ndefined' "$1" | sort -u | cut -c1-400 | head -30 | sed 's/^/    /'; }
 build() { # <label> <package> [options]
     local label=$1 package=$2 try log; shift 2
     for try in 1 2; do
         log="$out/$label-$package-$try.log"
-        swift build --package-path "packages/$package" --scratch-path "$RUNNER_TEMP/p-$package" "$@" > "$log" 2>&1 && { echo "$label $package: built after $SECONDS s"; return 0; }
+        swift build --package-path "packages/$package" --scratch-path "$RUNNER_TEMP/p" "$@" > "$log" 2>&1 && { echo "$label $package: built after $SECONDS s"; return 0; }
         echo "$label $package: try $try failed after $SECONDS s"; errors "$log"
     done
     bad=1; return 1
@@ -28,7 +35,7 @@ build() { # <label> <package> [options]
 label=before
 for sha in "$@"; do
     echo "== $label: $sha"
-    git checkout -q "$sha" || exit 1
+    git checkout -q -f "$sha" || exit 1
     git submodule update -q --init --depth 1 -- packages/Loom || exit 1
     echo "Loom $(git -C packages/Loom rev-parse HEAD)"
     if [ $label = before ]; then
@@ -36,17 +43,20 @@ for sha in "$@"; do
         { (cd rust/app && cargo fetch --locked) && bash rust/app/build.sh; } > "$out/rust.log" 2>&1 || { tail -40 "$out/rust.log" | cut -c1-400; exit 1; }
         echo "Rust part of the app ready after $SECONDS s"
     fi
+    # Only for this check, on both sides: with an SDK of macOS 26 PlatformMac doesn't compile for 10.13 (MacSystemServices.swift), with or without the change.
+    # An SDK of macOS 27 compiles for 12.0 anyway.
+    sed -i '' 's/\.macOS(\.v10_13)/.macOS(.v10_15)/' packages/PlatformMac/Package.swift
+    git diff --stat -- packages/PlatformMac
     for package in PlatformServices PlatformMac; do build $label $package; done
 
     # The real files of the field, beside one stub for the shortcuts of its menu.
     check=packages/EditorCheck
     rm -rf $check && cp -R "$here/EditorCheck" $check
     cp packages/LoomAppKit/Sources/LoomAppKit/{TextEditor,TextFlow}.swift packages/SharedCore/Sources/LoomSignalBridge/HostedTextEditor.swift $check/Sources/EditorCheck/
-    flags=(); grep -q 'var isDark' $check/Sources/EditorCheck/TextEditor.swift && flags=(-Xswiftc -DHAS_IS_DARK)
-    echo "$label: TextEditor.swift $(shasum -a 256 $check/Sources/EditorCheck/TextEditor.swift | cut -c1-12), isDark there: ${#flags[@]}"
-    if build $label EditorCheck --build-tests -v ${flags[@]+"${flags[@]}"}; then
-        echo "$label: the tests are compiled for $(grep -ahE 'module-name EditorCheckTests ' "$out/$label-EditorCheck-"*.log | grep -oE -- '-target [^ ]+' | sort -u | tr '\n' ' '), the field for $(grep -ahE 'module-name EditorCheck ' "$out/$label-EditorCheck-"*.log | grep -oE -- '-target [^ ]+' | sort -u | tr '\n' ' ')"
-        swift test --skip-build --package-path $check --scratch-path "$RUNNER_TEMP/p-EditorCheck" ${flags[@]+"${flags[@]}"} > "$out/$label-tests.log" 2>&1; result=$?
+    export HAS_IS_DARK="$(grep -c 'var isDark' $check/Sources/EditorCheck/TextEditor.swift)"
+    echo "$label: TextEditor.swift $(shasum -a 256 $check/Sources/EditorCheck/TextEditor.swift | cut -c1-12), isDark there: $HAS_IS_DARK"
+    if build $label EditorCheck --build-tests; then
+        swift test --skip-build --package-path $check --scratch-path "$RUNNER_TEMP/p" > "$out/$label-tests.log" 2>&1; result=$?
         grep -aE "^Test Case.*(passed|failed|skipped)|error: |[Ff]atal|Executed" "$out/$label-tests.log" | cut -c1-300 | sed 's/^/    /'
         echo "$label tests: exit $result"
         [ $result = 0 ] || bad=1
