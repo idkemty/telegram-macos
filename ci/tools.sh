@@ -1,7 +1,7 @@
 #!/bin/bash
 # Installs what README.md of TelegramHost, the engine and the call library name:
 # Swift from swift.org with its signature checked, Rust and Git of the runner,
-# apt packages of Ubuntu, GNU Make and NASM that the runner already has, Meson and Ninja from PyPI.
+# apt packages of Ubuntu, GNU Make of the runner, NASM from nasm.us, Meson and Ninja from PyPI.
 # "tools.sh run" installs only what the finished app needs on Linux.
 set -euo pipefail
 swift=6.4.4
@@ -21,7 +21,10 @@ if [ "$RUNNER_OS" = Linux ]; then
     name="swift-$swift-RELEASE-ubuntu24.04"
     cd "$RUNNER_TEMP"
     curl -fsSL --retry 5 -O "$site/ubuntu2404/swift-$swift-RELEASE/$name.tar.gz" -O "$site/ubuntu2404/swift-$swift-RELEASE/$name.tar.gz.sig"
-    curl -fsSL --retry 5 https://swift.org/keys/all-keys.asc | gpg --import
+    for address in https://www.swift.org/keys/all-keys.asc https://swift.org/keys/all-keys.asc; do
+        curl -fsSL --compressed --retry 5 -o keys.asc "$address"; head -c 60 keys.asc | head -1
+        gpg --import keys.asc && break
+    done
     gpg --verify "$name.tar.gz.sig" "$name.tar.gz"
     mkdir swift && tar xzf "$name.tar.gz" -C swift --strip-components=1 && rm "$name.tar.gz"
     echo "$RUNNER_TEMP/swift/usr/bin" >> "$GITHUB_PATH"
@@ -45,11 +48,12 @@ else
     for folder in "$home"/Toolchains/*/usr/bin "$home"/Runtimes/*/usr/bin; do
         ls -d "$folder"; cygpath -w "$folder" >> "$GITHUB_PATH"; export PATH="$folder:$PATH"
     done
-    # Make and NASM lie in the Perl of the runner; only these two go on PATH.
+    # GNU Make lies in the Perl of the runner, NASM comes from nasm.us; only these two go on PATH.
     mkdir -p /d/tools
-    ls /c/Strawberry/c/bin | grep -iE 'make|nasm' || true
-    cp /c/Strawberry/c/bin/nasm.exe /d/tools/
-    cp /c/Strawberry/c/bin/gmake.exe /d/tools/make.exe || cp /c/mingw64/bin/mingw32-make.exe /d/tools/make.exe
+    cp /c/Strawberry/c/bin/gmake.exe /d/tools/make.exe
+    curl -fsSL --retry 5 -o nasm.zip https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/win64/nasm-2.16.03-win64.zip
+    echo "3ee4782247bcb874378d02f7eab4e294a84d3d15f3f6ee2de2f47a46aa7226e6  nasm.zip" | sha256sum -c
+    unzip -q -j nasm.zip '*/nasm.exe' -d /d/tools
     echo 'D:\tools' >> "$GITHUB_PATH"; export PATH="/d/tools:$PATH"
     python -m pip install -q meson ninja
     make --version | head -1; nasm --version

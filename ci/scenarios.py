@@ -1,22 +1,103 @@
 """What the app is asked to do. The steps are the options of a window in Loom's Devkit/desktop/README.md.
 
 steps                 passed on as they are
-environment           TG_OFFLINE_SEED_… of the made-up account
+first                 also takes a picture after this many of them, with the old pages
+environment           TG_OFFLINE_SEED_... of the made-up account
 media                 files for the folder of --sample: name there, place in the repository
-words                 texts whose presence goes into the summary
-only_for_this_check   (file, old, new): data that the made-up account lacks, the same before and after
+words, controls       texts and ids that go into the summary
+only_for_this_check   file: states: data that the made-up account lacks, the same before and after
 """
+import json
+from pathlib import Path
+
 LONG = ("A channel about the daily work in the lab. " * 8)[:300]
+CHANNEL, GROUP = "8597704793", "4302737396"
+SETTINGS, BUSINESS = "packages/SettingsUI/Sources/SettingsUI/Loom/", "packages/BusinessUI/Sources/BusinessUI/Loom/"
+MODERATION, VISIBILITY = "packages/PeerModerationUI/Sources/PeerModerationUI/Loom/", "packages/ChannelSettingsUI/Sources/ChannelSettingsUI/Loom/"
+VALUES = "packages/InputDataUI/Sources/InputDataUI/Loom/"
 
 
 def steps(text):
     return text.split()
 
 
+def tap(*names, wait=1):
+    return [part for name in names for part in ("--tap", name, "--wait", str(wait))]
+
+
+def opened(screen):
+    return steps(f"--open {screen} --wait 6")
+
+
+def session(number, device, platform, app, **more):
+    return {"id": number, "current": False, "deviceModel": device, "platform": platform, "systemVersion": "15.1", "appName": app, "appVersion": "11.2",
+            "ip": "1.2.3.4", "country": "Dubai, UAE", "activityDate": 1765801804, "passwordPending": False} | more
+
+
+HERE = session("1", "Lab computer", "Linux", "Telegram", current=True)
+UNFINISHED = session("3", "Chrome", "Windows", "Telegram Web", passwordPending=True)
+
+
+def sessions(*all_of_them):
+    return {SETTINGS + "settings.sessions.loom": {"data": {"loading": False, "sessions": list(all_of_them), "deviceModel": None, "ttlDays": 180, "monochrome": False}}}
+
+
+ZONES = [{"id": "Europe/London", "title": "London", "offset": 0}, {"id": "Asia/Tashkent", "title": "Tashkent", "offset": 18000}, {"id": "Asia/Kathmandu", "title": "Kathmandu", "offset": 20700}]
+WEEK = {"ready": True, "enabled": True, "timezone": "Europe/London", "days": [{"open": True, "hours": []}] * 7, "saved": None}
+COUNTRIES = [{"title": title, "words": [title.lower()]} for title in ("Austria", "Belgium", "Canada", "Denmark", "Finland", "France", "Germany", "Greece", "Ireland", "Italy", "Japan", "Norway")]
+AWAY = {"enabled": True, "shortcutId": "away", "recipientMode": "all", "include": [], "exclude": [], "schedule": "custom", "start": 1798880400, "end": 1799485200, "offline": True, "period": 7}
+PAID_GROUP = {"ready": True, "kind": "channel", "isForum": False, "isPublic": False, "defaultFlags": 1, "maxStars": 10000, "commissionPermille": 850, "gigagroup": False, "isCreator": True,
+              "memberCount": 100, "maxSupergroupMembers": 200000, "paidMessagesAvailable": True, "price": 1200, "slowMode": 0, "boosters": 3, "kickedCount": 0, "exceptions": []}
+LINKED_GROUP = {"ready": True, "kind": "supergroup", "addressName": "loom_chat", "prefix": "https://t.me/", "displayPrefix": "t.me/", "isNew": False, "link": {"url": "https://t.me/+sample", "joined": 2},
+                "joined": [], "canOpenLink": True, "admined": [], "adminedCount": 0, "isPremium": False, "premiumIsBlocked": False, "freeLimit": 10, "premiumLimit": 20, "usernames": [],
+                "discussion": True, "joinToSend": True, "requestToJoin": True, "copyProtected": False}
+CHANNEL_STEPS = [*opened("channel.create"), *tap("name"), "--type", "Lab News", "--wait", "1", *tap("about"), "--type", LONG, "--wait", "2"]
+
 SCENARIOS = {
+    # text-over-its-limit-stays
     "channel-over-limit": {
-        "steps": [*steps("--open channel.create --wait 6 --tap name --wait 1"), "--type", "Lab News", *steps("--wait 1 --tap about --wait 1"), "--type", LONG,
-                  *steps("--wait 2 --tap navigation.action.done --wait 0.15")],
-        "words": ["New Channel", "Connecting"],
+        "steps": [*CHANNEL_STEPS, *tap("navigation.action.done", wait=2)], "first": len(CHANNEL_STEPS),
+        "words": ["New Channel"], "controls": ["navigation.action.done"],
+    },
+    "channel-over-limit-shakes": {
+        "steps": [*CHANNEL_STEPS, *tap("navigation.action.done", wait=0.1)],
+        "words": ["New Channel"], "controls": ["navigation.action.done", "about"],
+    },
+    # switched-off-and-on-keeps-what-was-set
+    "charge-for-messages": {
+        "steps": [*opened("settings.privacy.messages"), *tap("everyone", "charge")], "first": 4,
+        "only_for_this_check": {SETTINGS + "settings.privacy.messages.loom": {"initial": {"selection": {"mode": "paid", "price": 250, "nanos": 0}, "exceptionCounts": []}, "premium": True, "paidAvailable": True, "priceCap": 10000}},
+    },
+    "away-schedule": {
+        "steps": [*opened("business.message"), *tap("schedule_always", "schedule_custom")], "first": 4, "size": "1000x1300",
+        "only_for_this_check": {BUSINESS + "business.message.loom": {"kind": "away", "draft": AWAY, "data": {
+            "saved": {"shortcutId": "away", "exclude": True, "ids": [], "schedule": "custom", "start": AWAY["start"], "end": AWAY["end"], "offline": True},
+            "shortcut": {"id": "away", "avatar": "", "title": "Away message", "preview": {"text": "I'm away", "marks": []}, "count": 1}}}},
+    },
+    "group-price-and-boosts": {
+        "steps": [*opened("peer.permissions"), *tap("chargeStars", "chargeStars", "restrictBoosters", "restrictBoosters")], "first": 4, "size": "1000x1700",
+        "only_for_this_check": {MODERATION + "peer.permissions.loom": {"chat": None, "data": PAID_GROUP, "seeded": True, "price": 1200, "boosters": 3}},
+    },
+    "group-approval": {
+        "steps": [*opened("channel.visibility"), *tap("everyone", "members")], "first": 4, "size": "1000x1300",
+        "only_for_this_check": {VISIBILITY + "channel.visibility.loom": {"isChannel": False, "data": LINKED_GROUP}},
+    },
+    # sessions-page-without-empty-parts
+    "sessions-unfinished": {"steps": opened("settings.sessions"), "size": "1000x1100", "only_for_this_check": sessions(HERE, UNFINISHED), "words": ["Terminate all other sessions", "ACTIVE SESSIONS", "Active Sessions"]},
+    "sessions-alone": {"steps": opened("settings.sessions"), "size": "1000x1100", "only_for_this_check": sessions(HERE), "words": ["Terminate all other sessions"]},
+    # return-takes-what-the-search-found
+    "time-zone-return": {
+        "steps": [*opened("business.hours"), *tap("timezone", wait=2), "--type", "kath", "--wait", "1", "--key", "return", "--wait", "2"], "first": 10, "size": "1000x1100",
+        "only_for_this_check": {BUSINESS + "business.hours.loom": {"loaded": None, "hours": WEEK, "zones": ZONES}},
+        "words": ["London", "Kathmandu"],
+    },
+    "country-return": {
+        "steps": [*opened("input.values"), "--type", "ger", "--wait", "1", "--key", "return", "--wait", "2"], "first": 8,
+        "only_for_this_check": {VALUES + "input.values.loom": {"promptTitle": "Country", "values": COUNTRIES}},
+        "words": ["Country", "Germany"],
+    },
+    # one-pack-reference: a sticker of the repository stands for the ones of the account
+    "sticker-chat": {
+        "steps": steps(f"--open chat.screen --peer {GROUP} --wait 9"), "media": {"sticker.tgs": "Resources/tgs"}, "size": "1100x900",
     },
 }

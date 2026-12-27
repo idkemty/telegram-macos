@@ -5,6 +5,7 @@ For each run: a picture, the tree of what the window shows, the messages of the 
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -39,46 +40,75 @@ def texts(node, found):
     return found
 
 
-def edited(side, edits):
-    """A copy of the pages with the edits that a scenario needs to have data. They are the same before and after."""
-    source = root / side
-    if not edits:
-        return source
-    for file, old, new in edits:
+def loom(value):
+    """A Python value as a Loom literal."""
+    if value is None or isinstance(value, bool):
+        return {None: "nil", True: "true", False: "false"}[value]
+    if isinstance(value, dict):
+        return "[" + ", ".join(f"{json.dumps(key)}: {loom(one)}" for key, one in value.items()) + "]" if value else "[:]"
+    if isinstance(value, list):
+        return "[" + ", ".join(map(loom, value)) + "]"
+    return json.dumps(value, ensure_ascii=False)
+
+
+def supply(source, data):
+    """Gives page states the data that the made-up account lacks, and returns the files as they were."""
+    kept = {}
+    for file, states in data.items():
         place = source / file
-        text = place.read_text(encoding="utf-8")
-        if old not in text:
-            raise SystemExit(f"{side}: {old!r} is not in {file}")
-        place.write_text(text.replace(old, new, 1), encoding="utf-8", newline="\n")
-    return source
+        kept[place] = text = place.read_text(encoding="utf-8")
+        for name, value in states.items():
+            text, count = re.subn(rf"^state {name} = .*$", lambda _: f"state {name} = {loom(value)}", text, flags=re.M)
+            if count != 1:
+                raise SystemExit(f"{file} has {count} states named {name}")
+        place.write_text(text, encoding="utf-8", newline="\n")
+    return kept
 
 
-def run(name, side):
+def controls(node, wanted, found):
+    if isinstance(node, dict):
+        if node.get("id") in wanted and node.get("visible", True):
+            found.append(f"{node['id']}: {'disabled' if node.get('disabled') else 'enabled'}{', value ' + str(node['value']) if node.get('value') is not None else ''}, at {node.get('frame')}")
+        for value in node.values():
+            controls(value, wanted, found)
+    elif isinstance(node, list):
+        for value in node:
+            controls(value, wanted, found)
+    return found
+
+
+def run(name, side, steps, title):
     scenario = SCENARIOS[name]
     home = Path(tempfile.mkdtemp())
     media = home / "sample"
     media.mkdir()
     for target, source in scenario.get("media", {}).items():
         shutil.copyfile(root / side / source if (root / side / source).is_file() else Path(__file__).parent / source, media / target)
-    environment = dict(os.environ, TG_LOOM_SOURCE_ROOT=str(edited(side, scenario.get("only_for_this_check"))), **scenario.get("environment", {}))
+    environment = dict(os.environ, TG_LOOM_SOURCE_ROOT=str(root / side), **scenario.get("environment", {}))
     if not WINDOWS:
         environment |= {"HOME": str(home), "XDG_CONFIG_HOME": str(home / "config"), "XDG_DATA_HOME": str(home / "data"), "XDG_CACHE_HOME": str(home / "cache"), "LD_LIBRARY_PATH": str(app(side).parent)}
-    file = out / f"{name}-{side}"
-    command = [app(side), "--root", home / "root", "--sample", media, "--day", "--size", scenario.get("size", "1000x800"), *scenario["steps"], "--shot", f"{file}.png", "--tree", f"{file}.json"]
+    file = out / title
+    command = [app(side), "--root", home / "root", "--sample", media, "--day", "--size", scenario.get("size", "1000x800"), *steps, "--shot", f"{file}.png", "--tree", f"{file}.json"]
+    kept = supply(root / side, scenario.get("only_for_this_check", {}))
     try:
         done = subprocess.run([str(part) for part in command], capture_output=True, timeout=300, env=environment, cwd=home)
         status, messages = done.returncode, done.stdout + done.stderr
     except subprocess.TimeoutExpired as late:
         status, messages = "timeout", (late.stdout or b"") + (late.stderr or b"")
+    finally:
+        for place, text in kept.items():
+            place.write_text(text, encoding="utf-8", newline="\n")
     messages = messages.decode("utf-8", "replace").replace(str(home), "<home>")
     file.with_suffix(".log").write_text(messages, encoding="utf-8")
+    tree = {}
     try:
-        shown = list(dict.fromkeys(texts(json.loads(file.with_suffix(".json").read_text(encoding="utf-8")), [])))
+        tree = json.loads(file.with_suffix(".json").read_text(encoding="utf-8"))
+        shown = list(dict.fromkeys(texts(tree, [])))
     except (OSError, ValueError) as problem:
         shown = [f"no tree: {problem}"]
     picture = file.with_suffix(".png").is_file()
-    marks = {word: any(word in text for text in shown) for word in scenario.get("words", ())}
-    line = f"{name} {side}: exit {status}, picture {picture}, {marks}"
+    marks = [f"{'shows' if any(word in text for text in shown) else 'lacks'} {word!r}" for word in scenario.get("words", ())]
+    line = f"{title}: exit {status}, picture {picture}; " + "; ".join(marks + controls(tree, scenario.get("controls", ()), []))
     print(line, "\n   ", " | ".join(shown)[:1500], flush=True)
     if status != 0 or not picture:
         print("\n".join("    " + text for text in messages.splitlines()[-15:]))
@@ -86,6 +116,15 @@ def run(name, side):
     return line, status == 0 and picture
 
 
-results = [run(name, side) for name in names for side in ("before", "after")]
+def runs():
+    for name in names:
+        scenario = SCENARIOS[name]
+        if "first" in scenario:
+            yield name, "before", scenario["steps"][:scenario["first"]], f"{name}-0-start"
+        for side in ("before", "after"):
+            yield name, side, scenario["steps"], f"{name}-{side}"
+
+
+results = [run(*one) for one in runs()]
 (out / "summary.txt").write_text("\n".join([f"{platform.system()}, app {task['app'][:8]}, pages {task.get('pages', '')[:8]}", *(line for line, _ in results)]) + "\n", encoding="utf-8")
 sys.exit(not all(good for _, good in results))
