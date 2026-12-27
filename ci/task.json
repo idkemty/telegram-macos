@@ -1,1 +1,1 @@
-{"tests": {"1ec91398cb127c7a061d8c69b87753849042aa45": ["ChatExportUI", "ChatExportUI/lean"], "65579c160a06a7b708d0dcfacac083868db4d178": ["ChatExportUI", "ChatExportUI/lean"]}, "cargo_tests": "export_text", "systems": ["ubuntu-24.04"]}
+{"tests": {"fd223111a5df2bb1a90d81b90e0cb5db7046edfc": ["LoomStore", "LoomStore/lean"], "7d3ddda87c853fd1a9e1acd6b9cd554d7a532582": ["LoomStore", "LoomStore/lean"]}, "cargo_tests": "screen_updates", "systems": ["ubuntu-24.04"]}
