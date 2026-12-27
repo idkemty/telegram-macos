@@ -1,8 +1,5 @@
 {
-  "chat": {"open": ["--open", "chat.screen", "--peer", "7770002"], "themes": ["day", "night"], "field": [640, 768], "elsewhere": [150, 65], "area": [362, 750, 540, 36], "trees": true},
-  "system": {"open": ["--open", "chat.screen", "--peer", "7770002"], "themes": ["day", "system"], "system": {"day": "dark", "system": "dark"}, "field": [640, 768], "elsewhere": [150, 65], "area": [362, 750, 540, 36]},
-  "story": {"open": ["--story", "7770100"], "environment": {"TG_OFFLINE_SEED_STORIES": "1"}, "themes": ["day"], "field": [500, 760], "area": [300, 730, 400, 60], "trees": true},
-  "bio": {"open": ["--open", "settings.editAccountInfo"], "themes": ["night"], "field": [640, 400], "elsewhere": [150, 65], "area": [320, 100, 660, 600], "trees": true},
-  "poll": {"open": ["--open", "poll.new", "--peer", "7770002"], "themes": ["night"], "field": [500, 300], "area": [250, 100, 500, 600], "trees": true},
-  "contact": {"open": ["--open", "contacts.add"], "themes": ["night"], "field": [500, 300], "area": [250, 100, 500, 600], "trees": true}
+  "story": {"open": ["--story", "7770100"], "environment": {"TG_OFFLINE_SEED_STORIES": "1"}, "themes": ["day", "night"], "settle": 5, "field": [470, 745], "elsewhere": [500, 300], "area": [340, 726, 250, 40]},
+  "contact": {"open": ["--open", "contacts.add"], "themes": ["night", "day"], "field": [470, 472], "elsewhere": [470, 300], "area": [376, 454, 210, 36]},
+  "bio": {"open": ["--open", "settings.editAccountInfo"], "themes": ["night"], "field": [600, 249], "elsewhere": [600, 130], "area": [356, 230, 580, 40]}
 }
