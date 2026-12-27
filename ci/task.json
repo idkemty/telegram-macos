@@ -4,5 +4,8 @@
   "scenarios": [
     "channel-over-limit"
   ],
-  "pages_base": "d15b0a6415f7de871b4b28e4cb6b6d56b51dfbd1"
+  "pages_base": "d15b0a6415f7de871b4b28e4cb6b6d56b51dfbd1",
+  "systems": [
+    "windows-2022"
+  ]
 }

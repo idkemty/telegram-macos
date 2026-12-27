@@ -53,7 +53,7 @@ else
     cp /c/Strawberry/c/bin/gmake.exe /d/tools/make.exe
     curl -fsSL --retry 5 -o nasm.zip https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/win64/nasm-2.16.03-win64.zip
     echo "3ee4782247bcb874378d02f7eab4e294a84d3d15f3f6ee2de2f47a46aa7226e6  nasm.zip" | sha256sum -c
-    unzip -q -j nasm.zip '*/nasm.exe' -d /d/tools
+    python -m zipfile -e nasm.zip nasm && cp nasm/*/nasm.exe /d/tools/
     echo 'D:\tools' >> "$GITHUB_PATH"; export PATH="/d/tools:$PATH"
     python -m pip install -q meson ninja
     make --version | head -1; nasm --version

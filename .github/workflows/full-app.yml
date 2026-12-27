@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: full-app-${{ github.ref }}
+  group: full-app-${{ github.sha }}
   cancel-in-progress: false
 
 defaults:

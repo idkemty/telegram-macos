@@ -52,7 +52,11 @@ def loom(value):
 
 
 def supply(source, data):
-    """Gives page states the data that the made-up account lacks, and returns the files as they were."""
+    """Gives page states the data that the made-up account lacks, and returns the files as they were.
+
+    The app opens the page of its own build first and puts the one of the checkout in its place, where states keep their values.
+    So the values are written when the page appears, not only declared.
+    """
     kept = {}
     for file, states in data.items():
         place = source / file
@@ -61,6 +65,11 @@ def supply(source, data):
             text, count = re.subn(rf"^state {name} = .*$", lambda _: f"state {name} = {loom(value)}", text, flags=re.M)
             if count != 1:
                 raise SystemExit(f"{file} has {count} states named {name}")
+        given = "".join(f"    {name} = {loom(value)}\n" for name, value in states.items())
+        text, count = re.subn(r"^on appear\(\) \{ ?(.*?) ?\}$|^on appear\(\) \{$", lambda found: "on appear() {\n" + given + (f"    {found[1]}\n}}" if found[1] else "").rstrip("\n"), text, flags=re.M)
+        if not count:
+            first = re.search(r"^(on|func|component) ", text, re.M).start()
+            text = text[:first] + "on appear() {\n" + given + "}\n\n" + text[first:]
         place.write_text(text, encoding="utf-8", newline="\n")
     return kept
 

@@ -25,8 +25,8 @@ def tap(*names, wait=1):
     return [part for name in names for part in ("--tap", name, "--wait", str(wait))]
 
 
-def opened(screen):
-    return steps(f"--open {screen} --wait 6")
+def opened(screen, *more):
+    return [*steps(f"--open {screen} --wait 6"), *more]
 
 
 def session(number, device, platform, app, **more):
@@ -75,7 +75,7 @@ SCENARIOS = {
             "shortcut": {"id": "away", "avatar": "", "title": "Away message", "preview": {"text": "I'm away", "marks": []}, "count": 1}}}},
     },
     "group-price-and-boosts": {
-        "steps": [*opened("peer.permissions"), *tap("chargeStars", "chargeStars", "restrictBoosters", "restrictBoosters")], "first": 4, "size": "1000x1700",
+        "steps": [*opened("peer.permissions", "--peer", GROUP), *tap("chargeStars", "chargeStars", "restrictBoosters", "restrictBoosters")], "first": 6, "size": "1000x1700",
         "only_for_this_check": {MODERATION + "peer.permissions.loom": {"chat": None, "data": PAID_GROUP, "seeded": True, "price": 1200, "boosters": 3}},
     },
     "group-approval": {
