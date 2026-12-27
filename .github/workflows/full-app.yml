@@ -39,6 +39,7 @@ jobs:
       looks: ${{ steps.plan.outputs.looks }}
       tests: ${{ steps.plan.outputs.tests }}
       page_tests: ${{ steps.plan.outputs.page_tests }}
+      lints: ${{ steps.plan.outputs.lints }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -207,7 +208,7 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.page_tests) }}
-    name: pages ${{ matrix.os }} ${{ matrix.package }}
+    name: pages ${{ matrix.os }} ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -236,6 +237,25 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: pages-${{ matrix.os }}-${{ matrix.package }}
+          name: pages-${{ matrix.os }}-${{ matrix.name }}
           path: ${{ matrix.root }}/*.log
           retention-days: 7
+
+  lints:
+    needs: plan
+    if: needs.plan.outputs.lints != '[]'
+    strategy:
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.lints) }}
+    name: lints
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Tools
+        run: ci/tools.sh
+      - name: Sources
+        run: ci/sources.sh "${{ matrix.sha }}" "${{ matrix.root }}"
+      - name: Lints
+        run: ci/lints.sh "${{ matrix.root }}" ${{ matrix.commits }}

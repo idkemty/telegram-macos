@@ -8,6 +8,7 @@ media                 files for the folder of --sample: name there, place in the
 words, controls       texts and ids that go into the summary
 only_for_this_check   file: states: data that the made-up account lacks, the same before and after;
                       without_host opens a page alone that otherwise needs the page before it,
+                      replace changes a piece of the page, old: new;
                       without_caller one that only opens with a state which --open can't give
 """
 import json
@@ -116,6 +117,15 @@ SCENARIOS = {
         "only_for_this_check": {SETTINGS + "settings.username.loom": {"me": {"id": "7779999"}, "name": "lab_notes", "seeded": True, "usernames": {"username": "lab_notes", "items": [
             {"username": "lab_notes", "active": True, "editable": True}, {"username": "lab_news", "active": True, "editable": False}, {"username": "lab_archive", "active": False, "editable": False}]}}},
         "words": ["An error occurred"], "controls": ["lab_archive"],
+    },
+    # typed-stake-stays: the title stands for the server, a tap on it brings another previous stake the way account.emojiGame() does
+    "stake-typed": {
+        "steps": [*opened("chat.dice.stake"), *tap("stake"), "--type", "5", "--wait", "1", *tap("title", wait=2)], "first": 10,
+        "only_for_this_check": {"packages/ChatUI/Sources/ChatUI/Loom/chat.dice.stake.loom": {
+            "game": {"parameters": [], "previousStake": 1000000000}, "funds": {"available": True, "balance": 90000000000}, "configuredMin": 100000000, "configuredMax": 50000000000,
+            "presets": [2000000000], "usdRate": 3, "stake": "1",
+            "replace": {'.id("title")': '.id("title").onTap { game = ["parameters": [], "previousStake": 20000000000]; emit("change", "game") }'}}},
+        "controls": ["stake", "usd"],
     },
     # one-pack-reference: a sticker of the repository stands for the ones of the account
     "sticker-chat": {

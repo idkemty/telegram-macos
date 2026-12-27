@@ -56,7 +56,13 @@ def supply(folder, data):
     for file, states in data.items():
         place = folder / Path(file).name
         text = place.read_text(encoding="utf-8")
+        for old, new in states.get("replace", {}).items():
+            if text.count(old) != 1:
+                raise SystemExit(f"{file} has {text.count(old)} times {old}")
+            text = text.replace(old, new)
         for name, value in states.items():
+            if name == "replace":
+                continue
             text, count = (re.subn(r"^meta host = .*\n", "", text, flags=re.M) if name == "without_host" else
                            re.subn(r"^requires .*\n", "requires account\n", text, flags=re.M) if name == "without_caller" else
                            re.subn(rf"^state {name} = .*$", lambda _: f"state {name} = {loom(value)}", text, flags=re.M))

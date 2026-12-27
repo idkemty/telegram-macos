@@ -1,11 +1,18 @@
 {
+  "app": "dac6dbc5b2cf8afa68b6e3c613def0de7b740ada",
+  "pages": "a0f28bf4fe273931f0179e22fe501e1e6dd51f7a",
+  "pages_base": "02e3c069be898dd665281e30bd4a64c2a3986fa8",
+  "scenarios": [
+    "stake-typed"
+  ],
   "page_tests": {
-    "AIAssistantUI": [
-      "90349afdd2cd647dbac43c2542b91fa01ec3ddac",
-      "78baca5598a899ebc7da99e1b7b5347bbab52c57"
+    "ChatUI/chat.dice.stake": [
+      "a0f28bf4fe273931f0179e22fe501e1e6dd51f7a",
+      "02e3c069be898dd665281e30bd4a64c2a3986fa8"
     ]
   },
-  "systems": [
-    "ubuntu-24.04"
+  "lints": [
+    "a0f28bf4fe273931f0179e22fe501e1e6dd51f7a",
+    "02e3c069be898dd665281e30bd4a64c2a3986fa8"
   ]
 }
