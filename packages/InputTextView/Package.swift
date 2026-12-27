@@ -16,7 +16,7 @@ let layoutTargets: [Target] = [
     .testTarget(name: "RichTextPasteCoreTests", dependencies: ["RichTextPasteCore"]),
     .target(name: "CaptionText", dependencies: loomText + [.product(name: "TelegramUtils", package: "TelegramUtils")]),
     .testTarget(name: "CaptionTextTests", dependencies: ["CaptionText"] + loomText),
-    .target(name: "MessageSelection", dependencies: [platformServices, .product(name: "LoomUI", package: "Loom")]),
+    .target(name: "MessageSelection", dependencies: [platformServices] + loomText),
     .testTarget(name: "MessageSelectionTests", dependencies: ["MessageSelection", platformServices] + loomText),
 ]
 

@@ -86,6 +86,6 @@ extension ChatLaidOutText {
     }
 
     public func drawnSelectionRects(size: CGSize) -> [CGRect] {
-        laidOut.selectionRects(of: selectedRange.range)
+        LaidOutLines(drawnLines, origins: (self as? TelegramTextLayout)?.glyphOrigins() ?? drawnOrigins, lineHeight: drawnLineHeight, length: value.length).selectionRects(of: selectedRange.range)
     }
 }

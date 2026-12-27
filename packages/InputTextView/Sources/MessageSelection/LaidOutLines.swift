@@ -1,4 +1,5 @@
 import Foundation
+import LoomCore
 import LoomUI
 import PlatformServices
 
@@ -99,10 +100,11 @@ public struct LaidOutLines<Line: PlatformTextLine> {
         var remaining = range
         guard remaining.location != NSNotFound, !lines.isEmpty else { return [] }
         return zip(lines, origins).flatMap { line, origin -> [CGRect] in
-            guard let metrics = line.chatSelectionMetrics(range: line.stringRange, remaining: &remaining) else { return [] }
+            guard let whole = line.chatSelectionMetrics(range: line.stringRange, remaining: &remaining) else { return [] }
             let spans = line.containsRightToLeft ? line.spans(of: NSIntersectionRange(range, line.stringRange)) : []
-            return (spans.isEmpty ? [(minX: metrics.start, maxX: metrics.start + metrics.width)] : spans).map { span in
-                CGRect(x: origin.x + span.minX, y: origin.y - lineHeight + lineHeight * 0.12, width: span.maxX - span.minX, height: lineHeight + metrics.heightAdjustment)
+            let band = LoomSelectionShapeModel.band(baseline: origin.y, lineHeight: lineHeight, below: ceil(line.metrics.descent - line.metrics.leading))
+            return (spans.isEmpty ? [whole] : spans).map { span in
+                CGRect(x: origin.x + span.minX, y: band.y, width: span.maxX - span.minX, height: band.height)
             }
         }
     }
@@ -123,23 +125,17 @@ public struct LaidOutLines<Line: PlatformTextLine> {
 }
 
 extension PlatformTextLine {
-    public func chatSelectionMetrics(range: NSRange, remaining: inout NSRange) -> (start: CGFloat, width: CGFloat, heightAdjustment: CGFloat)? {
+    public func chatSelectionMetrics(range: NSRange, remaining: inout NSRange) -> (minX: CGFloat, maxX: CGFloat)? {
         guard range.intersection(remaining) != nil else { return nil }
         let begin = remaining.location
-        let length = min(NSMaxRange(range) - begin, remaining.length)
-        remaining.length -= length
-        remaining.location += length
-        let end = min(begin + length, NSMaxRange(range))
-        let metrics = self.metrics
-        let startOffset = offset(at: begin)
+        let end = min(NSMaxRange(range), NSMaxRange(remaining))
+        remaining = NSRange(location: end, length: NSMaxRange(remaining) - end)
         var endOffset = offset(at: end)
-        if begin < end {
-            var index = end - 1
-            while endOffset == 0 && index > 0 {
-                endOffset = offset(at: index)
-                index -= 1
-            }
+        var index = end - 1
+        while endOffset == 0 && index > 0 {
+            endOffset = offset(at: index)
+            index -= 1
         }
-        return (startOffset, endOffset - startOffset, ceil(metrics.descent - metrics.leading))
+        return (offset(at: begin), endOffset)
     }
 }

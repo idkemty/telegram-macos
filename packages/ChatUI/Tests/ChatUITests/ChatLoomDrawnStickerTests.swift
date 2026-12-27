@@ -134,7 +134,7 @@ final class ChatLoomDrawnStickerTests: ChatUITestCase {
 
         body.selectedRange.range = NSRange(location: 0, length: 2)
         XCTAssertNil(admit(2))
-        XCTAssertEqual(body.drawnSelectionRects(size: body.layoutSize).count, 1)
+        XCTAssertEqual(body.drawnSelectionRects(size: body.layoutSize).map(\.minY), [-2])
         body.selectedRange.range = NSRange(location: NSNotFound, length: 0)
         XCTAssertNotNil(admit(3))
     }

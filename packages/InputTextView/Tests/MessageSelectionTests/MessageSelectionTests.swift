@@ -73,7 +73,9 @@ final class MessageSelectionTests: XCTestCase {
 
     func testHighlightCoversEachLine() {
         let rects = lines.selectionRects(of: NSRange(location: 2, length: 6))
-        XCTAssertEqual(rects.map { [$0.minX, $0.width, $0.height] }, [[25, 40, 14], [5, 20, 14]])
+        XCTAssertEqual(rects, [CGRect(x: 25, y: 12 * 0.12, width: 40, height: 14), CGRect(x: 5, y: 28 - 12 + 12 * 0.12, width: 20, height: 14)])
+        let big = LaidOutLines(lines.lines, origins: [CGPoint(x: 0, y: 56), CGPoint(x: 0, y: 132)], lineHeight: 76, length: 10)
+        XCTAssertEqual(big.selectionRects(of: NSRange(location: 0, length: 4)), [CGRect(x: 0, y: -2, width: 40, height: 60)])
         XCTAssertTrue(lines.selectionRects(of: NSRange(location: NSNotFound, length: 0)).isEmpty)
         XCTAssertEqual(lines.frame(of: NSRange(location: 4, length: 4)), CGRect(x: 5, y: 2, width: 60, height: 30))
         XCTAssertNil(lines.frame(of: NSRange(location: 20, length: 2)))
