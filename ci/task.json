@@ -1,14 +1,12 @@
 {
-  "tests": {
-    "4fc0a6c27a737aedc7527ed87f41d4be5ab2a2e9": [
-      "InputTextView",
-      "InputTextView@5a101ecb4ccc878b1095967a6d3ffc9a44016ca6"
-    ],
-    "5a101ecb4ccc878b1095967a6d3ffc9a44016ca6": [
-      "InputTextView"
+  "page_tests": {
+    "ChatUI/chat.dice.stake": [
+      "6e07dbbda56a308737aa0d816dac89d824d1ee75",
+      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
     ]
   },
   "systems": [
+    "windows-2022",
     "ubuntu-24.04"
   ]
 }
