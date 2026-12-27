@@ -40,19 +40,19 @@ for sha in "$@"; do
     echo "Loom $(git -C packages/Loom rev-parse HEAD)"
     if [ $label = before ]; then
         (cd rust && rustup show active-toolchain || rustup toolchain install) 2>&1 | tail -1
+        export CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_OPT_LEVEL=1 # Only for a quicker check.
         { (cd rust/app && cargo fetch --locked) && bash rust/app/build.sh; } > "$out/rust.log" 2>&1 || { tail -40 "$out/rust.log" | cut -c1-400; exit 1; }
         echo "Rust part of the app ready after $SECONDS s"
     fi
     # Only for this check, on both sides: with an SDK of macOS 26 PlatformMac doesn't compile for 10.13 (MacSystemServices.swift), with or without the change.
     # An SDK of macOS 27 compiles for 12.0 anyway.
-    sed -i '' 's/\.macOS(\.v10_13)/.macOS(.v10_15)/' packages/PlatformMac/Package.swift
-    git diff --stat -- packages/PlatformMac
-    for package in PlatformServices PlatformMac; do build $label $package; done
+    sed -i '' 's/\.macOS(\.v10_13)/.macOS(.v10_15)/' packages/PlatformMac/Package.swift packages/Strings/Package.swift
+    git diff --stat -- packages/PlatformMac packages/Strings
 
     # The real files of the field, beside one stub for the shortcuts of its menu.
     check=packages/EditorCheck
     rm -rf $check && cp -R "$here/EditorCheck" $check
-    cp packages/LoomAppKit/Sources/LoomAppKit/{TextEditor,TextFlow}.swift packages/SharedCore/Sources/LoomSignalBridge/HostedTextEditor.swift $check/Sources/EditorCheck/
+    cp packages/LoomAppKit/Sources/LoomAppKit/{TextEditor,TextFlow,TextLine}.swift packages/SharedCore/Sources/LoomSignalBridge/HostedTextEditor.swift $check/Sources/EditorCheck/
     export HAS_IS_DARK="$(grep -c 'var isDark' $check/Sources/EditorCheck/TextEditor.swift)"
     echo "$label: TextEditor.swift $(shasum -a 256 $check/Sources/EditorCheck/TextEditor.swift | cut -c1-12), isDark there: $HAS_IS_DARK"
     if build $label EditorCheck --build-tests; then
