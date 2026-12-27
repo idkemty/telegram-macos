@@ -17,5 +17,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustc -vV
-      - run: cargo test --release --locked --offline -p telegram-pixel-buffer -p telegram-picture-filters
+      - run: cargo test --release --locked --offline --no-fail-fast -p telegram-pixel-buffer -p telegram-picture-filters
         working-directory: rust
