@@ -6,6 +6,12 @@ root=$1 package=$2; shift 2
 cd "$root/t"
 loom="$(git -C packages/Loom rev-parse HEAD)"
 if [ ! -e "$root/desk/loom" ]; then
+    # LoomDesktop is linked with the Rust part of the app, as in tests.sh.
+    if [ -f rust/app/build.sh ]; then
+        (cd rust && rustup show active-toolchain || rustup toolchain install) 2>&1 | tail -1
+        # build.sh works offline.
+        (cd rust/app && cargo fetch --locked) > "$root/rust-app.log" 2>&1 && bash rust/app/build.sh >> "$root/rust-app.log" 2>&1 || { tail -40 "$root/rust-app.log" | cut -c1-400; exit 1; }
+    fi
     (cd packages/Loom/Devkit/desktop && LOOM_HOST_AVX2=0 CARGO_PROFILE_RELEASE_LTO=false bash ./package.sh) > "$root/desk.log" 2>&1 || { tail -40 "$root/desk.log" | cut -c1-400; exit 1; }
     mkdir -p "$root/desk" && cp -R packages/Loom/Devkit/desktop/dist/LoomDesktop/. "$root/desk/" && echo "$loom" > "$root/desk/loom"
 fi
