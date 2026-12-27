@@ -1,7 +1,23 @@
 #!/bin/bash
-# tests.sh <folder> <package>: builds and runs the tests of packages/<package> of the checkout in <folder>/t, one class after the other.
+# tests.sh <folder> <package>[@<commit>]: builds and runs the tests of packages/<package> of the checkout in <folder>/t, one class after
+# the other. With a commit the Sources of the package are the ones of that commit, to see that a new test fails without the change.
 set -uo pipefail
-root=$1 package=$2; cd "$root/t"
+root=$1 package=${2%@*} old=; [ "$package" = "$2" ] || old=${2#*@}
+cd "$root/t"
+if [ -n "$old" ]; then
+    git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$old" || git fetch -q --depth 1 origin "$old" || exit 1
+    git checkout -q "$old" -- "packages/$package/Sources" && echo "The sources of ${old:0:8} instead of:" && git diff --cached --stat || exit 1
+fi
+# Only for this check: memfd_create needs this header on Linux alone, and Windows has none.
+memory=packages/AIAssistantUI/Tests/DuckMemory/DuckMemory.c
+if [ "$RUNNER_OS" = Windows ] && [ "$package" = AIAssistantUI ]; then
+    sed -i 's|^#include <sys/mman.h>\(\r\?\)$|#if defined(__linux__)\n#include <sys/mman.h>\n#endif|' "$memory" && git diff -- "$memory"
+fi
+# What the app is linked with, as packages/TelegramHost/build.py sets it, when a build of the app left it in the cache.
+calls="$root/t/core-xprojects/calls/build/x64"
+if [ "$RUNNER_OS" = Linux ] && [ -e "$calls/lib/libcall_engine.so" ]; then
+    export CLIENT_CALLS_LIBRARY="$calls/lib" VOICE_OPUS_LIBRARY="$calls" LD_LIBRARY_PATH="$calls/lib"; echo "With the call library of an earlier build"
+fi
 python="$(command -v python3 || command -v python)"
 flags=()
 [ "$RUNNER_OS" = Windows ] && python=python && flags=(-Xcxx -D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH)
@@ -16,7 +32,10 @@ for try in 1 2 3 4 5; do
     swift build --build-tests "${all[@]}" > "$root/tests-build-$try.log" 2>&1; result=$?
     echo "Try $try ended with $result after $SECONDS s"
     [ $result = 0 ] && break
-    sed 's/\x1b\[[0-9;]*m//g' "$root/tests-build-$try.log" | grep -aE 'error: |fatal|undefined' | sort -u | cut -c1-400 | head -30
+    errors() { sed 's/\x1b\[[0-9;]*m//g' "$root/tests-build-$1.log" | grep -aE 'error: |fatal|undefined' | grep -v 'nonzero exit code' | sort -u; }
+    errors $try | cut -c1-400 | head -30
+    # The same errors twice are no accident.
+    [ $try -gt 1 ] && [ "$(errors $try)" = "$(errors $((try - 1)))" ] && break
 done
 [ $result = 0 ] || grep -q 'no tests found' "$root"/tests-build-*.log || exit 1
 
