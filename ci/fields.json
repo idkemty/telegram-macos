@@ -1,4 +1,3 @@
 {
-  "story": {"open": ["--story", "7770100"], "environment": {"TG_OFFLINE_SEED_STORIES": "1"}, "themes": ["day"], "settle": 2, "field": [470, 745], "elsewhere": [500, 300], "area": [312, 720, 330, 46], "quick": 0.7},
-  "story3": {"open": ["--story", "7770100"], "environment": {"TG_OFFLINE_SEED_STORIES": "1"}, "themes": ["day"], "settle": 3, "field": [470, 745], "elsewhere": [500, 650], "area": [312, 720, 330, 46], "quick": 0.7}
+  "switch": {"open": ["--open", "chat.screen", "--peer", "7770002"], "themes": ["system"], "system": {"system": "dark"}, "field": [640, 768], "elsewhere": [150, 65], "area": [362, 750, 540, 36], "flip": true}
 }

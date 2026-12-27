@@ -149,6 +149,11 @@ def run(scene, side, theme):
         ask("xdotool", "key", "ctrl+a")
         time.sleep(1.5)
         picture(f"{name}-3-selected", main)
+        if what.get("flip"):
+            # The desktop changes its appearance while the text is selected, and portal.py tells the app.
+            (home / "flip").touch()
+            time.sleep(5)
+            picture(f"{name}-3-switched", main)
         other = subprocess.Popen(["xev", "-geometry", "200x100+1300+100"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         time.sleep(2)
         ask("xdotool", "search", "--name", "Event Tester", "windowfocus", "--sync")
@@ -193,7 +198,7 @@ for side, folder in sides.items():
     say(f"{side}: Telegram {digest(folder / 'Telegram')}, {(folder / 'Telegram').stat().st_size} bytes")
     if side != names[0]:
         say(f"{side}: files unlike those of {names[0]}: " + "; ".join(line.replace(str(root), "") for line in ask("diff", "-rq", sides[names[0]], folder).splitlines()))
-STATES = ("1-empty", "2-typed", "3-selected", "4-other-window", "5-other-field")
+STATES = ("1-empty", "2-typed", "3-selected", "3-switched", "4-other-window", "5-other-field")
 for scene, what in SCENES.items():
     for theme in what["themes"]:
         for side in names:
