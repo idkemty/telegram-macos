@@ -193,6 +193,7 @@ jobs:
           key: native-${{ matrix.os }}-${{ matrix.sha }}-${{ github.run_id }}
           restore-keys: native-${{ matrix.os }}-
       - name: Tests
+        env: { CARGO_TESTS: "${{ matrix.cargo }}" }
         run: ci/tests.sh "${{ matrix.root }}" "${{ matrix.package }}"
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

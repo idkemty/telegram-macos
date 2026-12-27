@@ -1,1 +1,1 @@
-{"tests": {"aabca1b5d4b33d7ae2559702b8d33fb2d1706b2a": ["ChatUI", "ChatUI@a12b576316b31f77e4b8670e3c0385fdd161de5f"]}, "systems": ["ubuntu-24.04"]}
+{"tests": {"1ec91398cb127c7a061d8c69b87753849042aa45": ["ChatExportUI", "ChatExportUI/lean"], "65579c160a06a7b708d0dcfacac083868db4d178": ["ChatExportUI", "ChatExportUI/lean"]}, "cargo_tests": "export_text", "systems": ["ubuntu-24.04"]}
