@@ -5,7 +5,8 @@ first                 also takes a picture after this many of them, with the old
 environment           TG_OFFLINE_SEED_... of the made-up account
 media                 files for the folder of --sample: name there, place in the repository
 words, controls       texts and ids that go into the summary
-only_for_this_check   file: states: data that the made-up account lacks, the same before and after
+only_for_this_check   file: states: data that the made-up account lacks, the same before and after;
+                      without_host opens a page alone that otherwise needs the page before it
 """
 import json
 from pathlib import Path
@@ -66,7 +67,7 @@ SCENARIOS = {
     # switched-off-and-on-keeps-what-was-set
     "charge-for-messages": {
         "steps": [*opened("settings.privacy.messages"), *tap("everyone", "charge")], "first": 4,
-        "only_for_this_check": {SETTINGS + "settings.privacy.messages.loom": {"initial": {"selection": {"mode": "paid", "price": 250, "nanos": 0}, "exceptionCounts": []}, "premium": True, "paidAvailable": True, "priceCap": 10000}},
+        "only_for_this_check": {SETTINGS + "settings.privacy.messages.loom": {"without_host": True, "initial": {"selection": {"mode": "paid", "price": 250, "nanos": 0}, "exceptionCounts": []}, "premium": True, "paidAvailable": True, "priceCap": 10000}},
     },
     "away-schedule": {
         "steps": [*opened("business.message"), *tap("schedule_always", "schedule_custom")], "first": 4, "size": "1000x1300",

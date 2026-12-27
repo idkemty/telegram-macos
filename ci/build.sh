@@ -14,7 +14,7 @@ for try in 1 2; do
     [ $result = 0 ] && break
     sed 's/\x1b\[[0-9;]*m//g' "$root/build-$try.log" | grep -aE 'error[: ]|fatal|FAILED|Error [0-9]' | sort -u | cut -c1-400 | head -40
     tail -25 "$root/build-$try.log" | cut -c1-400
-    df -h "$root"
+    df -h "$root/"
 done
 # A library that didn't get ready must not go into the cache.
 find core-xprojects -path '*/build/*' -name 'unfinished' 2>/dev/null

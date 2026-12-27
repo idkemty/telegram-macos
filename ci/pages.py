@@ -1,6 +1,6 @@
 """pages.py <folder>: the page documents before and after the change, in <folder>/before and <folder>/after.
 
-A debug app reads its pages from TG_LOOM_SOURCE_ROOT, so a branch that changes only documents needs no build of its own.
+look.py compiles the folders named in <folder>/changed.txt and puts them into the app, so a branch that changes only documents needs no build of its own.
 """
 import json
 import subprocess
@@ -38,6 +38,7 @@ def checkout(name, sha):
 
 
 before = checkout("before", task["app"])
+changed = set()
 after = checkout("after", task.get("after_app") or task["app"])
 if task.get("pages"):
     fetch(after, task["pages"])
@@ -45,5 +46,8 @@ if task.get("pages"):
     change = git(after, "diff", "--binary", task["pages_base"], task["pages"])
     git(after, "apply", "--3way", "-", text=change)
     print(git(after, "diff", "--stat", "HEAD").decode())
-    if other := [name for name in git(after, "diff", "--name-only", "HEAD").decode().split() if "/Loom/" not in name]:
+    names = git(after, "diff", "--name-only", "HEAD").decode().split()
+    changed = {name.split("/Loom/")[0] + "/Loom" for name in names if "/Loom/" in name}
+    if other := [name for name in names if "/Loom/" not in name]:
         print("Not a page document, so it needs after_app to have an effect:", *other)
+(root / "changed.txt").write_text("\n".join(sorted(changed)) + "\n", encoding="utf-8")

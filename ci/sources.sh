@@ -15,4 +15,4 @@ rm -rf submodules/telegram-ios
 again git clone -q --filter=blob:none --single-branch --branch loom-macos-pin https://github.com/TelegramMessenger/Telegram-iOS.git submodules/telegram-ios
 again git -C submodules/telegram-ios submodule update -q --init --depth 1 -- third-party/mtproto-engine third-party/td/td
 git -C submodules/telegram-ios log -1 --format='telegram-ios %H'
-df -h "$root"
+df -h "$root/"

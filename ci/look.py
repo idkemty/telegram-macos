@@ -51,27 +51,43 @@ def loom(value):
     return json.dumps(value, ensure_ascii=False)
 
 
-def supply(source, data):
-    """Gives page states the data that the made-up account lacks, and returns the files as they were.
-
-    The app opens the page of its own build first and puts the one of the checkout in its place, where states keep their values.
-    So the values are written when the page appears, not only declared.
-    """
-    kept = {}
+def supply(folder, data):
+    """Declares the states that need data which the made-up account lacks with that data."""
     for file, states in data.items():
-        place = source / file
-        kept[place] = text = place.read_text(encoding="utf-8")
+        place = folder / Path(file).name
+        text = place.read_text(encoding="utf-8")
         for name, value in states.items():
-            text, count = re.subn(rf"^state {name} = .*$", lambda _: f"state {name} = {loom(value)}", text, flags=re.M)
+            text, count = (re.subn(r"^meta host = .*\n", "", text, flags=re.M) if name == "without_host" else
+                           re.subn(rf"^state {name} = .*$", lambda _: f"state {name} = {loom(value)}", text, flags=re.M))
             if count != 1:
                 raise SystemExit(f"{file} has {count} states named {name}")
-        given = "".join(f"    {name} = {loom(value)}\n" for name, value in states.items())
-        text, count = re.subn(r"^on appear\(\) \{ ?(.*?) ?\}$|^on appear\(\) \{$", lambda found: "on appear() {\n" + given + (f"    {found[1]}\n}}" if found[1] else "").rstrip("\n"), text, flags=re.M)
-        if not count:
-            first = re.search(r"^(on|func|component) ", text, re.M).start()
-            text = text[:first] + "on appear() {\n" + given + "}\n\n" + text[first:]
         place.write_text(text, encoding="utf-8", newline="\n")
-    return kept
+
+
+def place_pages(side, data):
+    """Compiles the changed pages with loom-screens of the build and puts them into the app, as a build does."""
+    folder = app(side).parent
+    changed = {line for line in (root / "changed.txt").read_text(encoding="utf-8").splitlines() if line}
+    for name in sorted(changed | touched | {str(Path(file).parent.as_posix()) for file in data}):
+        touched.add(name)
+        target = Path(name).parts[3]
+        places = [found.parent for ending in ("bundle", "resources") for found in folder.glob(f"**/*_{target}.{ending}/**/Loom/screens.json")]
+        if len(places) != 1:
+            raise SystemExit(f"{target} has {len(places)} folders of pages in the app")
+        with tempfile.TemporaryDirectory() as work:
+            pages, compiled = Path(work) / "Loom", Path(work) / "out" / "Loom"
+            shutil.copytree(root / side / name, pages)
+            supply(pages, {file: states for file, states in data.items() if Path(file).parent.as_posix() == name})
+            tool = next(file for file in folder.glob("loom-screens*") if file.is_file() and file.suffix in ("", ".exe"))
+            libraries = root / side / "packages/LoomTelegram/Sources/LoomTelegram/Resources/TelegramLibraries.json"
+            done = subprocess.run([str(tool), str(pages), str(compiled), str(Path(work) / "cache"), str(libraries)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if done.returncode:
+                raise SystemExit(f"{side} {name}: loom-screens ended with {done.returncode}\n{done.stdout[-1500:]}{done.stderr[-3000:]}")
+            shutil.rmtree(places[0])
+            shutil.copytree(compiled, places[0])
+
+
+touched = set()
 
 
 def controls(node, wanted, found):
@@ -93,20 +109,17 @@ def run(name, side, steps, title):
     media.mkdir()
     for target, source in scenario.get("media", {}).items():
         shutil.copyfile(root / side / source if (root / side / source).is_file() else Path(__file__).parent / source, media / target)
-    environment = dict(os.environ, TG_LOOM_SOURCE_ROOT=str(root / side), **scenario.get("environment", {}))
+    environment = dict(os.environ, TG_LOOM_SOURCE_ROOT="", **scenario.get("environment", {}))
     if not WINDOWS:
         environment |= {"HOME": str(home), "XDG_CONFIG_HOME": str(home / "config"), "XDG_DATA_HOME": str(home / "data"), "XDG_CACHE_HOME": str(home / "cache"), "LD_LIBRARY_PATH": str(app(side).parent)}
     file = out / title
     command = [app(side), "--root", home / "root", "--sample", media, "--day", "--size", scenario.get("size", "1000x800"), *steps, "--shot", f"{file}.png", "--tree", f"{file}.json"]
-    kept = supply(root / side, scenario.get("only_for_this_check", {}))
+    place_pages(side, scenario.get("only_for_this_check", {}))
     try:
         done = subprocess.run([str(part) for part in command], capture_output=True, timeout=300, env=environment, cwd=home)
         status, messages = done.returncode, done.stdout + done.stderr
     except subprocess.TimeoutExpired as late:
         status, messages = "timeout", (late.stdout or b"") + (late.stderr or b"")
-    finally:
-        for place, text in kept.items():
-            place.write_text(text, encoding="utf-8", newline="\n")
     messages = messages.decode("utf-8", "replace").replace(str(home), "<home>")
     file.with_suffix(".log").write_text(messages, encoding="utf-8")
     tree = {}
