@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26-intel]
+        os: [xcode-27, macos-26, macos-26-intel]
         side: [after, before]
     name: ${{ matrix.os }} ${{ matrix.side }}
     runs-on: ${{ matrix.os }}

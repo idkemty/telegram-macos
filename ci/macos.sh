@@ -4,6 +4,8 @@ source "$(dirname "$0")/common.sh"
 swift --version; sw_vers; xcodebuild -version
 [ "$1" = after ] && at "$AFTER" || at "$BEFORE"
 cd "$loom"
+# Only for this check, on both sides: this file uses LoomViewWindow, which main has only for Linux and Windows, so the tests don't build on a Mac.
+rm Tests/LoomUIPortableTests/LoomViewSharedTests.swift && git status --short
 flags=(-Xswiftc -Xfrontend -Xswiftc -disable-round-trip-debug-types)
 # Only what the tests need: LoomRenderer of a plain build is for macOS 10.13 and doesn't compile there with an SDK of macOS 26.
 build "tests-$1" swift build --product LoomPackageTests "${flags[@]}" || build "all-$1" swift build --build-tests "${flags[@]}" || exit 1
