@@ -1,5 +1,9 @@
 {
-  "app": "7b1c66b7684543be80abf42d4b214ceb1bc51866",
+  "app": "c5e4ae46e058fab3ba7c20d47f274263d4bab528",
+  "variants": {
+    "pr1": ["telegram-98d0256bfd3c.patch"],
+    "both": ["telegram-98d0256bfd3c.patch", "loom-5eec4f3a3dd0.patch"]
+  },
   "fields": true,
   "systems": ["ubuntu-24.04"]
 }

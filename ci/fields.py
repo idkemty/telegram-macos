@@ -213,5 +213,10 @@ for scene, what in SCENES.items():
             for one, two in zip(names, names[1:]):
                 pair = [f"{scene}-{theme}-{side}-{state}" for side in (one, two)]
                 say(f"   {one} to {two}: field {differ(*pair, what['area'])}; whole window {differ(*pair, (0, 0, 1000, 800))}")
+# Cut out for a description: the field with a little of what is around it.
+(out / "crops").mkdir(exist_ok=True)
+for scene, area in (("chat", (302, 690, 698, 110)), ("contact", (350, 210, 300, 380)), ("switch", (302, 690, 698, 110))):
+    for file in sorted(out.glob(f"{scene}-*-[1-5]-*.png")):
+        subprocess.run([*map(str, crop(file.stem, area)), str(out / "crops" / file.name)])
 manager.terminate()
 screen.terminate()

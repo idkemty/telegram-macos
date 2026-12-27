@@ -1,3 +1,8 @@
 {
-  "switch": {"open": ["--open", "chat.screen", "--peer", "7770002"], "themes": ["system"], "system": {"system": "dark"}, "field": [640, 768], "elsewhere": [150, 65], "area": [362, 750, 540, 36], "flip": true}
+  "chat": {"open": ["--open", "chat.screen", "--peer", "7770002"], "themes": ["day", "night"], "field": [640, 768], "elsewhere": [150, 65], "area": [362, 750, 540, 36]},
+  "contact": {"open": ["--open", "contacts.add"], "themes": ["night", "day"], "field": [470, 472], "elsewhere": [470, 300], "area": [376, 454, 210, 36]},
+  "switch": {"open": ["--open", "chat.screen", "--peer", "7770002"], "themes": ["system"], "system": {"system": "dark"}, "field": [640, 768], "elsewhere": [150, 65], "area": [362, 750, 540, 36], "flip": true},
+  "story": {"open": ["--story", "7770100"], "environment": {"TG_OFFLINE_SEED_STORIES": "1"}, "themes": ["day", "night"], "settle": 2, "field": [470, 745], "elsewhere": [500, 300], "area": [312, 720, 330, 46], "quick": 0.7},
+  "system": {"open": ["--open", "chat.screen", "--peer", "7770002"], "themes": ["day", "system"], "system": {"day": "dark", "system": "dark"}, "field": [640, 768], "elsewhere": [150, 65], "area": [362, 750, 540, 36]},
+  "bio": {"open": ["--open", "settings.editAccountInfo"], "themes": ["night"], "field": [600, 249], "elsewhere": [600, 130], "area": [356, 230, 580, 40]}
 }
