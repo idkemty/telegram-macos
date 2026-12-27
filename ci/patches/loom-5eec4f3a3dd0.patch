@@ -1,0 +1,54 @@
+diff --git a/Sources/LoomUI/Portable/PortableTextEditor.swift b/Sources/LoomUI/Portable/PortableTextEditor.swift
+index cf1154205..774286fd6 100644
+--- a/Sources/LoomUI/Portable/PortableTextEditor.swift
++++ b/Sources/LoomUI/Portable/PortableTextEditor.swift
+@@ -15,7 +15,6 @@ public final class LoomTypesetEditor: LoomTextEditor, LoomDocumentTextInput {
+     public var selectionColor: LoomColor? { didSet { refresh() } }
+     public var pressHandler: ((_ event: LoomInputEvent, _ native: () -> Void) -> Void)?
+     public var commandHandler: ((_ name: String, _ native: () -> Void) -> Bool)?
+-    public var pasteHandler: ((_ native: () -> Void) -> Void)?
+     public var onProcessEditing: ((NSRange) -> Void)?
+ 
+     override var draggedRange: NSRange? { didSet { if oldValue != nil, draggedRange == nil { Self.dragsText("") } } }
+@@ -110,8 +109,7 @@ public final class LoomTypesetEditor: LoomTextEditor, LoomDocumentTextInput {
+     }
+ 
+     public func paste(_ text: String) {
+-        let insert = { _ = self.insertPasted(NSAttributedString(string: text, attributes: self.typingAttributes)) }
+-        if let pasteHandler { pasteHandler(insert) } else { insert() }
++        _ = insertPasted(NSAttributedString(string: text, attributes: typingAttributes))
+     }
+ 
+     public func picture(in area: CGRect, scale: CGFloat) -> LoomPixelImage? {
+@@ -213,7 +211,7 @@ public final class LoomTypesetEditor: LoomTextEditor, LoomDocumentTextInput {
+     private func shapes(_ item: TextEditorPaint) -> [Shape] {
+         switch item {
+         case .text, .flags: return []
+-        case let .selection(rect, focused): return [(rect, focused ? selectionColor ?? ink("accent", alpha: 0.3) : Self.inactiveSelection)]
++        case let .selection(rect, focused): return [(rect, focused ? selectionColor ?? ink("accent", alpha: 0.3) : LoomTheme.rgb(view?.theme.isDark == true ? 0x464646 : 0xdcdcdc))]
+         case let .caret(rect): return [(rect, caretColor ?? ink("accent"))]
+         }
+     }
+@@ -228,8 +226,6 @@ public final class LoomTypesetEditor: LoomTextEditor, LoomDocumentTextInput {
+         page.setContextualPaint(dots.isEmpty ? nil : .group(dots.map { .culled($0.rect, [.fill(.ellipse($0.rect), .coreGraphics($0.color))]) }), invalidating: area)
+     }
+ 
+-    private static let inactiveSelection = LoomTheme.rgb(0xaaaaaa)
+-
+     private func ink(_ name: String, alpha: CGFloat = 1) -> LoomColor {
+         let color = (view?.theme ?? .light).color(.token(name), default: name)
+         return alpha == 1 ? color : color.copy(alpha: alpha) ?? color
+diff --git a/Tests/LoomUIPortableTests/PortableTextEditorTests.swift b/Tests/LoomUIPortableTests/PortableTextEditorTests.swift
+index 8641a51fb..86d84870a 100644
+--- a/Tests/LoomUIPortableTests/PortableTextEditorTests.swift
++++ b/Tests/LoomUIPortableTests/PortableTextEditorTests.swift
+@@ -332,6 +332,9 @@ final class PortableTextEditorTests: XCTestCase {
+         pointer(.primaryUp, at: 7)
+         XCTAssertEqual(editor.string, "one two")
+         XCTAssertNil(window.focusTarget)
++        XCTAssertEqual(shapes.map(\.backgroundColor), [LoomTheme.rgb(0xdcdcdc)])
++        view.theme = .dark
++        XCTAssertEqual(shapes.map(\.backgroundColor), [LoomTheme.rgb(0x464646)])
+         dragSelection()
+         editor.detach()
+         XCTAssertFalse(window.isPressingText)

@@ -1,0 +1,140 @@
+diff --git a/packages/ChatInputPanel/Sources/ChatInputPanel/ChatInputView.swift b/packages/ChatInputPanel/Sources/ChatInputPanel/ChatInputView.swift
+index 80cb850..71e3da6 100644
+--- a/packages/ChatInputPanel/Sources/ChatInputPanel/ChatInputView.swift
++++ b/packages/ChatInputPanel/Sources/ChatInputPanel/ChatInputView.swift
+@@ -543,6 +543,7 @@ public final class ChatInputView {
+         let colors = chatInteraction.interactionContext.myPeer?.namePeerColor.map { chatInteraction.interactionContext.peerNameColors.get($0) } ?? .init(main: theme.colors.accent)
+         let editor = ChatInputRootPlanner.shared.resolve("editorAppearance", [LoomSkinHost.chatMetrics(for: "chat.screen")], document: document)
+         textView.view.alignsCaretToText = editor["alignCaret"]?.isTruthy == true
++        textView.inputView.appearance = theme.colors.appearance
+         textView.inputTheme = theme.inputTheme.withUpdatedQuote(colors).withUpdatedPlaceholderColor(theme.colors[.init(stringValue: editor["placeholder"]?.asString ?? "") ?? .darkGrayText])
+         updatePlaceholder()
+     }
+diff --git a/packages/ChatUI/Sources/ChatUI/ChatAIRewriteAnimation.swift b/packages/ChatUI/Sources/ChatUI/ChatAIRewriteAnimation.swift
+index d26da75..6752640 100644
+--- a/packages/ChatUI/Sources/ChatUI/ChatAIRewriteAnimation.swift
++++ b/packages/ChatUI/Sources/ChatUI/ChatAIRewriteAnimation.swift
+@@ -24,7 +24,7 @@ final class ChatAIRewriteAnimation {
+     private var dissolvedText: LoomTextGhost?
+ 
+     init?(composer: ChatInputSendProvider, editor: InputEditingSession) {
+-        let dark = editor.isEditorDark
++        let dark = editor.inputView.appearance == .dark
+         guard editor.editorWindow != nil, composer.rewrite("start", at: start, dark: dark) else { return nil }
+         self.composer = composer
+         self.editor = editor
+diff --git a/packages/InputTextView/Sources/InputTextView/InputEditingSession+TextEffects.swift b/packages/InputTextView/Sources/InputTextView/InputEditingSession+TextEffects.swift
+index 7176fb9..3da30e9 100644
+--- a/packages/InputTextView/Sources/InputTextView/InputEditingSession+TextEffects.swift
++++ b/packages/InputTextView/Sources/InputTextView/InputEditingSession+TextEffects.swift
+@@ -18,8 +18,6 @@ extension InputEditingSession {
+ 
+     public func motion(_ carrier: String, of ghost: LoomTextGhost) -> LoomKeyframePlayer.Target { ghost.motion(carrier, in: view.editorMount.view) }
+ 
+-    public var isEditorDark: Bool { inputView.isDark }
+-
+     public var caretColor: PlatformColor {
+         get { inputView.caretColor }
+         set { inputView.caretColor = newValue }
+diff --git a/packages/InputTextView/Sources/InputTextView/LoomRichInputControl.swift b/packages/InputTextView/Sources/InputTextView/LoomRichInputControl.swift
+index 91a9f5a..de0d034 100644
+--- a/packages/InputTextView/Sources/InputTextView/LoomRichInputControl.swift
++++ b/packages/InputTextView/Sources/InputTextView/LoomRichInputControl.swift
+@@ -136,7 +136,6 @@ public final class LoomRichInputControl: LoomSecretInput, LoomHostProvider, Loom
+     private var plainGrowing = false
+     private var isSecret = false
+     private var measurementWidth: MeasurementWidth?
+-    private var isDark = false
+     private var topInset: CGFloat = 5
+     private var trailingInset: CGFloat = 4
+     private var reactionBleed: CGFloat = 0
+@@ -438,9 +437,8 @@ public final class LoomRichInputControl: LoomSecretInput, LoomHostProvider, Loom
+         let measurementWidthChanged = self.measurementWidth != measurementWidth
+         self.measurementWidth = measurementWidth
+         let isDark = field["appearance"]?.asString == "dark"
+-        let appearanceChanged = self.isDark != isDark
++        let appearanceChanged = (textView.inputView.appearance == .dark) != isDark
+         if appearanceChanged {
+-            self.isDark = isDark
+             textView.inputView.appearance = isDark ? darkAppearance.colors.appearance : nil
+         }
+         if plainGrowing {
+diff --git a/packages/InputTextView/Tests/InputTextViewTests/EditingSessionEditorAPITests.swift b/packages/InputTextView/Tests/InputTextViewTests/EditingSessionEditorAPITests.swift
+index 9710ffd..b7acee8 100644
+--- a/packages/InputTextView/Tests/InputTextViewTests/EditingSessionEditorAPITests.swift
++++ b/packages/InputTextView/Tests/InputTextViewTests/EditingSessionEditorAPITests.swift
+@@ -51,7 +51,6 @@ final class EditingSessionEditorAPITests: XCTestCase {
+         XCTAssertFalse(session.inputView.showsFocusRing)
+         session.inputView.appearance = .dark
+         XCTAssertEqual(session.inputView.appearance, .dark)
+-        XCTAssertTrue(session.inputView.isDark)
+         session.setEditorAccessibilityLabel("Caption")
+         #if os(macOS)
+         let container = session.inputView.native.textLayout.container
+@@ -59,6 +58,7 @@ final class EditingSessionEditorAPITests: XCTestCase {
+         XCTAssertEqual(container.lineBreakMode, .byTruncatingTail)
+         XCTAssertEqual(session.inputView.native.view.focusRingType, .none)
+         XCTAssertEqual(session.inputView.native.view.appearance?.name, PlatformAppearance.dark.nsAppearance.name)
++        XCTAssertEqual(session.inputView.native.view.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]), .darkAqua)
+         XCTAssertEqual((session.responder as? NSView)?.accessibilityLabel(), "Caption")
+         #endif
+     }
+diff --git a/packages/LoomAppKit/Sources/LoomAppKit/TextEditor.swift b/packages/LoomAppKit/Sources/LoomAppKit/TextEditor.swift
+index 893c552..9324e33 100644
+--- a/packages/LoomAppKit/Sources/LoomAppKit/TextEditor.swift
++++ b/packages/LoomAppKit/Sources/LoomAppKit/TextEditor.swift
+@@ -273,10 +273,6 @@ public final class MacTextEditor: HostedTextEditor, PlatformTextEditor {
+         set { view.focusRingType = newValue ? .default : .none }
+     }
+     public var appearance: PlatformAppearance? { didSet { view.appearance = appearance?.nsAppearance } }
+-    public var isDark: Bool {
+-        guard #available(macOS 10.14, *) else { return view.effectiveAppearance.name == .vibrantDark }
+-        return view.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+-    }
+ 
+     public override func paragraphStyle(aligned alignment: PlatformTextAlignment) -> Any {
+         let style = (editor.typingAttributes[.paragraphStyle] as? NSParagraphStyle)?.mutableCopy() as? NSMutableParagraphStyle ?? NSMutableParagraphStyle()
+diff --git a/packages/PlatformServices/Sources/PlatformServices/PlatformTextEditor.swift b/packages/PlatformServices/Sources/PlatformServices/PlatformTextEditor.swift
+index 591c0c8..51f6729 100644
+--- a/packages/PlatformServices/Sources/PlatformServices/PlatformTextEditor.swift
++++ b/packages/PlatformServices/Sources/PlatformServices/PlatformTextEditor.swift
+@@ -261,7 +261,6 @@ public protocol PlatformTextEditor: PlatformTextEditing {
+     var isEditable: Bool { get set }
+     var showsFocusRing: Bool { get set }
+     var appearance: PlatformAppearance? { get set }
+-    var isDark: Bool { get }
+     func caretRect(at index: Int) -> CGRect
+     func hideCaret() -> (() -> Void)?
+     func redraw()
+diff --git a/packages/SharedCore/Sources/LoomSignalBridge/Portable/PortableTextEditor.swift b/packages/SharedCore/Sources/LoomSignalBridge/Portable/PortableTextEditor.swift
+index 78e563d..321c57a 100644
+--- a/packages/SharedCore/Sources/LoomSignalBridge/Portable/PortableTextEditor.swift
++++ b/packages/SharedCore/Sources/LoomSignalBridge/Portable/PortableTextEditor.swift
+@@ -201,8 +201,7 @@ final class PortableTextEditor: HostedTextEditor, PlatformTextEditor {
+     func clearHistory() { editor.clearHistory() }
+ 
+     var showsFocusRing = false
+-    var appearance: PlatformAppearance?
+-    var isDark: Bool { appearance.map { $0 == .dark } ?? view.theme.isDark }
++    var appearance: PlatformAppearance? { didSet { if view.theme.isDark != (appearance == .dark) { view.theme = appearance == .dark ? .dark : .light } } }
+     var backgroundColor = PlatformColor.clear
+     var caretColor = PlatformColor.accent { didSet { if caretColor != oldValue { editor.caretColor = caretColor.cgColor } } }
+     var selectionColor = PlatformColor.clear { didSet { if selectionColor != oldValue { editor.selectionColor = selectionColor.cgColor } } }
+diff --git a/packages/SharedCore/Tests/LoomSignalBridgeTests/PortableTextEditorLayoutTests.swift b/packages/SharedCore/Tests/LoomSignalBridgeTests/PortableTextEditorLayoutTests.swift
+index 984de55..36961c2 100644
+--- a/packages/SharedCore/Tests/LoomSignalBridgeTests/PortableTextEditorLayoutTests.swift
++++ b/packages/SharedCore/Tests/LoomSignalBridgeTests/PortableTextEditorLayoutTests.swift
+@@ -24,5 +24,13 @@ final class PortableTextEditorLayoutTests: XCTestCase {
+         editor.layout.invalidate()
+         XCTAssertEqual(owner.voided, 2)
+     }
++
++    func testATextEditorWearsTheAppearanceItIsGiven() {
++        let owner = Owner(), editor = PortableTextEditor(size: CGSize(width: 300, height: 80), attributes: [:], rules: owner)
++        for appearance in [PlatformAppearance.dark, .light] {
++            editor.appearance = appearance
++            XCTAssertEqual(editor.view.theme.isDark, appearance == .dark)
++        }
++    }
+ }
+ #endif

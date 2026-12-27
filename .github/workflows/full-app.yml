@@ -37,6 +37,7 @@ jobs:
     outputs:
       builds: ${{ steps.plan.outputs.builds }}
       looks: ${{ steps.plan.outputs.looks }}
+      fields: ${{ steps.plan.outputs.fields }}
       tests: ${{ steps.plan.outputs.tests }}
       page_tests: ${{ steps.plan.outputs.page_tests }}
       lints: ${{ steps.plan.outputs.lints }}
@@ -63,7 +64,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ matrix.root }}/app
-          key: app-${{ matrix.os }}-${{ matrix.sha }}
+          key: app-${{ matrix.os }}-${{ matrix.key }}
           lookup-only: true
       - name: Tools
         if: steps.app.outputs.cache-hit != 'true'
@@ -71,7 +72,7 @@ jobs:
       - name: Sources
         id: sources
         if: steps.app.outputs.cache-hit != 'true'
-        run: ci/sources.sh "${{ matrix.sha }}" "${{ matrix.root }}"
+        run: ci/sources.sh "${{ matrix.sha }}" "${{ matrix.root }}" ${{ matrix.patches }}
       - id: native
         if: steps.app.outputs.cache-hit != 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -79,9 +80,9 @@ jobs:
           path: |
             ${{ matrix.root }}/t/core-xprojects/*/build
             ${{ matrix.root }}/b/helpers
-          key: native-${{ matrix.os }}-${{ matrix.sha }}-${{ github.run_id }}
+          key: native-${{ matrix.os }}-${{ matrix.key }}-${{ github.run_id }}
           restore-keys: |
-            native-${{ matrix.os }}-${{ matrix.sha }}-
+            native-${{ matrix.os }}-${{ matrix.key }}-
             native-${{ matrix.os }}-
       # A build that ran out of time.
       - if: steps.app.outputs.cache-hit != 'true'
@@ -90,8 +91,8 @@ jobs:
           path: |
             ${{ matrix.root }}/b
             ${{ matrix.root }}/e
-          key: part-${{ matrix.os }}-${{ matrix.sha }}-${{ github.run_id }}
-          restore-keys: part-${{ matrix.os }}-${{ matrix.sha }}-
+          key: part-${{ matrix.os }}-${{ matrix.key }}-${{ github.run_id }}
+          restore-keys: part-${{ matrix.os }}-${{ matrix.key }}-
       - name: App
         id: build
         if: steps.app.outputs.cache-hit != 'true'
@@ -107,7 +108,7 @@ jobs:
           path: |
             ${{ matrix.root }}/b
             ${{ matrix.root }}/e
-          key: part-${{ matrix.os }}-${{ matrix.sha }}-${{ github.run_id }}
+          key: part-${{ matrix.os }}-${{ matrix.key }}-${{ github.run_id }}
       - name: Log of a failed build
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -122,14 +123,61 @@ jobs:
           path: |
             ${{ matrix.root }}/t/core-xprojects/*/build
             ${{ matrix.root }}/b/helpers
-          key: native-${{ matrix.os }}-${{ matrix.sha }}-${{ github.run_id }}
+          key: native-${{ matrix.os }}-${{ matrix.key }}-${{ github.run_id }}
       # Without the helper it stays a part, and the next run goes on.
       - name: Keep the app
         if: steps.app.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ matrix.root }}/app
-          key: app-${{ matrix.os }}-${{ matrix.sha }}
+          key: app-${{ matrix.os }}-${{ matrix.key }}
+
+  fields:
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.fields != '[]'
+    strategy:
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.fields) }}
+    name: text fields ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - if: matrix.first
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ matrix.root }}/app
+          key: app-${{ matrix.os }}-${{ matrix.first }}
+          fail-on-cache-miss: true
+      - if: matrix.first
+        run: mv "${{ matrix.root }}/app" "${{ matrix.root }}/app-first"
+      - if: matrix.second
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ matrix.root }}/app
+          key: app-${{ matrix.os }}-${{ matrix.second }}
+          fail-on-cache-miss: true
+      - if: matrix.second
+        run: mv "${{ matrix.root }}/app" "${{ matrix.root }}/app-second"
+      - if: matrix.third
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ matrix.root }}/app
+          key: app-${{ matrix.os }}-${{ matrix.third }}
+          fail-on-cache-miss: true
+      - if: matrix.third
+        run: mv "${{ matrix.root }}/app" "${{ matrix.root }}/app-third"
+      - name: Libraries of the system
+        run: ci/tools.sh run
+      - name: Text fields in real windows
+        run: python ci/fields.py "${{ matrix.root }}" shots ${{ matrix.names }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fields-${{ matrix.os }}
+          path: shots
+          retention-days: 30
 
   look:
     needs: [plan, build]

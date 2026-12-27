@@ -1,13 +1,8 @@
 {
-  "app": "7b1c66b7684543be80abf42d4b214ceb1bc51866",
-  "helper_change": [
-    "DocumentXPC",
-    "DocumentFastService",
-    "aaa0d3680fde1587f5e4e10e0526169a74aa4427",
-    "8fbc4d28bc00768bde73ffea56c11c6545ad3943"
-  ],
-  "document": true,
-  "systems": [
-    "ubuntu-24.04"
-  ]
+  "app": "c5e4ae46e058fab3ba7c20d47f274263d4bab528",
+  "variants": {
+    "pr1": ["telegram-98d0256bfd3c.patch"],
+    "both": ["telegram-98d0256bfd3c.patch", "loom-5eec4f3a3dd0.patch"]
+  },
+  "systems": ["ubuntu-24.04"]
 }
