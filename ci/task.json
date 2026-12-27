@@ -1,9 +1,12 @@
 {
   "app": "dac6dbc5b2cf8afa68b6e3c613def0de7b740ada",
-  "pages": "401fa6008028bf05b4cddff2a3107c12f9b36afe",
-  "pages_base": "8e8fa27de82f1fa7aa81c0cfab8864d4578a626b",
+  "pages": "30594c659317f2e87ec59ef1460bfbc5e98c75d7",
+  "pages_base": "54491fea7767326fb9048deb855058cec6ee8fa6",
   "scenarios": [
-    "username-refused"
+    "charge-for-messages",
+    "group-price-and-boosts",
+    "sessions-unfinished",
+    "group-approval"
   ],
   "systems": [
     "windows-2022"
