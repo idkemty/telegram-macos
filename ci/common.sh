@@ -2,7 +2,7 @@
 set -uo pipefail
 ci="$GITHUB_WORKSPACE/ci" loom="$RUNNER_TEMP/loom" out="$RUNNER_TEMP/out"
 mkdir -p "$out"
-git init -q "$loom" && git -C "$loom" fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$AFTER" "$BEFORE" || exit 1
+git init -q "$loom" && git -C "$loom" fetch -q --depth 1 "https://github.com/idkemty/Loom" "$AFTER" "$BEFORE" || exit 1
 
 at() { git -C "$loom" checkout -q -f "$1" && echo "== $(git -C "$loom" log -1 --format='%h %s')"; }
 
