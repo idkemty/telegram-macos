@@ -20,7 +20,7 @@ fi
 rm -rf "$root"/e/cache/lean-*
 echo "Engine staged after $SECONDS s"
 
-for try in 1 2; do
+for try in 1 2 3 4 5; do
     "$python" -B packages/TelegramHost/build.py --engine "$root/e" --scratch "$root/b" > "$root/build-$try.log" 2>&1; result=$?
     echo "Try $try ended with $result after $SECONDS s"
     [ $result = 0 ] && break

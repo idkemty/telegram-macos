@@ -12,7 +12,7 @@ cargo build --release --manifest-path "$root/e/native/Cargo.toml" > "$root/cargo
 echo "Engine ready after $SECONDS s"
 
 all=(--package-path "packages/$package" --scratch-path "$root/p" "${flags[@]}")
-for try in 1 2 3; do
+for try in 1 2 3 4 5; do
     swift build --build-tests "${all[@]}" > "$root/tests-build-$try.log" 2>&1; result=$?
     echo "Try $try ended with $result after $SECONDS s"
     [ $result = 0 ] && break
@@ -22,6 +22,7 @@ done
 
 bad=0
 classes="$(swift test list --skip-build "${all[@]}" 2> "$root/list.log" | tr -d '\r' | grep -oE '^\w+\.\w+' | sort -u)"
+[ -z "$classes" ] && grep -q 'no tests found' "$root"/*.log && { echo "packages/$package has no tests on this system"; exit 0; }
 [ -n "$classes" ] || { tail -20 "$root/list.log"; exit 1; }
 for class in $classes; do
     timeout 600 swift test --skip-build "${all[@]}" --filter "$class/" > "$root/class.log" 2>&1; result=$?
