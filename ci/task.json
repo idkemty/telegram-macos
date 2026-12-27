@@ -1,1 +1,1 @@
-{"app": "2b0012a5568593ec16ffac09fdfe9dd1b7fe8000", "systems": ["windows-2022"], "scenarios": ["emoji-pack", "sent-emoji-with-text"]}
+{"app": "2b0012a5568593ec16ffac09fdfe9dd1b7fe8000", "after_app": "1f7dff39a3fd57a51b367d6900e1bc410e5b31fa", "systems": ["ubuntu-24.04"], "scenarios": ["sent-emoji-alone", "sent-emoji-with-text", "sent-emoji-two", "emoji-pack", "sticker-pack", "sticker-chat"]}
