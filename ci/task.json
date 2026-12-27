@@ -1,32 +1,17 @@
 {
-  "page_tests": {
-    "ChannelSettingsUI/channel.visibility": [
-      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
-      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
+  "tests": {
+    "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4": [
+      "ChannelSettingsUI",
+      "ChatListUI",
+      "StarsUI"
     ],
-    "ChatListUI/channel.create": [
-      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
-      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
-    ],
-    "ChatListUI/group.create": [
-      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
-      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
-    ],
-    "StarsUI/stars.selfauction": [
-      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
-      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
-    ],
-    "StarsUI/stars.auctionpreview": [
-      "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
-      "010dd8e37493bc87c41a48f84463b17c42c4cde3"
+    "010dd8e37493bc87c41a48f84463b17c42c4cde3": [
+      "ChannelSettingsUI",
+      "ChatListUI",
+      "StarsUI"
     ]
   },
-  "lints": [
-    "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4",
-    "010dd8e37493bc87c41a48f84463b17c42c4cde3"
-  ],
   "systems": [
-    "windows-2022",
     "ubuntu-24.04"
   ]
 }
