@@ -33,6 +33,10 @@ def opened(screen, *more):
     return [*steps(f"--open {screen} --wait 6"), *more]
 
 
+def pack_emoji(number):
+    return tap("k3.tap.entertainments", "pack_8800002", f"a.set_8800002.8_{number}", wait=3)
+
+
 def session(number, device, platform, app, **more):
     return {"id": number, "current": False, "deviceModel": device, "platform": platform, "systemVersion": "15.1", "appName": app, "appVersion": "11.2",
             "ip": "1.2.3.4", "country": "Dubai, UAE", "activityDate": 1765801804, "passwordPending": False} | more
@@ -126,6 +130,13 @@ SCENARIOS = {
     "sticker-pack": {
         "steps": [*steps(f"--open chat.screen --peer {FRIEND} --wait 6"), *tap("k3.tap.entertainments", wait=4), *steps("--click 918,864 --wait 4"), *steps("--click 846,334 --wait 5")], "first": 14, "media": STICKER, "size": "1100x900",
     },
+    # Which emoji a sent message draws: of a pack with many frames, with text, two other ones of the pack, and an ordinary one.
+    **{f"sent-emoji-{name}": {
+        "steps": [*steps(f"--open chat.screen --peer {FRIEND} --wait 6"), *said, *steps("--key return --wait 2 --wait 1 --wait 1 --wait 1 --wait 1 --wait 1 --wait 1")], "media": STICKER, "size": "1100x900",
+    } for name, said in {
+        "alone": pack_emoji("8820002"), "with-text": [*pack_emoji("8820002"), "--type", " and a text", "--wait", "1"], "two": [*pack_emoji("8820003"), *tap("a.set_8800002.8_8820004")],
+        "ordinary": [*tap("k3.tap.entertainments", wait=3), "--type", "\U0001F600", "--wait", "1"], "ordinary-with-text": [*tap("k3.tap.entertainments", wait=3), "--type", "\U0001F600 and a text", "--wait", "1"],
+    }.items()},
     "message-lab": {
         "steps": steps(f"--open chat.screen --peer {MESSAGE_LAB} --wait 9"), "media": STICKER, "environment": {"TG_OFFLINE_SEED_MESSAGES": "1"}, "size": "1100x1600",
     },
