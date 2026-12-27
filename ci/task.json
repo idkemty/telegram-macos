@@ -1,8 +1,12 @@
 {
-  "tests": {
-    "4f24a514173fc6e642c7dfc0eb1ba6d23ebd83d0": [
-      "ChatListUI",
-      "StarsUI"
-    ]
-  }
+  "app": "dac6dbc5b2cf8afa68b6e3c613def0de7b740ada",
+  "pages": "4f24a514173fc6e642c7dfc0eb1ba6d23ebd83d0",
+  "pages_base": "d15b0a6415f7de871b4b28e4cb6b6d56b51dfbd1",
+  "scenarios": [
+    "channel-over-limit",
+    "channel-over-limit-shakes"
+  ],
+  "systems": [
+    "windows-2022"
+  ]
 }

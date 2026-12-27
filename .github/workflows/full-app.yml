@@ -65,6 +65,7 @@ jobs:
         if: steps.app.outputs.cache-hit != 'true'
         run: ci/tools.sh
       - name: Sources
+        id: sources
         if: steps.app.outputs.cache-hit != 'true'
         run: ci/sources.sh "${{ matrix.sha }}" "${{ matrix.root }}"
       - id: native
@@ -74,8 +75,10 @@ jobs:
           path: |
             ${{ matrix.root }}/t/core-xprojects/*/build
             ${{ matrix.root }}/b/helpers
-          key: native-${{ matrix.os }}-${{ matrix.sha }}
-          restore-keys: native-${{ matrix.os }}-
+          key: native-${{ matrix.os }}-${{ matrix.sha }}-${{ github.run_id }}
+          restore-keys: |
+            native-${{ matrix.os }}-${{ matrix.sha }}-
+            native-${{ matrix.os }}-
       - name: App
         if: steps.app.outputs.cache-hit != 'true'
         run: ci/build.sh "${{ matrix.root }}"
@@ -87,13 +90,13 @@ jobs:
           path: ${{ matrix.root }}/*.log
           retention-days: 7
       - name: Keep the libraries and helpers
-        if: always() && steps.app.outputs.cache-hit != 'true' && steps.native.outputs.cache-hit != 'true'
+        if: always() && steps.app.outputs.cache-hit != 'true' && steps.sources.outcome == 'success'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ${{ matrix.root }}/t/core-xprojects/*/build
             ${{ matrix.root }}/b/helpers
-          key: native-${{ matrix.os }}-${{ matrix.sha }}
+          key: native-${{ matrix.os }}-${{ matrix.sha }}-${{ github.run_id }}
       - name: Keep the app
         if: steps.app.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

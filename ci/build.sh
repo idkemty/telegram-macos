@@ -4,6 +4,18 @@ set -uo pipefail
 root=$1; cd "$root/t"
 python="$(command -v python3 || command -v python)"
 [ "$RUNNER_OS" = Windows ] && python=python
+# The call library first and alone: it is what fails most, and its messages lie in files of its own.
+calls="core-xprojects/calls/build/x64"
+[ -e "$calls/unfinished" ] && rm -rf "$calls"
+if [ "$RUNNER_OS" = Windows ]; then
+    "$python" -B core-xprojects/calls/calls_windows.py "$root/t/core-xprojects/calls/build" --jobs 4 --arch x64 > "$root/calls.log" 2>&1; result=$?
+    echo "Call library ended with $result after $SECONDS s"
+    if [ $result != 0 ]; then
+        tail -8 "$root/calls.log"
+        for log in $(grep -oE '[a-z0-9]+ failed, see' "$root/calls.log" | cut -d' ' -f1); do echo "== $log"; tail -40 "$calls/build/$log.log" | cut -c1-400; cp "$calls/build/$log.log" "$root/calls-$log.log"; done
+        exit 1
+    fi
+fi
 "$python" -B tools/engine/stage.py "$root/e" > "$root/stage.log" 2>&1 || { tail -40 "$root/stage.log"; exit 1; }
 rm -rf "$root"/e/cache/lean-*
 echo "Engine staged after $SECONDS s"
