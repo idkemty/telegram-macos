@@ -1,13 +1,12 @@
 {
-  "tests": {
-    "e709ebc484e2c5c84fff740356c7d042672a28c8": [
-      "ChatUI",
-      "ChatUI@78baca5598a899ebc7da99e1b7b5347bbab52c57"
-    ],
-    "78baca5598a899ebc7da99e1b7b5347bbab52c57": [
-      "ChatUI"
-    ]
-  },
+  "app": "ad5ec317298a0ce79272fa85a7631a216c1972ff",
+  "after_app": "60c151e0266f23926279d244944fffe087f68cee",
+  "scenarios": [
+    "emoji-pack",
+    "sticker-pack",
+    "sticker-chat",
+    "sticker-panel"
+  ],
   "systems": [
     "ubuntu-24.04"
   ]
