@@ -1,0 +1,66 @@
+#!/bin/bash
+# Installs what README.md of TelegramHost, the engine and the call library name:
+# Swift from swift.org with its signature checked, Rust and Git of the runner,
+# apt packages of Ubuntu, GNU Make and NASM that the runner already has, Meson and Ninja from PyPI.
+# "tools.sh run" installs only what the finished app needs on Linux.
+set -euo pipefail
+swift=6.4.4
+site="https://download.swift.org/swift-$swift-release"
+
+if [ "$RUNNER_OS" = Linux ]; then
+    packages="libasound2-dev libpulse-dev libpipewire-0.3-dev libglib2.0-dev libgbm-dev libdrm-dev libegl-dev libgl-dev zlib1g-dev
+        libx11-dev libxcomposite-dev libxdamage-dev libxext-dev libxfixes-dev libxrandr-dev libxtst-dev
+        libfontconfig-dev libfreetype-dev libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libwebkit2gtk-4.1-dev"
+    if [ "${1:-}" = run ]; then packages="$packages mesa-vulkan-drivers xvfb fonts-dejavu-core fonts-noto-color-emoji"
+    else packages="$packages clang-18 lld-18 llvm-18 cmake ninja-build meson nasm gperf make perl pkg-config gcc"; fi
+    sudo apt-get update -q
+    sudo apt-get install -y -q --no-install-recommends $packages > /dev/null
+    [ "${1:-}" = run ] && exit 0
+    # Room on the disk: these belong to other kinds of projects.
+    sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+    name="swift-$swift-RELEASE-ubuntu24.04"
+    cd "$RUNNER_TEMP"
+    curl -fsSL --retry 5 -O "$site/ubuntu2404/swift-$swift-RELEASE/$name.tar.gz" -O "$site/ubuntu2404/swift-$swift-RELEASE/$name.tar.gz.sig"
+    curl -fsSL --retry 5 https://swift.org/keys/all-keys.asc | gpg --import
+    gpg --verify "$name.tar.gz.sig" "$name.tar.gz"
+    mkdir swift && tar xzf "$name.tar.gz" -C swift --strip-components=1 && rm "$name.tar.gz"
+    echo "$RUNNER_TEMP/swift/usr/bin" >> "$GITHUB_PATH"
+    export PATH="$RUNNER_TEMP/swift/usr/bin:$PATH"
+else
+    cd "$RUNNER_TEMP"
+    curl -fsSL --retry 5 -o swift.exe "$site/windows10/swift-$swift-RELEASE/swift-$swift-RELEASE-windows10.exe"
+    # The toolchain without assertions, as tools/engine/README.md says.
+    powershell -NoProfile -Command '
+        $ErrorActionPreference = "Stop"
+        $s = Get-AuthenticodeSignature swift.exe
+        if ($s.Status -ne "Valid") { throw "The signature of the Swift installer is $($s.Status)" }
+        "Signed by $($s.SignerCertificate.Subject)"
+        $p = Start-Process -Wait -PassThru ./swift.exe -ArgumentList "/quiet","/norestart","OptionsInstallAssertsToolchain=0","OptionsInstallNoAssertsToolchain=1"
+        if ($p.ExitCode -notin 0,3010) { throw "The Swift installer ended with $($p.ExitCode)" }
+        $sdk = [Environment]::GetEnvironmentVariable("SDKROOT", "User"); if (!$sdk) { $sdk = [Environment]::GetEnvironmentVariable("SDKROOT", "Machine") }
+        [IO.File]::WriteAllText("$pwd/sdk", $sdk)'
+    echo "SDKROOT=$(cat sdk)" | tee -a "$GITHUB_ENV"
+    rm swift.exe
+    home="$(cygpath "$LOCALAPPDATA")/Programs/Swift"
+    for folder in "$home"/Toolchains/*/usr/bin "$home"/Runtimes/*/usr/bin; do
+        ls -d "$folder"; cygpath -w "$folder" >> "$GITHUB_PATH"; export PATH="$folder:$PATH"
+    done
+    # Make and NASM lie in the Perl of the runner; only these two go on PATH.
+    mkdir -p /d/tools
+    ls /c/Strawberry/c/bin | grep -iE 'make|nasm' || true
+    cp /c/Strawberry/c/bin/nasm.exe /d/tools/
+    cp /c/Strawberry/c/bin/gmake.exe /d/tools/make.exe || cp /c/mingw64/bin/mingw32-make.exe /d/tools/make.exe
+    echo 'D:\tools' >> "$GITHUB_PATH"; export PATH="/d/tools:$PATH"
+    python -m pip install -q meson ninja
+    make --version | head -1; nasm --version
+    # The build of the call library would pick these up.
+    for file in $(type -ap ccache sccache | sort -u); do mv "$file" "$file.aside" 2>/dev/null || mv "$file.exe" "$file.exe.aside"; done
+fi
+
+swift --version
+cargo --version
+if ! command -v plutil; then
+    found="$(find "$(dirname "$(command -v swift)")" -maxdepth 1 -iname 'plutil*' | head -1)"
+    echo "plutil beside swift: ${found:-none}"
+    [ -n "$found" ]
+fi

@@ -1,0 +1,37 @@
+#!/bin/bash
+# build.sh <folder>: builds <folder>/t with its own build.py and leaves a debug app that needs no checkout in <folder>/app.
+set -uo pipefail
+root=$1; cd "$root/t"
+python="$(command -v python3 || command -v python)"
+[ "$RUNNER_OS" = Windows ] && python=python
+"$python" -B tools/engine/stage.py "$root/e" > "$root/stage.log" 2>&1 || { tail -40 "$root/stage.log"; exit 1; }
+rm -rf "$root"/e/cache/lean-*
+echo "Engine staged after $SECONDS s"
+
+for try in 1 2; do
+    "$python" -B packages/TelegramHost/build.py --engine "$root/e" --scratch "$root/b" > "$root/build-$try.log" 2>&1; result=$?
+    echo "Try $try ended with $result after $SECONDS s"
+    [ $result = 0 ] && break
+    sed 's/\x1b\[[0-9;]*m//g' "$root/build-$try.log" | grep -aE 'error[: ]|fatal|FAILED|Error [0-9]' | sort -u | cut -c1-400 | head -40
+    tail -25 "$root/build-$try.log" | cut -c1-400
+    df -h "$root"
+done
+# A library that didn't get ready must not go into the cache.
+find core-xprojects -path '*/build/*' -name 'unfinished' 2>/dev/null
+[ $result = 0 ] || exit 1
+
+program="$(tail -1 "$root/build-$try.log" | tr -d '\r')"
+[ "$RUNNER_OS" = Windows ] && program="$(cygpath -u "$program")"
+output="$(dirname "$program")"
+mkdir -p "$root/app"
+skip=(); for ending in o obj a lib exp pdb swiftmodule swiftdoc swiftsourceinfo build product; do skip+=(--exclude="*.$ending"); done
+tar chf - "${skip[@]}" --exclude=ModuleCache --exclude=index -C "$output" . | tar xf - -C "$root/app"
+if [ "$RUNNER_OS" = Linux ]; then
+    cp -L core-xprojects/calls/build/x64/lib/*.so* packages/Loom/Devkit/gpui/target/release/*.so "$root/app/"
+    cp -Ln "$root"/e/native/target/release/*.so "$root/app/" 2>/dev/null
+    LD_LIBRARY_PATH="$root/app" ldd "$root/app/Telegram" | grep -vE '=> /(usr/)?lib/' | head -40
+    # The Swift libraries that the program asks for.
+    swift="$(dirname "$(dirname "$(command -v swift)")")/lib/swift/linux"
+    cp -Ln "$swift"/*.so "$root/app/"
+fi
+du -sh "$root/app"; ls "$root/app" | wc -l

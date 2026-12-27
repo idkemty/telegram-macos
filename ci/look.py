@@ -1,0 +1,91 @@
+"""look.py <folder> <pictures> [scenario ...]: runs each scenario of ci/scenarios.py with the old and the new pages.
+
+For each run: a picture, the tree of what the window shows, the messages of the program and a line in summary.txt.
+"""
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from scenarios import SCENARIOS
+
+root, out = Path(sys.argv[1] + "/"), Path(sys.argv[2]).resolve()
+task = json.loads((Path(__file__).parent / "task.json").read_text(encoding="utf-8"))
+names = sys.argv[3:] or task["scenarios"]
+WINDOWS = platform.system() == "Windows"
+PROGRAM = "Telegram.exe" if WINDOWS else "Telegram"
+out.mkdir(parents=True, exist_ok=True)
+
+
+def app(side):
+    folder = root / "app"
+    return folder / PROGRAM if side == "after" and folder.is_dir() else root / "app-before" / PROGRAM
+
+
+def texts(node, found):
+    if isinstance(node, dict):
+        if isinstance(node.get("text"), str) and node["text"].strip():
+            found.append(node["text"].strip())
+        for value in node.values():
+            texts(value, found)
+    elif isinstance(node, list):
+        for value in node:
+            texts(value, found)
+    return found
+
+
+def edited(side, edits):
+    """A copy of the pages with the edits that a scenario needs to have data. They are the same before and after."""
+    source = root / side
+    if not edits:
+        return source
+    for file, old, new in edits:
+        place = source / file
+        text = place.read_text(encoding="utf-8")
+        if old not in text:
+            raise SystemExit(f"{side}: {old!r} is not in {file}")
+        place.write_text(text.replace(old, new, 1), encoding="utf-8", newline="\n")
+    return source
+
+
+def run(name, side):
+    scenario = SCENARIOS[name]
+    home = Path(tempfile.mkdtemp())
+    media = home / "sample"
+    media.mkdir()
+    for target, source in scenario.get("media", {}).items():
+        shutil.copyfile(root / side / source if (root / side / source).is_file() else Path(__file__).parent / source, media / target)
+    environment = dict(os.environ, TG_LOOM_SOURCE_ROOT=str(edited(side, scenario.get("only_for_this_check"))), **scenario.get("environment", {}))
+    if not WINDOWS:
+        environment |= {"HOME": str(home), "XDG_CONFIG_HOME": str(home / "config"), "XDG_DATA_HOME": str(home / "data"), "XDG_CACHE_HOME": str(home / "cache"), "LD_LIBRARY_PATH": str(app(side).parent)}
+    file = out / f"{name}-{side}"
+    command = [app(side), "--root", home / "root", "--sample", media, "--day", "--size", scenario.get("size", "1000x800"), *scenario["steps"], "--shot", f"{file}.png", "--tree", f"{file}.json"]
+    try:
+        done = subprocess.run([str(part) for part in command], capture_output=True, timeout=300, env=environment, cwd=home)
+        status, messages = done.returncode, done.stdout + done.stderr
+    except subprocess.TimeoutExpired as late:
+        status, messages = "timeout", (late.stdout or b"") + (late.stderr or b"")
+    messages = messages.decode("utf-8", "replace").replace(str(home), "<home>")
+    file.with_suffix(".log").write_text(messages, encoding="utf-8")
+    try:
+        shown = list(dict.fromkeys(texts(json.loads(file.with_suffix(".json").read_text(encoding="utf-8")), [])))
+    except (OSError, ValueError) as problem:
+        shown = [f"no tree: {problem}"]
+    picture = file.with_suffix(".png").is_file()
+    marks = {word: any(word in text for text in shown) for word in scenario.get("words", ())}
+    line = f"{name} {side}: exit {status}, picture {picture}, {marks}"
+    print(line, "\n   ", " | ".join(shown)[:1500], flush=True)
+    if status != 0 or not picture:
+        print("\n".join("    " + text for text in messages.splitlines()[-15:]))
+    shutil.rmtree(home, ignore_errors=True)
+    return line, status == 0 and picture
+
+
+results = [run(name, side) for name in names for side in ("before", "after")]
+(out / "summary.txt").write_text("\n".join([f"{platform.system()}, app {task['app'][:8]}, pages {task.get('pages', '')[:8]}", *(line for line, _ in results)]) + "\n", encoding="utf-8")
+sys.exit(not all(good for _, good in results))
