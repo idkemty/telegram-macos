@@ -156,9 +156,14 @@ jobs:
         if: runner.os == 'Linux'
         run: ci/tools.sh run
       - name: Pages before and after
+        if: matrix.scenarios
         run: python ci/pages.py "${{ matrix.root }}"
       - name: Look
+        if: matrix.scenarios
         run: python ci/look.py "${{ matrix.root }}" shots
+      - name: A document in real windows
+        if: matrix.document && runner.os == 'Linux'
+        run: python ci/document.py "${{ matrix.root }}" shots
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

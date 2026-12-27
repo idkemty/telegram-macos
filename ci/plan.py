@@ -3,6 +3,7 @@
 app        optional: commit whose app is built (loom, or a branch that changes Swift), and looked at when there are scenarios
 after_app  optional: a second app for "after", when the branch changes Swift
 pages      optional: a branch commit whose page documents are laid over those of app for "after", as a change since pages_base
+document   optional: true opens ci/document.md in real windows of both apps, on Linux
 tests      optional: commit: packages whose tests are run; "<package>@<commit>" with the Sources of the package from that commit,
            "<package>/lean" built without the engine
 cargo_tests optional: with /lean also the tests of rust/app whose names contain this
@@ -32,7 +33,7 @@ if not re.fullmatch(r"\w*", cargo):
     raise SystemExit(f"{cargo} is not a part of a test's name")
 systems = [name for name in task.get("systems", ROOTS) if name in ROOTS]
 builds = [{"os": name, "root": ROOTS[name], "sha": sha, "short": sha[:8]} for sha in dict.fromkeys(filter(None, (before, after))) for name in systems]
-looks = [{"os": name, "root": ROOTS[name], "before": before, "after": after} for name in systems if before and task.get("scenarios")]
+looks = [{"os": name, "root": ROOTS[name], "before": before, "after": after, "scenarios": bool(task.get("scenarios")), "document": bool(task.get("document"))} for name in systems if before and (task.get("scenarios") or task.get("document"))]
 suites = [{"os": name, "root": ROOTS[name], "sha": sha, "short": sha[:8] + (" with old sources" if "@" in package else ""), "package": package, "name": package.split("@")[0].replace("/", " "), "cargo": cargo} for sha, packages in tests.items() for package in packages for name in systems]
 page_suites = [{"os": name, "root": ROOTS[name], "sha": commits[0], "commits": " ".join(commits), "package": package, "name": package.replace("/", " ")} for package, commits in page_tests.items() for name in systems]
 lints = [{"os": "ubuntu-24.04", "root": ROOTS["ubuntu-24.04"], "sha": task["lints"][0], "commits": " ".join(task["lints"])}] if task.get("lints") else []

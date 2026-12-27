@@ -11,7 +11,7 @@ if [ "$RUNNER_OS" = Linux ]; then
     packages="libasound2-dev libpulse-dev libpipewire-0.3-dev libglib2.0-dev libgbm-dev libdrm-dev libegl-dev libgl-dev zlib1g-dev
         libx11-dev libxcomposite-dev libxdamage-dev libxext-dev libxfixes-dev libxrandr-dev libxtst-dev
         libfontconfig-dev libfreetype-dev libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libwebkit2gtk-4.1-dev libcurl4-openssl-dev libxml2-dev"
-    if [ "${1:-}" = run ]; then packages="$packages mesa-vulkan-drivers xvfb fonts-dejavu-core fonts-noto-color-emoji"
+    if [ "${1:-}" = run ]; then packages="$packages mesa-vulkan-drivers xvfb openbox xdotool imagemagick fonts-dejavu-core fonts-noto-color-emoji"
     else packages="$packages clang-18 lld-18 llvm-18 cmake ninja-build meson nasm gperf make perl pkg-config gcc"; fi
     sudo apt-get update -q
     sudo apt-get install -y -q --no-install-recommends $packages > /dev/null
