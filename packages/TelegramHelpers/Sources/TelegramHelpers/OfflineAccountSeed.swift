@@ -203,7 +203,7 @@ public enum OfflineAccountSeed {
     }
 
     private static func customEmojiFile(_ id: Int64, _ alt: String, pack: StickerPackReference) -> TelegramMediaFile {
-        return TelegramMediaFile(fileId: MediaId(namespace: Namespaces.Media.LocalFile, id: id), partialReference: nil, resource: LocalFileMediaResource(fileId: 9_007), previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil,
+        return TelegramMediaFile(fileId: MediaId(namespace: Namespaces.Media.CloudFile, id: id), partialReference: nil, resource: LocalFileMediaResource(fileId: 9_007), previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil,
                                  mimeType: "application/x-tgsticker", size: 4_096, attributes: [.CustomEmoji(isPremium: false, isSingleColor: false, alt: alt, packReference: pack), .ImageSize(size: PixelDimensions(width: 100, height: 100)), .FileName(fileName: "emoji.tgs")], alternativeRepresentations: [])
     }
 
