@@ -1,15 +1,16 @@
 {
   "tests": {
-    "f00bf29d9f4f654074828109c0343de4bcac7846": [
-      "QrStudioUI",
-      "QrStudioUI/lean"
+    "e7c8cdb300184c2114705149bba82c8597376f95": [
+      "DocumentXPC/lean"
     ],
-    "01ad01a7734f7cdda9a93ce38068440c16cd32dd": [
-      "QrStudioUI",
-      "QrStudioUI/lean"
+    "e7db120f35a286243f01b86e175192ffcf76f250": [
+      "DocumentXPC/lean"
     ]
   },
-  "cargo_tests": "gift_pattern",
+  "lints": [
+    "e7c8cdb300184c2114705149bba82c8597376f95",
+    "e7db120f35a286243f01b86e175192ffcf76f250"
+  ],
   "systems": [
     "ubuntu-24.04"
   ]
