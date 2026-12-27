@@ -1,12 +1,10 @@
 {
   "app": "dac6dbc5b2cf8afa68b6e3c613def0de7b740ada",
-  "pages": "30594c659317f2e87ec59ef1460bfbc5e98c75d7",
-  "pages_base": "54491fea7767326fb9048deb855058cec6ee8fa6",
+  "pages": "f9b24fe0ff34182fdd720e61aa456151a12195fb",
+  "pages_base": "d15b0a6415f7de871b4b28e4cb6b6d56b51dfbd1",
   "scenarios": [
-    "charge-for-messages",
-    "group-price-and-boosts",
-    "sessions-unfinished",
-    "group-approval"
+    "time-zone-return",
+    "country-return"
   ],
   "systems": [
     "ubuntu-24.04"
