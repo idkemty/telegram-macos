@@ -20,10 +20,18 @@ fi
 rm -rf "$root"/e/cache/lean-*
 echo "Engine staged after $SECONDS s"
 
+# The rest of the job needs time as well: what is ready by then goes into the cache, and the next run goes on from there.
+limit=${BUILD_SECONDS:-16200}
 for try in 1 2 3 4 5; do
-    "$python" -B packages/TelegramHost/build.py --engine "$root/e" --scratch "$root/b" > "$root/build-$try.log" 2>&1; result=$?
+    timeout --kill-after=60 $((limit > SECONDS ? limit - SECONDS : 1)) "$python" -B packages/TelegramHost/build.py --engine "$root/e" --scratch "$root/b" > "$root/build-$try.log" 2>&1; result=$?
     echo "Try $try ended with $result after $SECONDS s"
     [ $result = 0 ] && break
+    if [ $SECONDS -ge "$limit" ]; then
+        echo "Out of time after $SECONDS s, the next run goes on"
+        [ "$RUNNER_OS" = Windows ] && for left in swift-build swift-driver swift-frontend swiftc clang cargo rustc python; do taskkill //F //IM "$left.exe" > /dev/null 2>&1; done
+        echo "part=true" >> "$GITHUB_OUTPUT"; du -sh "$root/b" "$root/e"
+        break
+    fi
     sed 's/\x1b\[[0-9;]*m//g' "$root/build-$try.log" | grep -aE 'error[: ]|fatal|FAILED|Error [0-9]' | sort -u | cut -c1-400 | head -40
     tail -25 "$root/build-$try.log" | cut -c1-400
     df -h "$root/"
@@ -31,6 +39,7 @@ done
 # A library that didn't get ready must not go into the cache.
 find core-xprojects -path '*/build/*' -name 'unfinished' 2>/dev/null
 [ $result = 0 ] || exit 1
+du -sh "$root/b" "$root/e"
 
 program="$(tail -1 "$root/build-$try.log" | tr -d '\r')"
 [ "$RUNNER_OS" = Windows ] && program="$(cygpath -u "$program")"
