@@ -159,7 +159,11 @@ def run(scene, side, theme):
         ask("xdotool", "windowfocus", "--sync", main)
         time.sleep(1)
         if what.get("elsewhere"):
-            click(what["elsewhere"])
+            if isinstance(what["elsewhere"], str):
+                ask("xdotool", "key", what["elsewhere"])
+                time.sleep(1.5)
+            else:
+                click(what["elsewhere"])
             rest()
             picture(f"{name}-5-other-field", main)
     finally:

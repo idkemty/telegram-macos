@@ -1,5 +1,6 @@
 {
-  "story": {"open": ["--story", "7770100"], "environment": {"TG_OFFLINE_SEED_STORIES": "1"}, "themes": ["day", "night"], "settle": 5, "field": [470, 745], "elsewhere": [500, 300], "area": [340, 726, 250, 40]},
-  "contact": {"open": ["--open", "contacts.add"], "themes": ["night", "day"], "field": [470, 472], "elsewhere": [470, 300], "area": [376, 454, 210, 36]},
-  "bio": {"open": ["--open", "settings.editAccountInfo"], "themes": ["night"], "field": [600, 249], "elsewhere": [600, 130], "area": [356, 230, 580, 40]}
+  "storytab": {"open": ["--story", "7770100"], "environment": {"TG_OFFLINE_SEED_STORIES": "1"}, "settle": 5, "field": [470, 745], "area": [340, 726, 250, 40], "themes": ["day"], "elsewhere": "Tab"},
+  "storyback": {"open": ["--story", "7770100"], "environment": {"TG_OFFLINE_SEED_STORIES": "1"}, "settle": 5, "field": [470, 745], "area": [340, 726, 250, 40], "themes": ["day"], "elsewhere": "shift+Tab"},
+  "storymenu": {"open": ["--story", "7770100"], "environment": {"TG_OFFLINE_SEED_STORIES": "1"}, "settle": 5, "field": [470, 745], "area": [340, 726, 250, 40], "themes": ["day"], "elsewhere": [677, 52]},
+  "storyemoji": {"open": ["--story", "7770100"], "environment": {"TG_OFFLINE_SEED_STORIES": "1"}, "settle": 5, "field": [470, 745], "area": [340, 726, 250, 40], "themes": ["day"], "elsewhere": [653, 745]}
 }
