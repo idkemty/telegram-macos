@@ -17,7 +17,7 @@ build() {
 tests() {
     local name=$1 filter=$2; shift 2
     swift test --skip-build --filter "$filter" "$@" > "$out/$name.log" 2>&1; local result=$?
-    echo "-- $name: exit $result after $SECONDS s; $(grep -aoE 'Executed [0-9]+ tests?, with .*failures?.*' "$out/$name.log" | tail -1)"
+    echo "-- $name: exit $result after $SECONDS s; $(grep -aE "^Test Case .*' (passed|failed|skipped)" "$out/$name.log" | sed -E "s/.*' (passed|failed|skipped).*/\\1/" | sort | uniq -c | tr '\n' ' ')"
     grep -aE '^Test Suite .*(passed|failed) at|^Test Suite .* (passed|failed)' "$out/$name.log" | sed -E 's/ at .*//' | sort | uniq -c | sed 's/^/   /'
     grep -aE "error: |[Ff]atal error|^Test Case .* (failed|skipped)|Exited with|crash" "$out/$name.log" | cut -c1-500 | sed 's/^/   /' | head -60
     return $result
