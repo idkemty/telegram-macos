@@ -1,4 +1,16 @@
 {
-  "tests": { "eb8d4f1d738896a05a8f567a2956cd2494572e19": ["AIAssistantUI"] },
-  "systems": ["ubuntu-24.04"]
+  "tests": {
+    "90349afdd2cd647dbac43c2542b91fa01ec3ddac": [
+      "InputDataUI",
+      "AIAssistantUI"
+    ],
+    "78baca5598a899ebc7da99e1b7b5347bbab52c57": [
+      "InputDataUI",
+      "AIAssistantUI"
+    ]
+  },
+  "systems": [
+    "ubuntu-24.04",
+    "windows-2022"
+  ]
 }
