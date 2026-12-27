@@ -1,0 +1,22 @@
+name: Motion setting of the Mac images
+
+on:
+  push:
+    branches: [ci-mac-motion]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  motion:
+    runs-on: macos-26-intel
+    timeout-minutes: 5
+    steps:
+      - run: |
+          sw_vers
+          echo 'import AppKit; print("reduce motion:", NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)' > motion.swift
+          swiftc motion.swift -o motion && ./motion
