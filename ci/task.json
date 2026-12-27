@@ -1,1 +1,1 @@
-{"tests": {"3abb4de6fd7e33deb70be6067d707f6a76cca888": ["ChatHistoryPosition"]}, "systems": ["windows-2022"]}
+{"tests": {"d02e375277bcef30dfe5b1349bc6ef35129a7198": ["BoundedInflate"], "a69d6590dff26cfa62db2ddfeef906ca3b080d9c": ["BoundedInflate"]}, "systems": ["windows-2022", "ubuntu-24.04"]}
