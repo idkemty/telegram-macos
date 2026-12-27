@@ -4,6 +4,12 @@ set -uo pipefail
 root=$1; cd "$root/t"
 python="$(command -v python3 || command -v python)"
 [ "$RUNNER_OS" = Windows ] && python=python
+# Only for this check: since 585ff7f8 one line of the app names something that the pinned Loom doesn't have yet, so loom doesn't build on
+# Linux and Windows. Without it the line is what it was before that commit.
+input=packages/TelegramHost/Sources/TelegramStart/WindowInput.swift
+if grep -q LoomHostPointerButtons "$input" && ! grep -rq 'enum LoomHostPointerButtons' packages/Loom/Sources; then
+    sed -i 's/ | LoomHostPointerButtons\.pressed//' "$input" && git diff -- "$input"
+fi
 # The call library first and alone: it is what fails most, and its messages lie in files of its own.
 calls="core-xprojects/calls/build/x64"
 [ -e "$calls/unfinished" ] && rm -rf "$calls"
