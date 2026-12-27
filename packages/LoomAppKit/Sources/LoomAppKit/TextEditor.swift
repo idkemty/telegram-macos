@@ -273,10 +273,6 @@ public final class MacTextEditor: HostedTextEditor, PlatformTextEditor {
         set { view.focusRingType = newValue ? .default : .none }
     }
     public var appearance: PlatformAppearance? { didSet { view.appearance = appearance?.nsAppearance } }
-    public var isDark: Bool {
-        guard #available(macOS 10.14, *) else { return view.effectiveAppearance.name == .vibrantDark }
-        return view.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-    }
 
     public override func paragraphStyle(aligned alignment: PlatformTextAlignment) -> Any {
         let style = (editor.typingAttributes[.paragraphStyle] as? NSParagraphStyle)?.mutableCopy() as? NSMutableParagraphStyle ?? NSMutableParagraphStyle()

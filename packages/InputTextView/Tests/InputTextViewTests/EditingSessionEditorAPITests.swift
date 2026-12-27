@@ -51,7 +51,6 @@ final class EditingSessionEditorAPITests: XCTestCase {
         XCTAssertFalse(session.inputView.showsFocusRing)
         session.inputView.appearance = .dark
         XCTAssertEqual(session.inputView.appearance, .dark)
-        XCTAssertTrue(session.inputView.isDark)
         session.setEditorAccessibilityLabel("Caption")
         #if os(macOS)
         let container = session.inputView.native.textLayout.container
@@ -59,6 +58,7 @@ final class EditingSessionEditorAPITests: XCTestCase {
         XCTAssertEqual(container.lineBreakMode, .byTruncatingTail)
         XCTAssertEqual(session.inputView.native.view.focusRingType, .none)
         XCTAssertEqual(session.inputView.native.view.appearance?.name, PlatformAppearance.dark.nsAppearance.name)
+        XCTAssertEqual(session.inputView.native.view.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]), .darkAqua)
         XCTAssertEqual((session.responder as? NSView)?.accessibilityLabel(), "Caption")
         #endif
     }

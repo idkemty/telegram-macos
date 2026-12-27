@@ -543,6 +543,7 @@ public final class ChatInputView {
         let colors = chatInteraction.interactionContext.myPeer?.namePeerColor.map { chatInteraction.interactionContext.peerNameColors.get($0) } ?? .init(main: theme.colors.accent)
         let editor = ChatInputRootPlanner.shared.resolve("editorAppearance", [LoomSkinHost.chatMetrics(for: "chat.screen")], document: document)
         textView.view.alignsCaretToText = editor["alignCaret"]?.isTruthy == true
+        textView.inputView.appearance = theme.colors.appearance
         textView.inputTheme = theme.inputTheme.withUpdatedQuote(colors).withUpdatedPlaceholderColor(theme.colors[.init(stringValue: editor["placeholder"]?.asString ?? "") ?? .darkGrayText])
         updatePlaceholder()
     }

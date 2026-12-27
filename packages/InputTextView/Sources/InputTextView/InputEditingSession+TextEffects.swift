@@ -18,8 +18,6 @@ extension InputEditingSession {
 
     public func motion(_ carrier: String, of ghost: LoomTextGhost) -> LoomKeyframePlayer.Target { ghost.motion(carrier, in: view.editorMount.view) }
 
-    public var isEditorDark: Bool { inputView.isDark }
-
     public var caretColor: PlatformColor {
         get { inputView.caretColor }
         set { inputView.caretColor = newValue }

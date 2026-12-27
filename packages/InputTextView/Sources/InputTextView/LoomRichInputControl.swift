@@ -136,7 +136,6 @@ public final class LoomRichInputControl: LoomSecretInput, LoomHostProvider, Loom
     private var plainGrowing = false
     private var isSecret = false
     private var measurementWidth: MeasurementWidth?
-    private var isDark = false
     private var topInset: CGFloat = 5
     private var trailingInset: CGFloat = 4
     private var reactionBleed: CGFloat = 0
@@ -438,9 +437,8 @@ public final class LoomRichInputControl: LoomSecretInput, LoomHostProvider, Loom
         let measurementWidthChanged = self.measurementWidth != measurementWidth
         self.measurementWidth = measurementWidth
         let isDark = field["appearance"]?.asString == "dark"
-        let appearanceChanged = self.isDark != isDark
+        let appearanceChanged = (textView.inputView.appearance == .dark) != isDark
         if appearanceChanged {
-            self.isDark = isDark
             textView.inputView.appearance = isDark ? darkAppearance.colors.appearance : nil
         }
         if plainGrowing {

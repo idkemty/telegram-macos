@@ -24,5 +24,13 @@ final class PortableTextEditorLayoutTests: XCTestCase {
         editor.layout.invalidate()
         XCTAssertEqual(owner.voided, 2)
     }
+
+    func testATextEditorWearsTheAppearanceItIsGiven() {
+        let owner = Owner(), editor = PortableTextEditor(size: CGSize(width: 300, height: 80), attributes: [:], rules: owner)
+        for appearance in [PlatformAppearance.dark, .light] {
+            editor.appearance = appearance
+            XCTAssertEqual(editor.view.theme.isDark, appearance == .dark)
+        }
+    }
 }
 #endif
