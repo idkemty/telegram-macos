@@ -1,11 +1,10 @@
 {
   "app": "dac6dbc5b2cf8afa68b6e3c613def0de7b740ada",
-  "pages": "f9b24fe0ff34182fdd720e61aa456151a12195fb",
-  "pages_base": "d15b0a6415f7de871b4b28e4cb6b6d56b51dfbd1",
+  "pages": "4f24a514173fc6e642c7dfc0eb1ba6d23ebd83d0",
   "scenarios": [
-    "time-zone-return",
-    "country-return"
+    "channel-over-limit"
   ],
+  "pages_base": "d15b0a6415f7de871b4b28e4cb6b6d56b51dfbd1",
   "systems": [
     "ubuntu-24.04"
   ]
