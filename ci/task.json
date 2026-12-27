@@ -1,14 +1,10 @@
 {
   "tests": {
-    "097cd8ee7cb8ac219e5af3d2e8149d586cfc29f4": [
-      "ChannelSettingsUI",
-      "ChatListUI",
-      "StarsUI"
+    "4fc0a6c27a737aedc7527ed87f41d4be5ab2a2e9": [
+      "ChatUI"
     ],
-    "010dd8e37493bc87c41a48f84463b17c42c4cde3": [
-      "ChannelSettingsUI",
-      "ChatListUI",
-      "StarsUI"
+    "5a101ecb4ccc878b1095967a6d3ffc9a44016ca6": [
+      "ChatUI"
     ]
   },
   "systems": [
