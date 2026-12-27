@@ -1,4 +1,5 @@
 {
-  "tests": { "d15b0a6415f7de871b4b28e4cb6b6d56b51dfbd1": ["InputDataUI"] },
-  "systems": ["windows-2022"]
+  "app": "2b0012a5568593ec16ffac09fdfe9dd1b7fe8000",
+  "scenarios": ["sent-emoji-alone", "sent-emoji-with-text", "sent-emoji-two", "emoji-pack", "sticker-pack", "sticker-chat"],
+  "systems": ["ubuntu-24.04"]
 }
