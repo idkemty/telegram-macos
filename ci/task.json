@@ -1,1 +1,1 @@
-{"tests": {"d02e375277bcef30dfe5b1349bc6ef35129a7198": ["BoundedInflate"], "a69d6590dff26cfa62db2ddfeef906ca3b080d9c": ["BoundedInflate"]}, "systems": ["windows-2022", "ubuntu-24.04"]}
+{"tests": {"aabca1b5d4b33d7ae2559702b8d33fb2d1706b2a": ["ChatUI", "ChatUI@a12b576316b31f77e4b8670e3c0385fdd161de5f"]}, "systems": ["ubuntu-24.04"]}
