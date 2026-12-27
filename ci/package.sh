@@ -9,6 +9,7 @@ git init -q "$work" && cd "$work" || exit 1
 git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" "$sha" || git fetch -q --depth 1 https://github.com/TelegramMessenger/telegram-macos "$sha" || exit 1
 git checkout -q FETCH_HEAD && git log -1 --format='== %H %s'
 git remote add origin https://github.com/TelegramMessenger/telegram-macos
+git config --global url.https://github.com/.insteadOf git@github.com:
 git submodule update -q --init --depth 1 -- packages/Loom || exit 1
 (cd rust && rustup show active-toolchain || rustup toolchain install) 2>&1 | tail -1
 { (cd rust/app && cargo fetch --locked) && bash rust/app/build.sh; } > "$out/rust.log" 2>&1 || { tail -40 "$out/rust.log" | cut -c1-400; exit 1; }
