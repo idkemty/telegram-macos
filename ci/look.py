@@ -74,7 +74,7 @@ def place_pages(side, data):
         target = Path(name).parts[3]
         places = [found.parent for ending in ("bundle", "resources") for found in folder.glob(f"**/*_{target}.{ending}/**/Loom/screens.json")]
         if len(places) != 1:
-            raise SystemExit(f"{target} has {len(places)} folders of pages in the app")
+            raise SystemExit(f"The app of this system has {len(places)} folders with the pages of {target}")
         with tempfile.TemporaryDirectory() as work:
             pages, compiled = Path(work) / "Loom", Path(work) / "out" / "Loom"
             shutil.copytree(root / side / name, pages)

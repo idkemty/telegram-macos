@@ -60,19 +60,6 @@ PAID_GROUP = {"ready": True, "kind": "channel", "isForum": False, "isPublic": Fa
 LINKED_GROUP = {"ready": True, "kind": "supergroup", "addressName": "loom_chat", "prefix": "https://t.me/", "displayPrefix": "t.me/", "isNew": False, "link": {"url": "https://t.me/+sample", "joined": 2},
                 "joined": [], "canOpenLink": True, "admined": [], "adminedCount": 0, "isPremium": False, "premiumIsBlocked": False, "freeLimit": 10, "premiumLimit": 20, "usernames": [],
                 "discussion": True, "joinToSend": True, "requestToJoin": True, "copyProtected": False}
-# The pages of the assistant that ask before they lose what was typed: opened with data, changed, and left by the button in the corner.
-ASSISTANT = "packages/AIAssistantUI/Sources/AIAssistantUI/Loom/"
-AGENT = {"agentId": 7, "name": "Researcher", "instructions": "Find sources and summarise them."}
-ASKING = {
-    "ai.agent.basic": ("name", "modal.left", AGENT),
-    "ai.agent.edit": ("name", "navigation.back", AGENT | {"without_caller": True, "initial": {"emoji": "\U0001F50E", "palette": 3, "shape": 1}, "choices": ["\U0001F50E", "\U0001F4DA", "\U0001F4DD"]}),
-    "ai.agent.instructions": ("instructions", "navigation.back", AGENT),
-    "ai.group.create": ("name", "modal.left", {"maximum": 3, "agentList": None, "agents": [{"id": 1, "name": "Writer"}, {"id": 2, "name": "Researcher"}]}),
-    "ai.routine": ("title", "modal.left", {"without_caller": True, "modal": True, "routine": {"kind": "schedule", "id": 1, "title": "Morning news"}, "name": "Morning news",
-                                            "instructions": "Summarise unread channels.", "everyMinutes": 1440, "nextRun": 1798880400}),
-    "ai.shortcut.edit": ("title", "modal.left", {"original": {"id": "news", "title": "News", "json": "", "pinned": True, "icon": "\U0001F4F0"}, "name": "News", "icon": "\U0001F4F0",
-                                                  "script": "ask: Summarise this week"}),
-}
 CHANNEL_STEPS = [*opened("channel.create"), *tap("name"), "--type", "Lab News", "--wait", "1", *tap("about"), "--type", LONG, "--wait", "2"]
 
 SCENARIOS = {
@@ -130,11 +117,6 @@ SCENARIOS = {
             {"username": "lab_notes", "active": True, "editable": True}, {"username": "lab_news", "active": True, "editable": False}, {"username": "lab_archive", "active": False, "editable": False}]}}},
         "words": ["An error occurred"], "controls": ["lab_archive"],
     },
-    # ai-editors-ask
-    **{f"asks-{page}": {
-        "steps": [*opened(page), *tap(field), "--type", " and more", "--wait", "1", *tap(leave, wait=2)], "first": 10, "size": "1000x900",
-        "only_for_this_check": {f"{ASSISTANT}{page}.loom": data}, "words": ["Discard Changes", "and more"], "controls": [field],
-    } for page, (field, leave, data) in ASKING.items()},
     # one-pack-reference: a sticker of the repository stands for the ones of the account
     "sticker-chat": {
         "steps": steps(f"--open chat.screen --peer {FRIEND} --wait 9"), "media": STICKER, "size": "1100x900",

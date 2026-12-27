@@ -1,11 +1,8 @@
 {
-  "tests": {
-    "aa37816dd3f4390633340f03ee7c3bc3b96e3081": [
-      "ChatUI",
-      "ChatUI@78baca5598a899ebc7da99e1b7b5347bbab52c57"
-    ],
-    "78baca5598a899ebc7da99e1b7b5347bbab52c57": [
-      "ChatUI"
+  "page_tests": {
+    "AIAssistantUI": [
+      "90349afdd2cd647dbac43c2542b91fa01ec3ddac",
+      "78baca5598a899ebc7da99e1b7b5347bbab52c57"
     ]
   },
   "systems": [
