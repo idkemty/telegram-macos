@@ -18,11 +18,13 @@ jobs:
     defaults:
       run: { shell: bash }
     env:
-      GIT_CONFIG_COUNT: 2
+      GIT_CONFIG_COUNT: 3
       GIT_CONFIG_KEY_0: core.longpaths
       GIT_CONFIG_VALUE_0: true
       GIT_CONFIG_KEY_1: core.autocrlf
       GIT_CONFIG_VALUE_1: false
+      GIT_CONFIG_KEY_2: url.https://github.com/.insteadOf
+      GIT_CONFIG_VALUE_2: "git@github.com:"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
