@@ -200,8 +200,7 @@ final class PortableTextEditor: HostedTextEditor, PlatformTextEditor {
     func clearHistory() { editor.clearHistory() }
 
     var showsFocusRing = false
-    var appearance: PlatformAppearance?
-    var isDark: Bool { appearance.map { $0 == .dark } ?? view.theme.isDark }
+    var appearance: PlatformAppearance? { didSet { if view.theme.isDark != (appearance == .dark) { view.theme = appearance == .dark ? .dark : .light } } }
     var backgroundColor = PlatformColor.clear
     var caretColor = PlatformColor.accent { didSet { if caretColor != oldValue { editor.caretColor = caretColor.cgColor } } }
     var selectionColor = PlatformColor.clear { didSet { if selectionColor != oldValue { editor.selectionColor = selectionColor.cgColor } } }

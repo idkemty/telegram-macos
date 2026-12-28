@@ -24,7 +24,7 @@ final class ChatAIRewriteAnimation {
     private var dissolvedText: LoomTextGhost?
 
     init?(composer: ChatInputSendProvider, editor: InputEditingSession) {
-        let dark = editor.isEditorDark
+        let dark = editor.inputView.appearance == .dark
         guard editor.editorWindow != nil, composer.rewrite("start", at: start, dark: dark) else { return nil }
         self.composer = composer
         self.editor = editor
