@@ -261,7 +261,6 @@ public protocol PlatformTextEditor: PlatformTextEditing {
     var isEditable: Bool { get set }
     var showsFocusRing: Bool { get set }
     var appearance: PlatformAppearance? { get set }
-    var isDark: Bool { get }
     func caretRect(at index: Int) -> CGRect
     func hideCaret() -> (() -> Void)?
     func redraw()
