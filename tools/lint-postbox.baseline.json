@@ -35,8 +35,6 @@
  "packages/InputDataUI": 4,
  "packages/InstantPageRendering": 3,
  "packages/LottiePlayer": 3,
- "packages/MediaPlayerCore": 2,
- "packages/MediaPlayerCore:tests": 1,
  "packages/PeerInfoUI": 18,
  "packages/PeerInfoUI:tests": 1,
  "packages/PeerMediaUI": 8,
