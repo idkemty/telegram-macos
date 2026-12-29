@@ -84,3 +84,29 @@ test "deleting a saved chat names that chat in both questions" {
     expectCall("ui.confirmDestructive", args: ["Delete", "Travel\n\nAre you sure you want to delete saved messages?", "Delete"], count: 1)
     expectCall("savedMessages.delete", args: ["7"], count: 1)
 }
+
+test "the limit of pinned saved chats speaks of chats and offers Premium" {
+    scenario("pinLimit")
+    set(purchaseBlocked: false)
+    handle("menu", args: ["7"])
+    handle("picked", args: ["pin"])
+    expectCall("ui.alert", args: ["Sorry, you can't pin more than **5** chats to the top. Unpin some of the currently pinned ones or subscribe to **Telegram Premium** to double the limit to **100** chats.", "Increase Limit", "increaseLimit"], count: 1)
+    handle("increaseLimit")
+    expectCall("navigate.premium", args: ["doubleLimits:dialog_pinned"], count: 1)
+}
+
+test "with Premium the limit of pinned saved chats offers nothing" {
+    scenario("pinLimitPremium")
+    set(purchaseBlocked: false)
+    handle("menu", args: ["7"])
+    handle("picked", args: ["pin"])
+    expectCall("ui.toast", args: ["Limit Reached"], count: 1)
+    expectCall("ui.alert", count: 0)
+}
+
+test "a saved chat that can't be pinned for another reason says so" {
+    scenario("pinFailed")
+    handle("menu", args: ["7"])
+    handle("picked", args: ["pin"])
+    expectCall("ui.info", args: [l10n("UnknownError")], count: 1)
+}
