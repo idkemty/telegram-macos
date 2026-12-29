@@ -45,12 +45,12 @@ final class AIAssistantAlwaysAllowCardTests: XCTestCase {
         var send = LocalAgentConfirmation(title: "Send as you?", text: "hi", actionTitle: "Send")
         send.always = LocalAgentAlwaysOffer(scope: .rule(LocalAgentAlwaysRule(action: "send_message", chat: "1", title: "Mom")), label: "Always allow sending to Mom")
         let offered = AIAssistantConfirmWidget.card(for: draft, sending: false, always: LocalAgentAlwaysStored.of(send))
-        XCTAssertEqual(offered.buttons.map(\.request), ["confirm:no", "confirm:yes", AIAssistantConfirmWidget.alwaysRequest])
+        XCTAssertEqual(offered.buttons.map(\.request), ["confirm:no", "confirm:yes", AIAssistantConfirmWidget.editRequest, AIAssistantConfirmWidget.alwaysRequest])
         XCTAssertEqual(offered.buttons.last?.title, "Always allow sending to Mom")
         send.always = nil
         send.oneTime = .outsideContent
         let once = AIAssistantConfirmWidget.card(for: draft, sending: false, always: LocalAgentAlwaysStored.of(send))
-        XCTAssertEqual(once.buttons.count, 2)
+        XCTAssertEqual(once.buttons.count, 3)
         XCTAssertEqual(once.body, LocalAgentOneTime.outsideContent.text)
         var sent = draft
         sent.state = .sent

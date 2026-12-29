@@ -3,6 +3,7 @@ import Foundation
 public enum AIAssistantConfirmWidget {
     public static let prefix = "confirm:"
     public static let alwaysRequest = prefix + "always"
+    public static let editRequest = prefix + "edit"
     public static let dictatorRequest = prefix + "dictator"
 
     public enum State: String, CaseIterable {

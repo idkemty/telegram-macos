@@ -1254,8 +1254,9 @@ public final class ChatInteraction {
             guard !includeAuto || behavior == .automatic else { return }
             update { $0.updatedInterfaceState { $0.withUpdatedDraft(text) } }
             clearInitialAction()
-        case let .files(list, behavior):
+        case let .files(list, text, behavior):
             guard !includeAuto || behavior == .automatic else { return }
+            update { $0.updatedInterfaceState { $0.withUpdatedDraft(text) } }
             showPreviewSender(list.map { URL(fileURLWithPath: $0) }, true, nil)
             clearInitialAction()
         case let .forward(messageIds, options, comment, _):

@@ -90,6 +90,26 @@ test "a draft tells where it goes and what became of it" {
     expect(draftCard(["chat": "Mom", "action": "Send", "state": "sent", "scheduled": true, "sending": false, "once": "Once", "reset": "Reset"]).buttons == [])
 }
 
+test "a draft with a chat can be put into its input field instead of being sent" {
+    expect(draftCard(["chat": "Mom", "action": "Send", "state": "pending", "sending": false, "peer": true, "file": false, "always": "Always", "reset": "Reset"]).buttons == [["title": "Cancel", "request": "confirm:no"], ["title": "Send", "request": "confirm:yes"], ["title": "Open in Chat", "request": "confirm:edit"], ["title": "Always", "request": "confirm:always"], ["title": "Open Dictator", "request": "confirm:dictator"]])
+    expect(draftCard(["chat": "Mom", "action": "Send", "state": "pending", "sending": false, "peer": true, "file": true]).buttons == [["title": "Cancel", "request": "confirm:no"], ["title": "Send", "request": "confirm:yes"], ["title": "Edit Before Sending", "request": "confirm:edit"]])
+}
+
+test "a draft put into the chat can be put there again" {
+    expect(draftCard(["chat": "Mom", "action": "Send", "state": "opened", "sending": false, "peer": true, "file": false]).subtitle == "In Chat")
+    expect(draftCard(["chat": "Mom", "action": "Send", "state": "opened", "sending": false, "peer": true, "file": false]).buttons == [["title": "Open in Chat", "request": "confirm:edit"]])
+    expect(draftCard(["chat": "Mom", "action": "Send", "state": "opened", "sending": false, "peer": true, "file": true]).buttons == [["title": "Edit Before Sending", "request": "confirm:edit"]])
+}
+
+test "a draft without a chat, on its way or settled can't be edited" {
+    expect(draftCard(["chat": "Mom", "action": "Send", "state": "pending", "sending": false, "peer": false]).buttons == [["title": "Cancel", "request": "confirm:no"], ["title": "Send", "request": "confirm:yes"]])
+    expect(draftCard(["chat": "Mom", "action": "Send", "state": "opened", "sending": false, "peer": false]).buttons == [])
+    expect(draftCard(["chat": "Mom", "action": "Send", "state": "pending", "sending": true, "peer": true]).buttons == [])
+    expect(draftCard(["chat": "Mom", "action": "Send", "state": "sent", "sending": false, "peer": true]).buttons == [])
+    expect(draftCard(["chat": "Mom", "action": "Send", "state": "declined", "sending": false, "peer": true]).buttons == [])
+    expect(draftCard(["chat": "Mom", "action": "Send", "state": "expired", "sending": false, "peer": true, "file": true]).buttons == [])
+}
+
 test "a transcript runs while people speak and stops at its end" {
     expect(transcriptCard(["state": "live", "title": "Standup", "speakers": 2, "lines": 1, "speaking": "Ann", "error": "No sound", "started": 100]) == ["badge": "●", "title": "Live transcript · Standup", "subtitle": "2 speakers · 1 message", "body": "Ann is speaking\nNo sound",
         "buttons": [["title": "Stop the live transcript", "request": "live:stop"]], "elapsed": [100, nil]])
