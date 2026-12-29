@@ -431,6 +431,47 @@ on suggestedPostRefund(f) {
         : l10n("Chat.Service.SuggestPost.Refunded.User")
 }
 
+func approvedPostText(f) {
+    let ton = f.currency == "ton"
+    return join(filter([
+        f.date == nil ? "" : f.canManage ? l10n("Chat.Service.SuggestPost.Status.Publish.Outgoing", f.peer, f.date)
+            : l10n("Chat.Service.SuggestPost.Status.Publish.Incoming", f.peer, f.date),
+        f.amount == nil ? "" : f.canManage ? l10n("Chat.Service.SuggestPost.Status.Charge.Outgoing", f.amount)
+            : l10n("Chat.Service.SuggestPost.Status.Charge.Incoming", f.amount),
+        f.amount == nil ? "" : ton ? l10n("Chat.Service.SuggestPost.Status.Release.Ton", f.peer)
+            : f.canManage ? l10n("Chat.Service.SuggestPost.Status.Release.Outgoing", f.peer)
+            : l10n("Chat.Service.SuggestPost.Status.Release.Incoming", f.peer),
+        f.amount == nil ? ""
+            : f.canManage ? ton ? l10n("Chat.Service.SuggestPost.Status.RefundCondition.Outgoing.Ton", f.peer)
+                : l10n("Chat.Service.SuggestPost.Status.RefundCondition.Outgoing", f.peer)
+            : ton ? l10n("Chat.Service.SuggestPost.Status.RefundCondition.Ton", f.peer)
+            : l10n("Chat.Service.SuggestPost.Status.RefundCondition", f.peer)
+    ], line => line != ""), "\n\n")
+}
+
+func unpaidPostText(f) = f.canManage
+    ? f.currency == "ton" ? l10n("Chat.Service.SuggestPost.Status.Rejected.Outgoing.LowBalance.Ton", f.peer)
+        : l10n("Chat.Service.SuggestPost.Status.Rejected.Outgoing.LowBalance", f.peer)
+    : f.currency == "ton" ? l10n("Chat.Service.SuggestPost.Status.Rejected.Incoming.LowBalance.Ton", f.peer)
+        : l10n("Chat.Service.SuggestPost.Status.Rejected.Incoming.LowBalance", f.peer)
+
+func rejectedPostText(f) {
+    let comment = trim(f.comment ?? "")
+    return f.incoming
+        ? comment != "" ? l10n("Chat.Service.SuggestPost.Status.Rejected.Incoming.WithComment", f.peer, comment)
+            : l10n("Chat.Service.SuggestPost.Status.Rejected.Incoming.NoComment", f.peer)
+        : comment != "" ? l10n("Chat.Service.SuggestPost.Status.Rejected.Outgoing.WithComment", comment)
+            : l10n("Chat.Service.SuggestPost.Status.Rejected.Outgoing.NoComment")
+}
+
+on suggestedPostStatus(f) {
+    let title = f.approved ? l10n("Chat.Service.SuggestPost.Status.Title")
+        : f.lowBalance ? l10n("Chat.Service.SuggestPost.Status.Rejected.LowBalanceTitle")
+        : l10n("Chat.Service.SuggestPost.Status.Rejected.Title")
+    let text = f.approved ? approvedPostText(f) : f.lowBalance ? unpaidPostText(f) : rejectedPostText(f)
+    output = "**" + title + "**" + (text != "" ? "\n\n" + text : "")
+}
+
 on noPaidMessages(f) {
     let marker = "￼"
     let template = f.byAccount ? l10n("Notification.NoPaidMessagesTokenUsedYou", marker) : l10n("Notification.NoPaidMessagesTokenUsed", marker)
