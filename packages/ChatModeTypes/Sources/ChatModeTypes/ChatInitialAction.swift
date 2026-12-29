@@ -12,7 +12,7 @@ public struct ChatForwardOptions: Equatable {
 public enum ChatInitialAction : Equatable {
     case start(parameter: String, behavior: ChatInitialActionBehavior)
     case inputText(text: ChatTextInputState, behavior: ChatInitialActionBehavior)
-    case files(list: [String], behavior: ChatInitialActionBehavior)
+    case files(list: [String], text: ChatTextInputState? = nil, behavior: ChatInitialActionBehavior)
     case forward(messageIds: [EngineMessage.Id], options: ChatForwardOptions = .init(), text: ChatTextInputState?, behavior: ChatInitialActionBehavior)
     case reply(EngineMessageReplySubject, behavior: ChatInitialActionBehavior)
     case ad(EngineChatList.AdditionalItem.PromoInfo.Content)

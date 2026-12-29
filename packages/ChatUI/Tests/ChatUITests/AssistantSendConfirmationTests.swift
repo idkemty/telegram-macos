@@ -14,12 +14,15 @@ import XCTest
 extension ChatHistoryMediaModeTests {
     func testFloatingSendMessageAndFilePresentConfirmedDrafts() throws {
         try assertFloatingDraft(tool: "send_message", params: ["chat": "134", "text": "Meet at noon"], caption: "Meet at noon")
+        try assertFloatingDraft(tool: "send_message", params: ["chat": "134", "text": "Meet at noon"], caption: "Meet at noon", edits: true)
 
         installImageDecodeFixture()
-        try assertFloatingDraft(tool: "send_file", params: ["chat": "134", "name": "photo.png", "data": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEklEQVR4nGP4z8DAwMDAAAQYAAkAAf8BBQ0DAAAAAElFTkSuQmCC", "caption": "At the station", "_tainted": true, "_said": "Send the photo"], caption: "At the station")
+        for edits in [false, true] {
+            try assertFloatingDraft(tool: "send_file", params: ["chat": "134", "name": "photo.png", "data": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAADCAYAAAC56t6BAAAAEklEQVR4nGP4z8DAwMDAAAQYAAkAAf8BBQ0DAAAAAElFTkSuQmCC", "caption": "At the station", "_tainted": true, "_said": "Send the photo"], caption: "At the station", edits: edits)
+        }
     }
 
-    private func assertFloatingDraft(tool: String, params: [String: Any], caption: String) throws {
+    private func assertFloatingDraft(tool: String, params: [String: Any], caption: String, edits: Bool = false) throws {
         applyMacEnglishStrings()
         let shared = try sharedCardAccount()
         let context = MediaModeTestContext(account: shared.account, accountManager: shared.accountManager)
@@ -52,8 +55,8 @@ extension ChatHistoryMediaModeTests {
         wait(for: [handed], timeout: 10)
         let message = try XCTUnwrap(messages.last { $0.text == caption })
         guard case let .card(card)? = message.attributes.compactMap({ $0 as? ChatAssistantWidgetAttribute }).first?.content else { return XCTFail() }
-        let buttons = tool == "send_file" ? ["Cancel", "Send"] : ["Cancel", "Send", "Always allow sending to Recipient"]
-        XCTAssertTrue(card.title.contains("Recipient") && card.buttons.map(\.title) == buttons && card.buttons.map(\.request) == (tool == "send_file" ? ["confirm:no", "confirm:yes"] : ["confirm:no", "confirm:yes", "confirm:always"]))
+        let buttons = tool == "send_file" ? ["Cancel", "Send", "Edit Before Sending"] : ["Cancel", "Send", "Open in Chat", "Always allow sending to Recipient"]
+        XCTAssertTrue(card.title.contains("Recipient") && card.buttons.map(\.title) == buttons && card.buttons.map(\.request) == (tool == "send_file" ? ["confirm:no", "confirm:yes", "confirm:edit"] : ["confirm:no", "confirm:yes", "confirm:edit", "confirm:always"]))
 
         let entry = ChatHistoryEntry.MessageEntry(message, message.index, true, .bubble, .Full(rank: nil, rankType: .none, header: .normal), nil, .init())
         let row = try XCTUnwrap(prepareRows([entry], interaction: ChatInteraction(chatLocation: .peer(message.id.peerId), context: context, mode: .customChatContents(contents: contents))).first as? ChatCompactAssistantWidgetItem)
@@ -65,8 +68,17 @@ extension ChatHistoryMediaModeTests {
             XCTAssertTrue(preview.width > 0 && abs(preview.width / preview.height - 2.0 / 3.0) < 0.01 && preview.maxY <= firstButton.frame.minY)
         }
         XCTAssertEqual(row.buttons.map { $0.title.attributedString.string }, buttons)
-        try XCTUnwrap(row.buttons.first).invoke()
-        XCTAssertEqual(contents.historyRecords.last?.draft?.state, .declined)
+        var opening: ChatOpening?
+        AppActions.register(.chatOpen) { opening = $1 }
+        defer { AppActions.unregister(.chatOpen) }
+        try XCTUnwrap(row.buttons.first { $0.title.attributedString.string == buttons[edits ? 2 : 0] }).invoke()
+        XCTAssertEqual(contents.historyRecords.last?.draft?.state, edits ? .opened : .declined)
+        XCTAssertEqual(opening?.location.peerId, edits ? recipient.id : nil)
+        switch opening?.action {
+        case let .inputText(text, _): XCTAssertTrue(tool == "send_message" && text.inputText == caption)
+        case let .files(list, text, _): XCTAssertTrue(tool == "send_file" && list.count == 1 && list[0].hasSuffix("photo.png") && text?.inputText == caption)
+        default: XCTAssertFalse(edits)
+        }
 
         overlay.orderOut(nil)
         var hidden = try XCTUnwrap(offered)

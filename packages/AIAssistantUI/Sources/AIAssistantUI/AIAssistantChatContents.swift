@@ -145,11 +145,6 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
         return true
     }
 
-    private func showForwardFailure(_ error: String, title: String) {
-        if let window = chats?.context.window {
-            LoomAppUI.toast(error.isEmpty ? L.aiAssistant.chatContentsCouldNotSend(title) : error, for: window)
-        }
-    }
     private let accountPeerId: EnginePeer.Id
     private let accountPeer: EngineRawPeer
     private let draft: AIAssistantComposerDraft
@@ -215,7 +210,6 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
             parsedMarkdown.removeValue(forKey: id)
             liveMarkdown.removeValue(forKey: id)
             toolDetails.removeValue(forKey: id)
-            sentToChat.removeValue(forKey: id)
             widgetAsks.removeValue(forKey: id)
             sendingMedia.removeValue(forKey: id)
             sendingVoices.removeValue(forKey: id)
@@ -250,7 +244,6 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
         below(markdownPages.keys.map(\.id))
         below(parsedMarkdown.keys)
         below(toolDetails.keys)
-        below(sentToChat.keys)
         below(widgetAsks.keys)
         below(sendingMedia.keys)
         below(sendingVoices.keys)
@@ -296,12 +289,6 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
     private var storageUnlockObserver: NSObjectProtocol?
     private var sendingVoices: [Int32: TelegramMediaFile] = [:]
     private var sendingMedia: [Int32: EngineRawMedia] = [:]
-    private var sentToChat: [Int32: Bool] = [:]
-    private static let sendToChatData = "send_to_chat"
-
-    private var canSendToCompanion: Bool {
-        return companionPeer.map { canSendMessagesToPeer(EnginePeer($0)) } ?? false
-    }
     private let restoredAttachments = AIAssistantRestoreTracker()
     private var streaming: [Int32: String] = [:] {
         didSet { usingToolsMayHaveChanged() }
@@ -951,6 +938,19 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
         history.update(id: id) { $0.draft?.state = .declined }
         settleDeferredDraft(id, approved: false, failure: nil)
         bumpAndPublish(id)
+    }
+
+    private func openDraft(_ id: Int32) -> Bool {
+        guard let context = chats?.context, let record = record(withId: id), let draft = record.draft, let peer = draft.peer, draft.state == .pending || draft.state == .opened,
+              !sendingDrafts.contains(id), history.isStorageAvailable, !LocalAgentPasscodeGate.shared.isLocked else { return false }
+        let text = ChatTextInputState(inputText: record.text.trimmingCharacters(in: .whitespacesAndNewlines)), file = recordFile(record)
+        guard file != nil || !text.inputText.isEmpty else { return false }
+        if confirmations[id] != nil { resolveConfirmation(id, approved: false, state: .declined) } else { declineDraft(id) }
+        updateAndPublish(id) { $0.draft?.state = .opened }
+        AIFloatingAssistant.closeAll()
+        let action = file.map { ChatInitialAction.files(list: [$0.path], text: text, behavior: .automatic) }
+        context.openChat(.peer(EnginePeer.Id(peer)), action: action ?? .inputText(text: text, behavior: .automatic), additional: true)
+        return true
     }
 
     public func showsAuthor(_ message: EngineRawMessage) -> Bool {
@@ -2078,6 +2078,7 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
             AIAssistantService.openHarness(section: "telegram")
             return reply(.success("ok"))
         }
+        if data == AIAssistantConfirmWidget.editRequest { return reply(messageId == self.messageId(id) && openDraft(id) ? .success("ok") : .failure(.notAllowed)) }
         if let approved = AIAssistantConfirmWidget.answer(data), let draft = record(withId: id)?.draft {
             guard messageId == self.messageId(id), draft.state == .pending, !sendingDrafts.contains(id), history.isStorageAvailable, !LocalAgentPasscodeGate.shared.isLocked else {
                 return reply(.failure(.notAllowed))
@@ -2933,35 +2934,6 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
         }
         let files = Dictionary(uniqueKeysWithValues: records.compactMap { record in file(record).map { (record.id, $0) } })
         return records.isEmpty ? nil : AIAssistantForwardObject(context, records: records, files: files)
-    }
-
-    public func keyboardCallback(messageId: EngineMessage.Id, data: EngineMemoryBuffer?) -> Bool {
-        guard let data, String(data: data.makeData(), encoding: .utf8) == AIAssistantChatContents.sendToChatData else { return false }
-        let id = recordId(messageId)
-        if !canSendToCompanion {
-            if let object = forwardObject([messageId]) {
-                LoomScreens.present("share.modal", context: object.context, native: ["share": object], window: keyWindow(or: object.context.window))
-            }
-            return true
-        }
-        guard sentToChat[id] == nil, let target = companionPeer else { return true }
-        _ = performForward(messageId: messageId, to: target.id, willStart: {
-            sentToChat[id] = false
-            bump(id)
-            schedulePublish()
-        }, onError: { [weak self] error in
-            guard let self else { return }
-            self.sentToChat.removeValue(forKey: id)
-            self.bump(id)
-            self.schedulePublish()
-            self.showForwardFailure(error, title: target.displayTitle)
-        }, onComplete: { [weak self] in
-            guard let self, self.sentToChat[id] != nil else { return }
-            self.sentToChat[id] = true
-            self.bump(id)
-            self.schedulePublish()
-        })
-        return true
     }
 
     public func focusExternalMessage(_ id: EngineMessage.Id) -> Bool {
@@ -4738,7 +4710,7 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
             if let design = record.design { attributes.append(ChatEmbeddedCardAttribute(designCard(record.id, design))) }
             if let card = failureCard(record) { attributes.append(ChatEmbeddedCardAttribute(card)) }
             if let draft = record.draft {
-                attributes.append(ChatAssistantWidgetAttribute(.card(AIAssistantConfirmWidget.card(for: draft, sending: sendingDrafts.contains(record.id), always: record.always))))
+                attributes.append(ChatAssistantWidgetAttribute(.card(AIAssistantConfirmWidget.card(for: draft, file: record.attachment != nil || record.voice != nil, sending: sendingDrafts.contains(record.id), always: record.always))))
             }
             var hasPreparedWidget = false
             var hidesWidget = false
