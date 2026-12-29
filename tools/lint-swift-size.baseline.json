@@ -84,8 +84,6 @@
   "packages/HiddenChats:tests": 1412,
   "packages/HostedRows:sources": 430,
   "packages/HostedRows:tests": 286,
-  "packages/HotKey:sources": 31,
-  "packages/HotKey:tests": 61,
   "packages/ImageCanvasUI:sources": 7032,
   "packages/ImageCanvasUI:tests": 3223,
   "packages/ImageDecodeXPC:sources": 5751,
