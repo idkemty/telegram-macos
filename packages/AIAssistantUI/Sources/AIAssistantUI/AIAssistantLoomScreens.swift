@@ -5,7 +5,6 @@ import LocalAgent
 import LoomCore
 import LoomTelegramAPI
 import LoomUI
-import Postbox
 import SwiftSignalKit
 import TelegramContext
 import TelegramCore
@@ -153,7 +152,7 @@ public enum AIAssistantLoomScreens {
         LoomScreens.open("ai.settings", context: context, state: state, presentation: .push)
     }
 
-    public static func pickChat(context: any AccountContextProtocol, call: LoomCall, completion: @escaping (PeerId) -> Void) {
+    public static func pickChat(context: any AccountContextProtocol, call: LoomCall, completion: @escaping (EnginePeer.Id) -> Void) {
         let selection = LoomPeerPicker.present(window: bestWindow(context, call.ownerScreen), context: context, title: L.selectPeers.titleSelectChat, source: .chats(settings: [.contacts, .remote, .groups, .channels, .bots]), limit: 1)
         _ = (selection |> deliverOnMainQueue).start(next: { if let peer = $0.first { completion(peer) } })
     }
