@@ -777,7 +777,7 @@ private func installChatAgentHooks() {
             text = text.isEmpty ? "[media]" : "\(text) [with media]"
         }
         let quote = AIAssistantRecord.Quote(peer: message.id.peerId.toInt64(), namespace: message.id.namespace, id: message.id.id, chat: peer.displayTitle, author: message.author?.displayTitle ?? peer.displayTitle, text: text)
-        return AIFloatingAssistant.messageShortcuts(context: context, peer: peer, quote: quote)
+        return AIFloatingAssistant.messageShortcuts(context: context, peer: EnginePeer(peer), quote: quote)
     }
 }
 
@@ -1564,13 +1564,12 @@ func observeAIAssistantGroupCall(_ value: GroupCallContext?) {
     var lastPeerIds: [String: PeerId]?
     speakers.add((combineLatest(call.members, call.joinAsPeerIdValue) |> deliverOnMainQueue).start(next: { members, me in
         var names: [PeerId: String] = [:]
-        var peers: [String: Peer] = [:]
+        var peers: [String: EnginePeer] = [:]
         for participant in members?.participants ?? [] {
             guard let peer = participant.peer else { continue }
-            let raw = peer._asPeer()
-            let label = peer.id == me ? selfName : raw.displayTitle
+            let label = peer.id == me ? selfName : peer.displayTitle
             names[peer.id] = label
-            peers[label] = raw
+            peers[label] = peer
         }
         feed.names = names
         feed.me = me
@@ -1615,7 +1614,7 @@ private func aiAssistantGroupCallTarget(_ context: any AccountContextProtocol, _
     let title = aiAssistantGroupCallTitle ?? value.call.peer?.displayTitle ?? L.localAgent.hooksInstallGroupCall
     let rect = content.rect(content.bounds, toHost: nil).insetBy(dx: 10, dy: 10)
     let conversationKey = value.call.callId.map { "group-call-\($0)" }
-    return AIFloatingWindowTarget(key: key, peer: value.call.peer, title: title, place: L.localAgent.hooksInstallGroupCall, rect: rect, view: content, cornerRadius: 20, conversationKey: conversationKey, attach: { contents in
+    return AIFloatingWindowTarget(key: key, peer: value.call.peer.map { EnginePeer($0) }, title: title, place: L.localAgent.hooksInstallGroupCall, rect: rect, view: content, cornerRadius: 20, conversationKey: conversationKey, attach: { contents in
         AIAssistantLiveTranscript.start(key: key, title: title, isGroup: true, contents: contents)
         contents.quoteAttachment(kind: L.localAgent.hooksInstallGroupCall, title: title)
     })
@@ -1787,10 +1786,10 @@ func installAIAssistantHooks() {
         guard let context = context as? AccountContext else { return nil }
         let controller = context.bindings.rootNavigation().controller
         if let chat = ChatController.binding(controller), chat.mode.customChatContents == nil, let peer = chat.chatInteraction.peer {
-            return (peer, peer.displayTitle, L.localAgent.hooksInstallChat)
+            return (EnginePeer(peer), peer.displayTitle, L.localAgent.hooksInstallChat)
         }
         if let info = PeerInfoSession.binding(controller) {
-            return (info.peer, info.peer.displayTitle, L.localAgent.hooksInstallProfile)
+            return (EnginePeer(info.peer), info.peer.displayTitle, L.localAgent.hooksInstallProfile)
         }
         return nil
     }
@@ -1818,21 +1817,21 @@ func installAIAssistantHooks() {
     }]
     AIFloatingAssistant.selectedMessages = { context in
         guard let context = context as? AccountContext, let chat = ChatController.binding(context.bindings.rootNavigation().controller), chat.mode.customChatContents == nil, let peer = chat.chatInteraction.peer, let selected = chat.chatInteraction.presentation.selectionState?.selectedIds, !selected.isEmpty else { return nil }
-        return (peer, selected.sorted(), { [weak chat] in chat?.chatInteraction.update { $0.withoutSelectionState() } })
+        return (EnginePeer(peer), selected.sorted(), { [weak chat] in chat?.chatInteraction.update { $0.withoutSelectionState() } })
     }
     AIFloatingAssistant.messageTarget = { context, point in
         guard let context = context as? AccountContext, let chat = ChatController.binding(context.bindings.rootNavigation().controller), let peer = chat.chatInteraction.peer, let target = chat.floatingMessageTarget(atWindowPoint: point) else { return nil }
-        return AIFloatingMessageTarget(message: target.message._asMessage(), rect: target.rect, view: target.view, overlay: target.view.window?.contentView, cornerRadius: target.cornerRadius, bubble: target.bubble, quote: AIFloatingMessageTarget.quote(target.message._asMessage(), chat: peer))
+        return AIFloatingMessageTarget(message: target.message, rect: target.rect, view: target.view, overlay: target.view.window?.contentView, cornerRadius: target.cornerRadius, bubble: target.bubble, quote: AIFloatingMessageTarget.quote(target.message, chat: EnginePeer(peer)))
     }
     AIFloatingAssistant.peerDropTarget = { window, point in
         if let target = ChatListDropTarget.resolve(in: window, atWindowPoint: point) {
             switch target.item {
-            case let .peer(peer): return AIFloatingPeerDropMatch(item: .peer(peer), rect: target.rect, cornerRadius: target.cornerRadius)
-            case let .message(message, chat): return AIFloatingPeerDropMatch(item: .message(message, chat: chat), rect: target.rect, cornerRadius: target.cornerRadius)
+            case let .peer(peer): return AIFloatingPeerDropMatch(item: .peer(EnginePeer(peer)), rect: target.rect, cornerRadius: target.cornerRadius)
+            case let .message(message, chat): return AIFloatingPeerDropMatch(item: .message(EngineMessage(message), chat: EnginePeer(chat)), rect: target.rect, cornerRadius: target.cornerRadius)
             }
         }
         if let target = NewsHomeFeeds.dropTarget(in: window, atWindowPoint: point) {
-            return AIFloatingPeerDropMatch(item: .message(target.message, chat: target.chat), rect: target.rect, cornerRadius: 10)
+            return AIFloatingPeerDropMatch(item: .message(EngineMessage(target.message), chat: EnginePeer(target.chat)), rect: target.rect, cornerRadius: 10)
         }
         return nil
     }
@@ -1883,7 +1882,7 @@ func installAIAssistantHooks() {
     }
     ShareAITargets.list = { context in
         whenAssistantEnabled(context, \.shareTargets, empty: []) {
-            $0.map { ShareAITarget(id: $0.id, title: $0.title, status: $0.preview, peer: EnginePeer($0.peer), date: $0.timestamp, badge: $0.chatPeer != nil) }
+            $0.map { ShareAITarget(id: $0.id, title: $0.title, status: $0.preview, peer: $0.peer, date: $0.timestamp, badge: $0.chatPeer != nil) }
         }
     }
     ShareAITargets.send = { context, id, content, comment in
@@ -1895,7 +1894,7 @@ func installAIAssistantHooks() {
     }
     AppActions.register(.chatListAIChats) { context, _ in
         whenAssistantEnabled(context, \.chatListRows, empty: []) {
-            $0.map { ChatListAIChatItem(id: $0.id, peer: EnginePeer($0.peer), title: $0.title, preview: $0.preview, timestamp: $0.timestamp, unread: $0.unread, pinned: $0.pinned) }
+            $0.map { ChatListAIChatItem(id: $0.id, peer: $0.peer, title: $0.title, preview: $0.preview, timestamp: $0.timestamp, unread: $0.unread, pinned: $0.pinned) }
         }
     }
     AppActions.register(.chatListOpenAIChat) { AIAssistantChats.shared(context: $0).open($1.0, animated: $1.1) }
