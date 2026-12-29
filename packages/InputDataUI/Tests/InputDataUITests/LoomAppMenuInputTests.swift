@@ -39,8 +39,7 @@ final class LoomAppMenuInputTests: XCTestCase {
         }
         let view = try XCTUnwrap(menu), row = try XCTUnwrap(view.pageRect(id: "menu.0"))
         let point = view.convert(CGPoint(x: row.midX, y: row.midY), to: nil)
-        view.mouseDown(with: try XCTUnwrap(UITestBootstrap.event(.mouseDown, in: view.hostWindow, at: point).loomEvent as? LoomPlatformEvent))
-        view.mouseUp(with: try XCTUnwrap(UITestBootstrap.event(.mouseUp, in: view.hostWindow, at: point).loomEvent as? LoomPlatformEvent))
+        for kind in [PlatformEventKind.mouseDown, .mouseUp] { view.hostWindow?.sendEvent(UITestBootstrap.event(kind, in: view.hostWindow, at: point)) }
         XCTAssertEqual(picks, [.string("info")])
     }
     func testMenusUseLegacyKeyboardPrioritiesUntilTheyClose() throws {
