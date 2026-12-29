@@ -317,9 +317,7 @@ private func storyReactions(context: any AccountContextProtocol, peerId: EngineP
 private func storyReactionsValues(context: any AccountContextProtocol, peerId: EnginePeer.Id, react: @escaping (StoryReactionAction) -> Void, onClose: @escaping () -> Void, name: String = "", selectedItems: [MessageReaction.Reaction] = []) -> Signal<(PlatformWindow, LoomView)?, NoError> {
     let builtin = context.reactions.stateValue
     let reactions: Signal<[RecentReactionItem], NoError> = context.reactions.emojiCollections(count: 100) |> map { view in
-        let items = view.orderedItemListsViews
-            .last(where: { $0.collectionId == Namespaces.OrderedItemList.CloudTopReactions })?
-            .items.compactMap { $0.contents.get(RecentReactionItem.self) } ?? []
+        let items = Reactions.recentItems(view.lists.last { $0.0 == Namespaces.OrderedItemList.CloudTopReactions })
         return items.filter { value in
             if context.isPremium { return true }
             if case .custom = value.content { return false }
@@ -474,6 +472,7 @@ public enum StoryViewerLoomLibrary {
         .init(key: .DownArrow, modifiers: nil, name: "down", defaultPass: .invokeNext, requiresEmptyInput: false),
         .init(key: .Space, modifiers: nil, name: "space", defaultPass: .rejected, requiresEmptyInput: false),
         .init(key: .Delete, modifiers: nil, name: "delete", defaultPass: .rejected, requiresEmptyInput: false),
+        .init(key: .ForwardDelete, modifiers: nil, name: "delete", defaultPass: .rejected, requiresEmptyInput: false),
         .init(key: .R, modifiers: [.command], name: "record", defaultPass: .rejected, requiresEmptyInput: true),
         .init(key: .Equal, modifiers: [.command], name: "zoomIn", defaultPass: .rejected, requiresEmptyInput: false),
         .init(key: .Minus, modifiers: [.command], name: "zoomOut", defaultPass: .rejected, requiresEmptyInput: false),
@@ -831,10 +830,7 @@ public enum StoryViewerLoomLibrary {
 
             for binding in StoryViewerLoomLibrary.keyBindings {
                 window.set(binding.key, binding.modifiers, with: self, priority: .modal) { [weak self] _ in
-                    guard let self, !self.isNotMainScreen else { return .rejected }
-                    if binding.requiresEmptyInput, !self.interactions.presentation.input.inputText.isEmpty {
-                        return .rejected
-                    }
+                    guard let self, !self.isNotMainScreen, !binding.requiresEmptyInput || self.interactions.presentation.input.inputText.isEmpty else { return .rejected }
                     return self.dispatchKey(binding.name, defaultPass: binding.defaultPass)
                 }
             }

@@ -908,12 +908,12 @@ public class GalleryViewer {
             })
             return
         }
-        let ready = item.realStatus |> take(1) |> deliverOnMainQueue |> mapToSignal { [weak self] status -> Signal<String, NoError> in
-            if case .Local = status { return item.path.get() |> take(1) }
+        let ready = item.realStatus |> take(1) |> deliverOnMainQueue |> mapToSignal { [weak self] status -> Signal<Void, NoError> in
+            if case .Local = status { return item.path.get() |> take(1) |> map { _ in } }
             self?.controls.notice(item is MGalleryPhotoItem ? "waitDownloadPhoto" : "waitDownloadVideo")
             return .complete()
         }
-        operationDisposable.set((ready |> deliverOnMainQueue).start(next: { _ in save(file) }))
+        operationDisposable.set((ready |> deliverOnMainQueue).start(next: { save(file) }))
     }
 
     public func showMessage() {
@@ -954,7 +954,7 @@ public class GalleryViewer {
             } }
             let actions = ["shareItem": share(nil), "shareAlbum": share(messages)]
             let facts = albumFacts(current: message, members: messages)
-            if let event = Platform.current.input.currentEvent {
+            if let event = GalleryMenuPresentation.event(at: control) {
                 controls.showMenu("prepareShareMenu", facts: facts, actions: actions, options: .init(event: event, anchor: control, betterInside: true))
             }
         } else {
