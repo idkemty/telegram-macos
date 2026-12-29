@@ -27,7 +27,7 @@ func floatDebug(_ text: String) {
 }
 #endif
 
-func peerAvatarImageSignal(account: Account, peer: Peer, side: CGFloat, font: LoomFont, synchronousLoad: Bool) -> Signal<(LoomPixelImage?, Bool), NoError> {
+func peerAvatarImageSignal(account: Account, peer: EngineRawPeer, side: CGFloat, font: LoomFont, synchronousLoad: Bool) -> Signal<(LoomPixelImage?, Bool), NoError> {
     peerAvatarImage(account: account, photo: .peer(peer, peer.smallProfileImage, peer.namePeerColor, peerDisplayLetters(peer), nil, nil), displayDimensions: NSMakeSize(side * System.backingScale, side * System.backingScale), font: font, genCap: true, synchronousLoad: synchronousLoad)
 }
 
@@ -81,8 +81,8 @@ private enum HoverTarget {
 
 public struct AIFloatingPeerDropMatch {
     public enum Item {
-        case peer(Peer)
-        case message(Message, chat: Peer)
+        case peer(EnginePeer)
+        case message(EngineMessage, chat: EnginePeer)
     }
 
     public let item: Item
@@ -97,11 +97,11 @@ public struct AIFloatingPeerDropMatch {
 }
 
 public final class AIFloatingAssistant {
-    public static var currentChat: ((any AccountContextProtocol) -> (peer: Peer, title: String, place: String)?)?
+    public static var currentChat: ((any AccountContextProtocol) -> (peer: EnginePeer, title: String, place: String)?)?
     public static var messageTarget: ((any AccountContextProtocol, NSPoint) -> AIFloatingMessageTarget?)?
     public static var peerDropTarget: ((PlatformWindow, NSPoint) -> AIFloatingPeerDropMatch?)?
     public static var navigationChanges: ((any AccountContextProtocol) -> Signal<Void, NoError>)?
-    public static var selectedMessages: ((any AccountContextProtocol) -> (peer: Peer, ids: [MessageId], clear: () -> Void)?)?
+    public static var selectedMessages: ((any AccountContextProtocol) -> (peer: EnginePeer, ids: [EngineMessage.Id], clear: () -> Void)?)?
     public static var windowTargets: [(any AccountContextProtocol, PlatformWindow, NSPoint) -> AIFloatingWindowTarget?] = []
     public static var contextTargetAdapter: ((any AccountContextProtocol, AssistantDropTarget) -> AIFloatingWindowTarget?)?
     private static let hoverSlack: CGFloat = 16
@@ -166,7 +166,7 @@ public final class AIFloatingAssistant {
         return true
     }
 
-    public static func messageShortcuts(context: any AccountContextProtocol, peer: Peer, quote: AIAssistantRecord.Quote) -> [ChatCustomActionChip] {
+    public static func messageShortcuts(context: any AccountContextProtocol, peer: EnginePeer, quote: AIAssistantRecord.Quote) -> [ChatCustomActionChip] {
         let shortcuts = AIAssistantChats.shared(context: context).shortcuts
         let scope = AIShortcutStore.scope(peer: peer.id.toInt64(), conversation: 0)
         let chips = shortcuts.store.chips(in: scope, hasChat: true).filter { $0.kind == .pinned }.prefix(AIAssistantShortcuts.messageChipLimit).map { chip in
@@ -177,7 +177,7 @@ public final class AIFloatingAssistant {
         return chips + [shortcuts.addChip(contents: nil)]
     }
 
-    private static func runShortcut(_ shortcut: AIShortcut, context: any AccountContextProtocol, peer: Peer, quote: AIAssistantRecord.Quote) {
+    private static func runShortcut(_ shortcut: AIShortcut, context: any AccountContextProtocol, peer: EnginePeer, quote: AIAssistantRecord.Quote) {
         let chats = AIAssistantChats.shared(context: context)
         let contents: AIAssistantChatContents
         if floats, !isLocked, let assistant = instances.allObjects.first(where: { $0.context.account.peerId == context.account.peerId && $0.overlay != nil }) {
@@ -847,7 +847,7 @@ public final class AIFloatingAssistant {
         startDuckBubble()
     }
 
-    private func loadDuckBubbleAvatars(_ key: [Int64], agents: [Peer]) {
+    private func loadDuckBubbleAvatars(_ key: [Int64], agents: [EngineRawPeer]) {
         let signals = agents.filter { avatarCache[$0.id.toInt64()] == nil }.map { peer in
             peerAvatarImageSignal(account: context.account, peer: peer, side: AIFloatingBubbleView.avatarSize, font: .avatar(15), synchronousLoad: true) |> map { image, _ in (peer.id.toInt64(), image) }
         }
@@ -1339,7 +1339,7 @@ public final class AIFloatingAssistant {
     }
 
     @discardableResult
-    private func openChat(with peer: Peer) -> AIAssistantChatContents {
+    private func openChat(with peer: EnginePeer) -> AIAssistantChatContents {
         let chats = AIAssistantChats.shared(context: context)
         let conversation = chats.store.chatConversation(peer: peer.id.toInt64(), title: peer.displayTitle)
         let contents = chats.contents(conversation.id)
@@ -1400,7 +1400,7 @@ public final class AIFloatingAssistant {
     }
 
     private func ask(about target: AIFloatingMessageTarget) {
-        guard let peer = target.chat ?? target.message.peers[target.message.id.peerId] else {
+        guard let peer = target.chat ?? target.message.peers[target.message.id.peerId].map({ EnginePeer($0) }) else {
             if panel == nil {
                 open()
             }
@@ -1917,7 +1917,7 @@ public final class AIFloatingAssistant {
         return AIAssistantChats.shared(context: context).contents(id)
     }
 
-    private func chatContents(_ current: (peer: Peer, title: String, place: String)) -> AIAssistantChatContents {
+    private func chatContents(_ current: (peer: EnginePeer, title: String, place: String)) -> AIAssistantChatContents {
         let chats = AIAssistantChats.shared(context: context)
         let conversation = chats.store.chatConversation(peer: current.peer.id.toInt64(), title: current.title)
         let contents = chats.contents(conversation.id)
