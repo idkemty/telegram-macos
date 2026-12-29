@@ -47,9 +47,10 @@ func loopCard(d) {
 
 func planCard(d) = ["badge": d.state == "approved" ? "✓" : "≡", "title": d.title, "subtitle": planKicker(count(d.steps), d.state), "body": d.note, "steps": d.steps]
 
-func answers(action, always, dictator) = filter([
+func answers(action, always, dictator, edit) = filter([
     ["title": l10n("Alert.Cancel"), "request": "confirm:no"],
     ["title": action, "request": "confirm:yes"],
+    edit,
     always == "" ? nil : ["title": always, "request": "confirm:always"],
     dictator ? ["title": l10n("AIAssistant.SetupStage.OpenDictator"), "request": "confirm:dictator"] : nil
 ], b => b != nil)
@@ -65,7 +66,7 @@ func confirmCard(d) {
             "footer": l10n("AIAssistant.BuiltInCard.Confirm" + ending[1] + "Detail")]
     }
     return ["badge": "!", "title": title, "subtitle": l10n("AIAssistant.BuiltInCard.ConfirmWaiting"), "body": joined([textOf(d.text), textOf(d.once), reset], "\n\n"),
-        "buttons": answers(action == "" ? l10n("Alert.OK") : action, textOf(d.always), reset != ""), "countdown": whole(d.expires)]
+        "buttons": answers(action == "" ? l10n("Alert.OK") : action, textOf(d.always), reset != "", nil), "countdown": whole(d.expires)]
 }
 
 func draftCard(d) {
@@ -74,9 +75,10 @@ func draftCard(d) {
         : d.state == "sent" ? (d.scheduled == true ? l10n("AIAssistant.ChatContents.Scheduled") : l10n("AIAssistant.ChatContents.Sent"))
         : d.state == "declined" ? l10n("AIAssistant.ChatContents.NotSent")
         : d.state == "expired" ? l10n("AIAssistant.ChatContents.Expired") : l10n("AIAssistant.ChatContents.InChat")
+    let edit = d.peer != true ? nil : ["title": d.file == true ? l10n("AIAssistant.ChatContents.EditBeforeSending") : l10n("AIAssistant.ChatContents.OpenInChat"), "request": "confirm:edit"]
     return ["badge": "✉", "title": l10n("AIAssistant.ChatContents.ToChat", d.chat), "subtitle": status,
         "body": pending ? joined([d.once ?? "", d.reset ?? ""], "\n\n") : "",
-        "buttons": pending && !d.sending ? answers(d.action, d.always ?? "", d.reset != nil) : []]
+        "buttons": pending && !d.sending ? answers(d.action, d.always ?? "", d.reset != nil, edit) : d.state == "opened" && edit != nil ? [edit] : []]
 }
 
 func transcriptCard(d) {
