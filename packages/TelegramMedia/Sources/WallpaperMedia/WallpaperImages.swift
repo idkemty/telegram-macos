@@ -82,9 +82,7 @@ public func wallpaperPreview(accountContext: any AccountContextProtocol, palette
             let preview = generateBackgroundMode(wallpaper, palette: palette, maxSize: WallpaperDimensions.aspectFilled(arguments.boundingSize), emoticonThemes: accountEmoticonThemes(for: accountContext))
             let image = themeBackgroundImage(arguments.drawingSize, scale: scale, palette: palette, bubbled: true, background: preview)
             return arguments.picture(scale: scale) { drawing in
-                guard let image else { return }
-                drawing.mirror(vertically: true)
-                drawing.draw(image, in: arguments.drawingRect, quality: .none)
+                if let image { drawing.draw(image, in: arguments.drawingRect, quality: .none) }
             }
         })
     }
