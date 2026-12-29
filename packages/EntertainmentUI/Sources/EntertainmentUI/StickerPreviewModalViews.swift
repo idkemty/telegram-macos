@@ -177,13 +177,6 @@ public enum QuickPreviewPlayback {
         }
 
         func bind(_ screen: inout LoomScreenConfiguration) {
-            screen.environment = screen.environment.map { base in
-                base.derived {
-                    var context = base.refreshTheme()
-                    context.theme.nativeFonts["quickPreviewCaption"] = .normal(30)
-                    return context
-                }
-            }
             screen.layers = { [weak self] in self?.artwork(named: $0.style.image) }
         }
 
@@ -246,7 +239,7 @@ public enum QuickPreviewPlayback {
         case let .file(reference, .sticker):
             return QuickPreviewImageLayer { image, size, scale in
                 let arguments = TransformImageArguments(corners: LoomImageOptions(), imageSize: size, boundingSize: size)
-                image.display(chatMessageSticker(postbox: context.account.postbox, file: reference, small: false, scale: scale, fetched: true), arguments: arguments, animate: true)
+                image.display(chatMessageSticker(engine: context.engine, file: reference, small: false, scale: scale, fetched: true), arguments: arguments, animate: true)
             }
         case let .image(reference):
             return QuickPreviewImageLayer { image, size, scale in
@@ -254,7 +247,7 @@ public enum QuickPreviewPlayback {
                 image.display(chatMessagePhoto(account: context.account, imageReference: reference, scale: scale, synchronousLoad: true), arguments: arguments, cached: cachedMedia(media: reference.media, arguments: arguments, scale: scale, positionFlags: nil), clear: false, animate: false)
             }
         case let .file(reference, .video):
-            let player = MediaPlayer(postbox: context.account.postbox, userLocation: reference.userLocation, userContentType: reference.userContentType, reference: reference.resourceReference(reference.media.resource), streamable: reference.media.isStreamable, video: true, preferSoftwareDecoding: false, enableSound: true, volume: 1, fetchAutomatically: true)
+            let player = MediaPlayer(engine: context.engine, userLocation: reference.userLocation, userContentType: reference.userContentType, reference: reference.resourceReference(reference.media.resource), streamable: reference.media.isStreamable, video: true, preferSoftwareDecoding: false, enableSound: true, volume: 1, fetchAutomatically: true)
             return QuickPreviewVideoLayer(player: player)
         case let .file(reference, .gif):
             return GifPreviewPlaybackLayer(account: context.account, reference: reference)

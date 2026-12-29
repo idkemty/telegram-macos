@@ -45,12 +45,12 @@ public func isAddressedTelegramLink(_ link: String) -> Bool {
 public func proxySettings(from url: String) -> (ProxyServerSettings?, Bool) {
     if let settings = parseWebProxySettingsLink(url) { return (settings, true) }
     guard URL(string: url) != nil else { return (nil, false) }
-    let link = url.nsstring
-    guard link.hasPrefix(telegram_scheme) else {
-        guard case let .socks(_, settings) = parseInAppLink(link, options: InAppLinkParsingOptions(hasApplyProxy: true)) else { return (nil, false) }
+    let lower = url.prefix(10).lowercased()
+    guard lower.hasPrefix(telegram_scheme) else {
+        guard case let .socks(_, settings) = parseInAppLink(url.nsstring, options: InAppLinkParsingOptions(hasApplyProxy: true)) else { return (nil, false) }
         return (settings, true)
     }
-    let action = link.substring(from: telegram_scheme.length), vars = urlVars(with: url).0
+    let action = lower.dropFirst(telegram_scheme.count), vars = urlVars(with: url).0
     if action.hasPrefix("socks") { return (parseProxySettings(vars, mtp: false), true) }
     guard action.hasPrefix("proxy"), let settings = parseProxySettings(vars, mtp: true) else { return (nil, false) }
     return (settings, true)
@@ -69,28 +69,16 @@ public struct ParsedWalletUrl {
 }
 
 public func parseWalletUrl(_ url: URL) -> ParsedWalletUrl? {
-    guard url.scheme == "ton" && url.host == "transfer" else {
+    let path = url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+    guard url.scheme?.lowercased() == "ton", url.host?.lowercased() == "transfer",
+          !path.isEmpty, !path.contains(where: { $0.isWhitespace }) else {
         return nil
     }
-    var address: String?
-    let path = url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-    if !path.isEmpty, !path.contains(where: { $0.isWhitespace }) {
-        address = path
-    }
-    var amount: Int64?
-    var comment: String?
-    if let query = url.query, let components = URLComponents(string: "/?" + query), let queryItems = components.queryItems {
-        for queryItem in queryItems {
-            if let value = queryItem.value {
-                if queryItem.name == "amount", !value.isEmpty, let amountValue = Int64(value) {
-                    amount = amountValue
-                } else if queryItem.name == "text", !value.isEmpty {
-                    comment = value
-                }
-            }
-        }
-    }
-    return address.flatMap { ParsedWalletUrl(address: $0, amount: amount, comment: comment) }
+    let items = url.query.flatMap { URLComponents(string: "/?" + $0)?.queryItems } ?? []
+    let amount = items.reversed().lazy.filter { $0.name == "amount" }
+        .compactMap { $0.value.flatMap(Int64.init) }.first
+    let comment = items.last { $0.name == "text" && $0.value?.isEmpty == false }?.value
+    return ParsedWalletUrl(address: path, amount: amount, comment: comment)
 }
 
 public enum ParsedSendGramsRecipient: Equatable {
@@ -106,7 +94,8 @@ public enum ParsedSendGramsLink: Equatable {
 }
 
 public func explicitUrl(_ url: String) -> String {
-    url.hasPrefix("http:") || url.hasPrefix("https:") || url.range(of: "://") != nil ? url : "https://\(url)"
+    let prefix = url.prefix(6).lowercased()
+    return prefix.hasPrefix("http:") || prefix.hasPrefix("https:") || url.range(of: "://") != nil ? url : "https://\(url)"
 }
 
 public func urlWithoutScheme(from url: URL) -> (url: String, host: String)? {

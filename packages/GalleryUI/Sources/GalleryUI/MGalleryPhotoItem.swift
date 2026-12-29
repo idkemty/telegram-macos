@@ -103,7 +103,7 @@ class MGalleryPhotoItem: MGalleryItem {
 
     private func makeLivePhotoPlayer(_ video: TelegramMediaFile) -> MediaPlayer {
         let fileReference = entry.reference(for: video)
-        let player = MediaPlayer(postbox: context.account.postbox, userLocation: fileReference.userLocation, userContentType: fileReference.userContentType, reference: fileReference.resourceReference(video.resource), streamable: video.isStreamable, video: true, preferSoftwareDecoding: false, enableSound: false, fetchAutomatically: false, appliesContentFilter: false)
+        let player = MediaPlayer(engine: context.engine, userLocation: fileReference.userLocation, userContentType: fileReference.userContentType, reference: fileReference.resourceReference(video.resource), streamable: video.isStreamable, video: true, preferSoftwareDecoding: false, enableSound: false, fetchAutomatically: false, appliesContentFilter: false)
         livePhotoStatusDisposable.set((player.status |> deliverOnMainQueue).start(next: { [weak self] status in
             switch status.status {
             case .playing: self?.setLivePhotoVideoVisible(true, animated: true)
@@ -284,7 +284,7 @@ class MGalleryPhotoItem: MGalleryItem {
 
     override func export(for window: PlatformWindow) -> MediaExport? {
         if let file = entry.file, file.resource.id == media.representations.last?.resource.id { return export(file, for: window) }
-        return MediaExport(entry.reference(for: media), from: context.account.postbox, for: window)
+        return MediaExport(entry.reference(for: media), from: context.engine, for: window)
     }
 
     override func releaseResources() {

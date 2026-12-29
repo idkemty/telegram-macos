@@ -58,7 +58,7 @@ final class WebsiteSession: BrowserPage, MiniAppAgentPage {
     private weak var escapeWindow: PageWindow?
 
     private lazy var webView = makeWebView()
-    fileprivate lazy var slot = WebPageSlot(webView) { [weak self] _, theme, _ in
+    fileprivate lazy var slot = WebPageSlot(webView) { [weak self] theme in
         if let color = theme.colors["background"] { self?.webView.setBackground(PlatformColor(color)) }
     }
     private lazy var findTargetStorage = WebPageFindTarget { [weak self] in self?.webView }
@@ -246,7 +246,7 @@ final class WebsiteSession: BrowserPage, MiniAppAgentPage {
     }
 
     private func receiveLogin(_ url: String?, from sender: PlatformWebOrigin?) {
-        guard let sender, let origin = sender.scheme == "tonsite" ? "tonsite://\(sender.host)" + (sender.port.map { ":\($0)" } ?? "") : webAppOrigin(sender) else { return }
+        guard let sender, let origin = sender.scheme.lowercased() == "tonsite" ? "tonsite://\(sender.host.lowercased())" + (sender.port.map { ":\($0)" } ?? "") : webAppOrigin(sender) else { return }
         loginOrigin = origin
         guard let url, url.utf8.count <= 65536 else { return send("oauthRequest", [""]) }
         let token = UUID().uuidString

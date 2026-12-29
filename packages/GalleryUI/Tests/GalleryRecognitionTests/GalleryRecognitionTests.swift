@@ -9,7 +9,6 @@ import LoomCore
 import LoomUI
 import OnDeviceSpeech
 import PlatformServices
-import Postbox
 import SwiftSignalKit
 import TelegramCore
 import TelegramTheme
@@ -30,7 +29,7 @@ final class GalleryRecognitionTests: XCTestCase {
     private var toasts: [String] = [], links: [String] = [], menu: LoomMenuHost?
     private var asked: [(text: String, language: String, entities: [MessageTextEntity])] = [], checked: [String] = []
     private var translation: Signal<GalleryRecognition.Translation?, TranslationError> = .single(nil)
-    private var restore: [() -> Void] = [], postbox: Postbox?
+    private var restore: [() -> Void] = [], engine: TelegramEngine?
     #if os(macOS)
     private let window = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 400, height: 400), styleMask: .borderless, backing: .buffered, defer: true)
     #else
@@ -54,7 +53,7 @@ final class GalleryRecognitionTests: XCTestCase {
 
     private func page(allowsTranslation: Bool = true) throws -> GalleryRecognition {
         let environment = LoomUIEnvironment { LoomUIContext(theme: .light, localize: { $0 }) }
-        let page = try XCTUnwrap(GalleryRecognition(environment: environment, postbox: postbox, photo: photo.get(), magnify: magnify.get(), isVisible: isVisible.get(), loaded: loaded.get(),
+        let page = try XCTUnwrap(GalleryRecognition(environment: environment, engine: engine, photo: photo.get(), magnify: magnify.get(), isVisible: isVisible.get(), loaded: loaded.get(),
                                                     allowsTranslation: { [unowned self] in checked.append($0); return allowsTranslation },
                                                     translate: { [unowned self] in asked.append(($0, $1, $2)); return translation |> delay(0.05, queue: .mainQueue()) }))
         page.openLink = { [unowned self] in links.append($0) }
@@ -63,7 +62,7 @@ final class GalleryRecognitionTests: XCTestCase {
         return page
     }
 
-    private func show(id: MediaId? = nil, isLoaded: Bool = true) throws {
+    private func show(id: EngineMedia.Id? = nil, isLoaded: Bool = true) throws {
         let pixels = try XCTUnwrap(PlatformImage(width: 16, height: 16, pixels: PlatformPixels(premultipliedRGBA: Data(repeating: 255, count: 16 * 16 * 4)))?.cgImage)
         photo.set(.single((LoomImage(pixels, size: CGSize(width: 16, height: 16)), id)))
         if isLoaded { loaded.set(.single(Void())) }
@@ -142,12 +141,12 @@ final class GalleryRecognitionTests: XCTestCase {
 
     func testAnAnswerIsStoredForThePhotoAndNotForARotatedOne() throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("gallery-recognition-" + UUID().uuidString)
-        defer { Postbox.sharedQueue.sync { try? FileManager.default.removeItem(at: folder) } }
-        postbox = try OfflineAccount.database(at: folder.path)
-        defer { postbox = nil }
+        defer { OfflineAccount.removeAccountDirectory(folder) }
+        engine = TelegramEngine(account: try OfflineAccount.open(at: folder.path).account)
+        defer { engine = nil }
         helpers.found = [.sample(.text, "hello")]
-        let id = MediaId(namespace: Namespaces.Media.CloudImage, id: 1)
-        for (shown, asked) in [(id, 1), (id, 1), (nil, 2), (nil, 3)] as [(MediaId?, Int)] {
+        let id = EngineMedia.Id(namespace: Namespaces.Media.CloudImage, id: 1)
+        for (shown, asked) in [(id, 1), (id, 1), (nil, 2), (nil, 3)] as [(EngineMedia.Id?, Int)] {
             try show(id: shown)
             let page = try page()
             wait("recognized") { self.recognized(page) != nil }

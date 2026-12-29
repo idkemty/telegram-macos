@@ -6,7 +6,6 @@ import InputDataUI
 import InputTextView
 import LoomCore
 import LoomUI
-import Postbox
 import SwiftSignalKit
 import TelegramCore
 #if DEBUG || SAMPLE_ACCOUNT
@@ -52,7 +51,7 @@ extension ChatLoomVisualBubble {
     static let sensitiveIcon: LoomPixelImage = themeImage(.iconMediaSensitiveContent).precomposed(.white)
 
     #if DEBUG || SAMPLE_ACCOUNT
-    static func photoTransfer(_ parent: Message, status: MediaResourceStatus, width: CGFloat, bytes: Int) -> Accessory? {
+    static func photoTransfer(_ parent: EngineRawMessage, status: EngineMediaResourceStatus, width: CGFloat, bytes: Int) -> Accessory? {
         let facts: Value = ["width": .double(width), "controls": .bool(false), "compact": .bool(true), "buffering": .bool(false),
                             "duration": .double(0), "animated": .bool(false), "streamable": .bool(false), "bytes": .int(bytes)]
         let transfer = ChatLoomDrawnAudioLive.transferFacts(status, message: parent)
@@ -60,11 +59,11 @@ extension ChatLoomVisualBubble {
     }
     #endif
 
-    static func accessory(file: TelegramMediaFile, parent: Message, status: MediaResourceStatus, width: CGFloat, controls: Bool, compact: Bool) -> Accessory? {
+    static func accessory(file: TelegramMediaFile, parent: EngineRawMessage, status: EngineMediaResourceStatus, width: CGFloat, controls: Bool, compact: Bool) -> Accessory? {
         accessory(accessoryBadge(file: file, parent: parent, status: status, width: width, controls: controls, compact: compact, player: nil, buffering: false))
     }
 
-    static func accessoryBadge(file: TelegramMediaFile, parent: Message, status: MediaResourceStatus, width: CGFloat,
+    static func accessoryBadge(file: TelegramMediaFile, parent: EngineRawMessage, status: EngineMediaResourceStatus, width: CGFloat,
                                controls: Bool, compact: Bool, player: MediaPlayerStatus?, buffering: Bool) -> Value? {
         var animated = file.isVideo && file.isAnimated
         var duration = Double(file.videoDuration)
@@ -268,7 +267,7 @@ final class ChatLoomVisualPlayerLayer: LoomSlotArtwork {
         if config.mode == .autoplay, shouldUseChunkedVideoPlayer(file: config.reference.media) {
             player = ChatVideoChunkedAutoplayPlayer(account: config.account, fileReference: config.reference, volume: 0.0, surface: surface)
         } else {
-            player = MediaPlayer(postbox: config.account.postbox, userLocation: config.reference.userLocation, userContentType: config.reference.userContentType,
+            player = MediaPlayer(engine: TelegramEngine(account: config.account), userLocation: config.reference.userLocation, userContentType: config.reference.userContentType,
                                  reference: config.reference.resourceReference(config.reference.media.resource), streamable: config.file.isStreamable,
                                  video: true, preferSoftwareDecoding: false, enableSound: false, volume: 0.0, fetchAutomatically: false)
         }
