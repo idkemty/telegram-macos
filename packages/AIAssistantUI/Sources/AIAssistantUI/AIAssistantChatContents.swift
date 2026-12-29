@@ -1524,11 +1524,11 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
             if let jpeg = Platform.current.jpegData(oriented, quality: 0.9) {
                 data = jpeg
             }
-            AIAssistantMediaCache.store(data, resource: resource, mediaBox: engine.account.postbox.mediaBox, authorized: LocalAgentPasscodeGate.shared.authorizationCheck())
+            AIAssistantMediaCache.store(data, resource: resource, account: engine.account, authorized: LocalAgentPasscodeGate.shared.authorizationCheck())
             let dimensions = PixelDimensions(width: Int32(oriented.width), height: Int32(oriented.height))
             return TelegramMediaImage(imageId: mediaId, representations: [TelegramMediaImageRepresentation(dimensions: dimensions, resource: resource, progressiveSizes: [], immediateThumbnailData: nil, hasVideo: false, isPersonal: false)], immediateThumbnailData: nil, reference: nil, partialReference: nil, flags: [])
         }
-        AIAssistantMediaCache.store(data, resource: resource, mediaBox: engine.account.postbox.mediaBox, authorized: LocalAgentPasscodeGate.shared.authorizationCheck())
+        AIAssistantMediaCache.store(data, resource: resource, account: engine.account, authorized: LocalAgentPasscodeGate.shared.authorizationCheck())
         let mimeType = AIAssistantChatContents.stagedMimeType(for: file.url)
         var attributes: [TelegramMediaFileAttribute] = [.FileName(fileName: file.url.lastPathComponent)]
         if mimeType.hasPrefix("audio/") {
@@ -3720,7 +3720,7 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
                 self.history.update(id: recordId) { $0.voice?.fileName = name }
                 let resource = self.mediaResource(name)
                 self.restoredVoices.insert(resource.id.stringRepresentation)
-                AIAssistantMediaCache.store(audio, resource: resource, mediaBox: self.engine.account.postbox.mediaBox, authorized: LocalAgentPasscodeGate.shared.authorizationCheck())
+                AIAssistantMediaCache.store(audio, resource: resource, account: self.engine.account, authorized: LocalAgentPasscodeGate.shared.authorizationCheck())
             }
             self.publish()
             let transcribed: (String) -> Void = { [weak self] transcript in
@@ -4593,11 +4593,11 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
 
     private func restore(_ resource: AIAssistantMediaResource, name: String) {
         let history = self.history
-        let mediaBox = engine.account.postbox.mediaBox
+        let account = engine.account
         let authorized = LocalAgentPasscodeGate.shared.authorizationCheck()
         AIAssistantChatContents.restoreQueue.async {
             guard authorized(), let data = history.storedMediaData(name) else { return }
-            AIAssistantMediaCache.store(data, resource: resource, mediaBox: mediaBox, authorized: authorized)
+            AIAssistantMediaCache.store(data, resource: resource, account: account, authorized: authorized)
         }
     }
 
