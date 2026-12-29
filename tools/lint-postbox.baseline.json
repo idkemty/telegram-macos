@@ -69,6 +69,5 @@
  "packages/TelegramUtils:tests": 7,
  "packages/ThemeSettings": 2,
  "packages/ThemeSettings:tests": 2,
- "packages/WalletUI": 1,
- "packages/WebAppUI:tests": 3
+ "packages/WalletUI": 1
 }
