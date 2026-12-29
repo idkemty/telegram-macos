@@ -184,3 +184,12 @@ test "the page waits for the server and keeps a refused change" {
     expectCall("ui.info", count: 1)
     expectCall("ui.done", count: 0)
 }
+
+test "a click on the text of Manage Stories switches it like its switch" {
+    scenario("connected")
+    set(cfg: [...cfg, "rights": ["reply"]], changed: false)
+    tap("stories")
+    expect(cfg.rights == ["reply", "stories"] && changed)
+    tap("stories")
+    expect(cfg.rights == ["reply"])
+}
