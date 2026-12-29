@@ -1,8 +1,8 @@
 {
  "Telegram-Mac": 4,
  "TelegramShare": 3,
- "packages/AIAssistantUI": 15,
- "packages/AIAssistantUI:tests": 2,
+ "packages/AIAssistantUI": 12,
+ "packages/AIAssistantUI:tests": 1,
  "packages/AppWiring": 44,
  "packages/AppWiring:tests": 20,
  "packages/AuthUI": 1,
