@@ -291,7 +291,7 @@ public final class AIAssistantChats {
         self.context = context
         self.store = AIAssistantConversations(directory: AIAssistantChats.directory(context.account.basePath))
         self.groupList = AssistantGroupList(removals: Set(UserDefaults.settings.array(forKey: AIAssistantChats.groupRemovalsKey(context)) as? [Int] ?? []))
-        AIAssistantMediaCache.removeLeftoverCopies(directory: AIAssistantChats.directory(context.account.basePath), mediaBox: context.account.postbox.mediaBox)
+        AIAssistantMediaCache.removeLeftoverCopies(directory: AIAssistantChats.directory(context.account.basePath), account: context.account)
         storageObserver = NotificationCenter.default.addObserver(forName: LocalAgentPasscodeGate.didChange, object: nil, queue: .main) { [weak self] _ in
             guard let self, !LocalAgentPasscodeGate.shared.isLocked, self.store.reloadIfUnavailable() else { return }
             self.probeLaunch(restoreSelection: false)
