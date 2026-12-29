@@ -64,10 +64,7 @@ extension ChatController {
         }
 
         chatInteraction.toggleMonoforumState = { [weak self] in
-            guard let self else {
-                return
-            }
-            guard (self.chatInteraction.peer as? TelegramUser)?.botInfo?.flags.contains(.displayForumAsSidebar) != true else {
+            guard let self, (self.chatInteraction.peer as? TelegramUser)?.botInfo?.flags.contains(.displayForumAsSidebar) != true else {
                 return
             }
             let layout: MonoforumUIState = self.uiState.header.topicLayout == .vertical ? .horizontal : .vertical
@@ -99,11 +96,7 @@ extension ChatController {
                 case "edit":
                     if let thread { context.openEditForumTopic(peer.id, data: thread, threadId: id) }
                 case "read":
-                    if thread != nil {
-                        _ = context.engine.messages.markForumThreadAsRead(peerId: peerId, threadId: id).start()
-                    } else {
-                        _ = context.engine.messages.togglePeerUnreadMarkInteractively(peerId: peerId, threadId: id, setToValue: true).startStandalone()
-                    }
+                    _ = context.engine.messages.togglePeerUnreadMarkInteractively(peerId: peerId, threadId: id, setToValue: false).startStandalone()
                 case "fee":
                     if let user { _ = context.engine.peers.reinstateNoPaidMessagesException(scopePeerId: peer.id, peerId: user.id).startStandalone() }
                 case "pin":

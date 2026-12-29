@@ -87,10 +87,11 @@ final class OpenChat {
         write { $0.deleteMessages(ids.map { MessageId(peerId: peer.id, namespace: namespace, id: $0) }, forEachMedia: nil) }
     }
 
-    func setTopic(_ id: Int64, _ title: String, in forum: Peer, closed: Bool = false) {
-        let data = MessageHistoryThreadData(creationDate: 1, isOwnedByMe: false, author: boris.id, info: .init(title: title, icon: nil, iconColor: 0), incomingUnreadCount: 0, isMarkedUnread: false, maxIncomingReadId: 60,
+    func setTopic(_ id: Int64, _ title: String, in forum: Peer, closed: Bool = false, unread: Int32 = 0) {
+        let data = MessageHistoryThreadData(creationDate: 1, isOwnedByMe: false, author: boris.id, info: .init(title: title, icon: nil, iconColor: 0), incomingUnreadCount: unread, isMarkedUnread: false, maxIncomingReadId: 60,
                                             maxKnownMessageId: 60, maxOutgoingReadId: 60, isClosed: closed, isHidden: false, notificationSettings: .defaultSettings, isMessageFeeRemoved: false)
         write { $0.setMessageHistoryThreadInfo(peerId: forum.id, threadId: id, info: StoredMessageHistoryThreadInfo(data)!) }
+        write { $0.setPeerThreadCombinedState(peerId: forum.id, state: StoredPeerThreadCombinedState(PeerThreadCombinedState(validIndexBoundary: .init(timestamp: 0, threadId: 0, messageId: 1)))) }
     }
 
     func update(_ peers: [Peer]) { write { $0.updatePeersInternal(peers, update: { $1 }) } }
@@ -882,6 +883,11 @@ extension ChatHistoryMediaModeTests {
         XCTAssertTrue(chat.context.reads.allSatisfy { read in read.location.threadId.map { $0 == users[Int(read.index.id.id % 2)].id.toInt64() } ?? true })
         chat.chat.chatInteraction.updateChatLocationThread(nil)
         XCTAssertTrue(chat.reach { Set(chat.ids.map { $0 % 2 }) == [0, 1] }, "\(chat.ids)")
+        chat.update([channel(40, .broadcast(.init(flags: [])), flags: .isCreator, rights: .allChannel, linked: 41)])
+        chat.setTopic(anna.id.toInt64(), "Anna", in: direct, unread: 5)
+        XCTAssertTrue(chat.reach { chat.state.monoforumTopics.first?.readCounters?.count == 5 })
+        chat.chat.chatInteraction.monoforumMenuItems(chat.state.monoforumTopics.first).first?.handler?()
+        XCTAssertTrue(chat.reach { chat.state.monoforumTopics.first?.readCounters?.isUnread == false })
     }
 
     func testForumTopicsLeaveWithTheirTabs() throws {
@@ -889,7 +895,6 @@ extension ChatHistoryMediaModeTests {
         func forum(_ flags: TelegramChannelFlags) -> TelegramChannel { channel(54, .group(.init(flags: [])), flags: flags.union(.isForum), rights: .all) }
         let tabbed = forum(.displayForumAsTabs)
         chat.seed([tabbed, boris], (1 ... 60).map { message($0, in: tabbed, from: boris, thread: Int64($0 % 2 + 1)) })
-        chat.write { $0.setPeerThreadCombinedState(peerId: tabbed.id, state: StoredPeerThreadCombinedState(PeerThreadCombinedState(validIndexBoundary: .init(timestamp: 0, threadId: 0, messageId: 1)))) }
         for topic in [Int64(1), 2] { chat.setTopic(topic, "Topic \(topic)", in: tabbed) }
         chat.open(tabbed)
         XCTAssertTrue(chat.reach { chat.state.monoforumTopics.count == 2 })
