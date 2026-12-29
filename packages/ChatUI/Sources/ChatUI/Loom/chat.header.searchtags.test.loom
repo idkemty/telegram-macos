@@ -23,16 +23,16 @@ test "a free account sees its tags after the Unlock chip" {
     expect(!element("premium").exists)
 }
 
-test "without Premium a tag cannot be selected or named and its menu opens the Premium screen" {
+test "without Premium a tag cannot be selected or named, a press and its menu open the Premium screen" {
     fixture("one-free")
     tap("tag.44")
-    expectCall("navigate.premium", count: 0)
+    expectCall("navigate.premium", args: ["savedTags", true], count: 1)
     menu("tag.44")
     advance(25)
     expectEvent("selectSearchTag", count: 0)
     expectCall("ui.menu", count: 0)
     expectCall("navigate.editSavedTag", count: 0)
-    expectCall("navigate.premium", args: ["savedTags", true], count: 1)
+    expectCall("navigate.premium", args: ["savedTags", true], count: 2)
 }
 
 test "many tags follow incoming order from the right and retain exact action IDs" {
