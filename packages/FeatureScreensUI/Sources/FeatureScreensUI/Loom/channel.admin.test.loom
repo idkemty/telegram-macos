@@ -182,3 +182,12 @@ test "an owner turns on the last rights and can hand the group over" {
     expect(label("manageRanks") == "Edit Tag")
     expect(element("transfer").exists)
 }
+
+test "a basic group is handed over without making the new owner anonymous" {
+    set(info: ["kind": "group", "creator": true, "guardBot": false, "mask": ["changeInfo", "anonymous", "addAdmins"], "admin": ["id": "77", "guardBot": false, "bot": false, "me": false, "deleted": false]], participant: ["kind": "member", "admin": true, "rights": nil, "editable": true], updating: false, busy: "")
+    expect(!element("transfer").exists)
+    tap("addAdmins")
+    expect(!contains(rights(), "anonymous") && element("transfer").exists)
+    set(info: ["kind": "group", "creator": true, "guardBot": false, "mask": ["changeInfo", "anonymous", "addAdmins"], "admin": ["id": "77", "guardBot": false, "bot": false, "me": false, "deleted": true]])
+    expect(!element("transfer").exists)
+}
