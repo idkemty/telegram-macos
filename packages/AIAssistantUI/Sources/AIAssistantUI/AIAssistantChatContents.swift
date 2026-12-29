@@ -607,7 +607,7 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
 
     public var isWorking: Bool { (pending > 0 || compactingId != nil) && connection.isOnline }
 
-    public var companion: Peer?
+    public var companion: EnginePeer?
 
     static let thinkingWords = [L.aiAssistant.chatContentsThinkingWordThinking, L.aiAssistant.chatContentsThinkingWordPondering, L.aiAssistant.chatContentsThinkingWordPercolating, L.aiAssistant.chatContentsThinkingWordMullingItOver, L.aiAssistant.chatContentsThinkingWordUntangling, L.aiAssistant.chatContentsThinkingWordConnectingTheDots, L.aiAssistant.chatContentsThinkingWordBrewingIdeas, L.aiAssistant.chatContentsThinkingWordCogitating, L.aiAssistant.chatContentsThinkingWordSynthesizing, L.aiAssistant.chatContentsThinkingWordRuminating, L.aiAssistant.chatContentsThinkingWordNoodling, L.aiAssistant.chatContentsThinkingWordConjuring, L.aiAssistant.chatContentsThinkingWordDeliberating, L.aiAssistant.chatContentsThinkingWordMusing, L.aiAssistant.chatContentsThinkingWordCrunching, L.aiAssistant.chatContentsThinkingWordWeavingThoughts, L.aiAssistant.chatContentsThinkingWordPiecingItTogether, L.aiAssistant.chatContentsThinkingWordSpelunking, L.aiAssistant.chatContentsThinkingWordDistilling, L.aiAssistant.chatContentsThinkingWordContemplating]
     private var thinkingWord = 0
@@ -668,7 +668,7 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
         }
     }
 
-    var speakerPeers: [String: Peer] = [:]
+    var speakerPeers: [String: EnginePeer] = [:]
     private var syntheticSpeakers: [String: Peer] = [:]
 
     func liveWidget(_ id: Int32?, html: String, data: String) -> Int32 {
@@ -1030,7 +1030,7 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
     }
 
     private func speakerPeer(_ name: String) -> Peer {
-        if let peer = speakerPeers[name] ?? syntheticSpeakers[name] { return peer }
+        if let peer = speakerPeers[name]?._asPeer() ?? syntheticSpeakers[name] { return peer }
         let peer = AIAssistantChatContents.syntheticSpeaker(name)
         syntheticSpeakers[name] = peer
         return peer
@@ -1061,7 +1061,7 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
         return "\n\n" + text
     }
 
-    public var companionPeer: Peer? { companion ?? conversationPeer }
+    public var companionPeer: Peer? { companion?._asPeer() ?? conversationPeer }
 
     public var avatarPeer: Peer? {
         if Thread.isMainThread, let chats {
@@ -2989,19 +2989,19 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
         attachmentQuotes = max(attachmentQuotes, used) + 1
         let peer = speakerPeer(kind)
         let quote = AIAssistantRecord.Quote(peer: peer.id.toInt64(), namespace: AIAssistantRecord.Quote.attachmentNamespace, id: attachmentQuotes, chat: kind, author: kind, text: title)
-        askAbout(quote, message: attachmentMessage(quote))
+        askAbout(quote, message: EngineMessage(attachmentMessage(quote)))
     }
 
     private var selectionQuotes: Int32 = 0
     private var clearSelection: (id: Int32, run: () -> Void)?
 
-    public func askAboutSelection(peer: Peer, ids: [MessageId], clear: @escaping () -> Void) {
+    public func askAboutSelection(peer: EnginePeer, ids: [EngineMessage.Id], clear: @escaping () -> Void) {
         guard let context = chats?.context, !ids.isEmpty else { return }
         disposables.add((context.account.postbox.messagesAtIds(ids) |> take(1) |> deliverOnMainQueue).start(next: { [weak self] messages in
             guard let self, !messages.isEmpty else { return }
             let quote = self.selectionQuote(peer: peer, messages: messages)
             self.clearSelection = (quote.id, clear)
-            self.askAbout(quote, message: self.attachmentMessage(quote))
+            self.askAbout(quote, message: EngineMessage(self.attachmentMessage(quote)))
         }))
     }
 
@@ -3009,9 +3009,9 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
         guard let context = chats?.context, let peerId = ids.first?.peerId else { return }
         disposables.add((combineLatest(context.account.postbox.messagesAtIds(ids), context.account.postbox.loadedPeerWithId(peerId)) |> take(1) |> deliverOnMainQueue).start(next: { [weak self] messages, peer in
             guard let self, !messages.isEmpty else { return }
-            let quote = self.selectionQuote(peer: peer, messages: messages.sorted { $0.index < $1.index })
+            let quote = self.selectionQuote(peer: EnginePeer(peer), messages: messages.sorted { $0.index < $1.index })
             if comment.isEmpty {
-                self.askAbout(quote, message: self.attachmentMessage(quote))
+                self.askAbout(quote, message: EngineMessage(self.attachmentMessage(quote)))
             } else {
                 _ = self.sendText(comment, quote: quote)
             }
@@ -3020,7 +3020,7 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
 
     public func shareText(_ text: String) { _ = sendText(text, typed: "") }
 
-    private func selectionQuote(peer: Peer, messages: [Message]) -> AIAssistantRecord.Quote {
+    private func selectionQuote(peer: EnginePeer, messages: [Message]) -> AIAssistantRecord.Quote {
         let chat = peer.displayTitle
         let selected = messages.map { message -> AIAssistantRecord.Quote.Selected in
             var text = message.text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -3052,8 +3052,8 @@ public final class AIAssistantChatContents: ChatCustomContentsProtocol, ChatCust
         return makeMessage(stableId: UInt32(9_000_000) + UInt32(clamping: quote.id), id: AIAssistantChatContents.messageId(quote), author: peer, text: quote.text, peers: peers)
     }
 
-    public func askAbout(_ quote: AIAssistantRecord.Quote, message: Message) {
-        quotedMessages[message.id] = message
+    public func askAbout(_ quote: AIAssistantRecord.Quote, message: EngineMessage) {
+        quotedMessages[message.id] = message._asMessage()
         pendingQuote = quote
         replyRequestValue.set(AIAssistantChatContents.messageId(quote))
     }
