@@ -1882,7 +1882,7 @@ func installAIAssistantHooks() {
     }
     ShareAITargets.list = { context in
         whenAssistantEnabled(context, \.shareTargets, empty: []) {
-            $0.map { ShareAITarget(id: $0.id, title: $0.title, status: $0.preview, peer: EnginePeer($0.peer), date: $0.timestamp, badge: $0.chatPeer != nil) }
+            $0.map { ShareAITarget(id: $0.id, title: $0.title, status: $0.preview, peer: $0.peer, date: $0.timestamp, badge: $0.chatPeer != nil) }
         }
     }
     ShareAITargets.send = { context, id, content, comment in
@@ -1894,7 +1894,7 @@ func installAIAssistantHooks() {
     }
     AppActions.register(.chatListAIChats) { context, _ in
         whenAssistantEnabled(context, \.chatListRows, empty: []) {
-            $0.map { ChatListAIChatItem(id: $0.id, peer: EnginePeer($0.peer), title: $0.title, preview: $0.preview, timestamp: $0.timestamp, unread: $0.unread, pinned: $0.pinned) }
+            $0.map { ChatListAIChatItem(id: $0.id, peer: $0.peer, title: $0.title, preview: $0.preview, timestamp: $0.timestamp, unread: $0.unread, pinned: $0.pinned) }
         }
     }
     AppActions.register(.chatListOpenAIChat) { AIAssistantChats.shared(context: $0).open($1.0, animated: $1.1) }

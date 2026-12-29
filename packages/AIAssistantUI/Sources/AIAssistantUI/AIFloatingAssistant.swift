@@ -4,7 +4,6 @@ import TelegramContext
 import TelegramTheme
 import LocalAgent
 import SwiftSignalKit
-import Postbox
 import TelegramCore
 import TelegramUtils
 import ChatModeTypes
@@ -27,12 +26,12 @@ func floatDebug(_ text: String) {
 }
 #endif
 
-func peerAvatarImageSignal(account: Account, peer: EngineRawPeer, side: CGFloat, font: LoomFont, synchronousLoad: Bool) -> Signal<(LoomPixelImage?, Bool), NoError> {
-    peerAvatarImage(account: account, photo: .peer(peer, peer.smallProfileImage, peer.namePeerColor, peerDisplayLetters(peer), nil, nil), displayDimensions: NSMakeSize(side * System.backingScale, side * System.backingScale), font: font, genCap: true, synchronousLoad: synchronousLoad)
+func peerAvatarImageSignal(account: Account, peer: EnginePeer, side: CGFloat, font: LoomFont, synchronousLoad: Bool) -> Signal<(LoomPixelImage?, Bool), NoError> {
+    peerAvatarImage(account: account, photo: .peer(peer._asPeer(), peer.smallProfileImage, peer._asPeer().namePeerColor, peerDisplayLetters(peer._asPeer()), nil, nil), displayDimensions: NSMakeSize(side * System.backingScale, side * System.backingScale), font: font, genCap: true, synchronousLoad: synchronousLoad)
 }
 
 func peerAvatarImageSignal(account: Account, peerId: Int64, side: CGFloat, font: LoomFont, synchronousLoad: Bool) -> Signal<(LoomPixelImage?, Bool), NoError> {
-    account.postbox.transaction { $0.getPeer(PeerId(peerId)) } |> mapToSignal { peer in
+    TelegramEngine(account: account).data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: EnginePeer.Id(peerId))) |> mapToSignal { peer in
         guard let peer else { return .single((nil, false)) }
         return peerAvatarImageSignal(account: account, peer: peer, side: side, font: font, synchronousLoad: synchronousLoad)
     }
@@ -847,7 +846,7 @@ public final class AIFloatingAssistant {
         startDuckBubble()
     }
 
-    private func loadDuckBubbleAvatars(_ key: [Int64], agents: [EngineRawPeer]) {
+    private func loadDuckBubbleAvatars(_ key: [Int64], agents: [EnginePeer]) {
         let signals = agents.filter { avatarCache[$0.id.toInt64()] == nil }.map { peer in
             peerAvatarImageSignal(account: context.account, peer: peer, side: AIFloatingBubbleView.avatarSize, font: .avatar(15), synchronousLoad: true) |> map { image, _ in (peer.id.toInt64(), image) }
         }

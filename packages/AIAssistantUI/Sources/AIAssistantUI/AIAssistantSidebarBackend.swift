@@ -97,7 +97,7 @@ final class AIAssistantSidebarState {
             if let current = store.conversation(store.current), current.isDisposable, current.project == nil { ids.insert(current.id) }
             state.blank = ids.filter { chats.isBlank($0) }; state.hooks = chats.hooks
             let groups = store.conversations.filter { $0.group != nil }
-            state.groupPeers = Dictionary(groups.compactMap { c in chats.groupPeer(c).map { (c.id, EnginePeer($0)) } }, uniquingKeysWith: { _, l in l })
+            state.groupPeers = Dictionary(groups.compactMap { c in chats.groupPeer(c).map { (c.id, $0) } }, uniquingKeysWith: { _, l in l })
             state.busy = Set(store.conversations.map(\.id).filter { chats.isBusy($0) })
             state.groupAvatars = Dictionary(groups.compactMap { c in c.group.map { (c.id, chats.group(for: c)?.avatar ?? LocalAgentAvatar.default(for: $0, group: true)) } }, uniquingKeysWith: { _, l in l })
         }
@@ -113,13 +113,13 @@ final class AIAssistantSidebarState {
         guard let host else { return }
         let chats = host.chats, context = host.context, account = engine.account.peerId.toInt64()
         tasks.set((service.perform(account: account) { $0.tasks() } |> deliverOnMainQueue).start(next: { [weak self] t in self?.update { $0.tasks = Array(t.filter { $0.belongs(toAccount: account) }.prefix(50)) } }))
-        agents.set((service.perform { $0.agents() } |> map { list -> ([LocalAgentCustomAgent], [Int: EngineRawPeer]) in
+        agents.set((service.perform { $0.agents() } |> map { list -> ([LocalAgentCustomAgent], [Int: EnginePeer]) in
             let p = context.engine.agentPeers(list)
             DispatchQueue.main.async { chats.agentPeersLoaded(p) }
             return (list, p)
         } |> deliverOnMainQueue).start(next: { [weak self] a, p in
             guard let self else { return }
-            self.update { $0.agents = a; $0.agentPeers = p.mapValues { EnginePeer($0) } }; self.prepareAvatarStickers()
+            self.update { $0.agents = a; $0.agentPeers = p }; self.prepareAvatarStickers()
         }))
         chats.loadGroups()
         automations.set((service.perform(account: account) { $0.automations() } |> deliverOnMainQueue).start(next: { [weak self] a in self?.update { $0.automations = a.filter { $0.belongs(toAccount: account) } } }))
