@@ -27,6 +27,13 @@ test "recent chats come first under their header, without duplicates" {
     expect(highlighted == "1")
 }
 
+test "the second header needs a chat below it" {
+    set(list: ["ready": true, "accountsLimit": 3, "premiumBlocked": false, "me": nil, "recent": [["id": "1", "peerId": "1", "title": "Ann"], ["id": "2", "peerId": "2", "title": "Bob"]], "peers": [["id": "2", "peerId": "2", "title": "Bob"]]])
+    expect(count(listItems()) == 3 && listItems()[0].id == "recently" && listItems()[2].id == "2")
+    set(list: ["ready": true, "accountsLimit": 3, "premiumBlocked": false, "me": nil, "recent": [["id": "1", "peerId": "1", "title": "Ann"]], "peers": [["id": "2", "peerId": "2", "title": "Bob"]]])
+    expect(count(listItems()) == 4 && listItems()[2].id == "popular" && listItems()[3].id == "2")
+}
+
 test "a peer found twice is listed once, where it comes first" {
     expect(distinctPeers([["peerId": "2", "title": "Bob"], ["peerId": "1", "title": "Ann"], ["peerId": "2", "title": "Bob again"], ["title": "No id"], ["peerId": "", "title": "Empty id"], ["title": "No id again"], ["peerId": "3", "title": "Cat"], ["peerId": "", "title": "Empty id again"]])
         == [["peerId": "2", "title": "Bob"], ["peerId": "1", "title": "Ann"], ["title": "No id"], ["peerId": "", "title": "Empty id"], ["peerId": "3", "title": "Cat"]])
