@@ -31,8 +31,8 @@ final class WebTestContext: TestAccountContext, LoomUIContextProviding {
 }
 
 class WebPageTestCase: XCTestCase {
-    func openAccount() throws {
-        context.offline = try OfflineAccount.open(at: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).path)
+    func openAccount(_ server: OfflineServer = OfflineServer()) throws {
+        context.offline = try OfflineAccount.open(at: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).path, server: server)
         var hooks = LoomAppDataAccountHooks(visibility: .complete())
         hooks.hostObject = { $1.ownerScreen?.hostObject($0) }
         LoomAppData.install(libraries, backend: { [backend = LoomAppDataAccountBackend(engine: context.engine, hooks: hooks)] _, _ in backend })
