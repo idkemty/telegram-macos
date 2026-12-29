@@ -314,3 +314,22 @@ test "toggling hidden is ignored without manage topics permission or outside Gen
     handle("toggle", args: ["hidden"])
     expect(!hidden && !hasDraft())
 }
+
+test "a refused new topic says so in plain words" {
+    scenario("retryCreate")
+    handle("appear")
+    type("name", "Design")
+    handle("done")
+    advance(500)
+    expectCall("ui.info", args: [l10n("UnknownError")], count: 1)
+}
+
+test "a refused edit of a topic says so in plain words" {
+    scenario("retryEdit")
+    set(threadId: "7", name: "Design")
+    handle("appear")
+    type("name", "News")
+    handle("done")
+    advance(500)
+    expectCall("ui.info", args: [l10n("UnknownError")], count: 1)
+}
