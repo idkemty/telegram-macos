@@ -189,3 +189,27 @@ test "return in the title of an admin saves as Save does" {
     expect(updating)
     expectCall("channelAdmin.upgrade", count: 1)
 }
+
+test "a group with topics or without shows stories and the tags of members" {
+    set(info: ["kind": "supergroup", "creator": true, "mask": ["changeInfo", "postStories", "editStories", "deleteStories", "manageRanks"], "admin": ["id": "77"]])
+    expect(element("stories").exists && element("manageRanks").exists)
+    set(info: ["kind": "forum", "creator": true, "mask": ["changeInfo", "manageTopics", "postStories", "editStories", "deleteStories", "manageRanks"], "admin": ["id": "77"]])
+    expect(element("stories").exists && element("manageRanks").exists)
+}
+
+test "an owner turns on the last rights and can hand the group over" {
+    set(info: ["kind": "forum", "creator": true, "guardBot": false, "mask": ["changeInfo", "manageRanks", "anonymous", "addAdmins", "postStories", "editStories", "deleteStories"], "admin": ["id": "77", "guardBot": false, "bot": false, "me": false, "deleted": false]], participant: ["kind": "member", "admin": true, "rights": ["changeInfo", "addAdmins"], "editable": true], updating: false, busy: "")
+    expect(!element("transfer").exists)
+    tap("manageRanks")
+    tap("stories.switch")
+    expect(sameSet(rights(), ["changeInfo", "addAdmins", "manageRanks", "postStories", "editStories", "deleteStories"]))
+    expect(label("manageRanks") == "Edit Tag")
+    expect(element("transfer").exists)
+}
+
+test "a group is not handed over to a deleted account" {
+    set(info: ["kind": "group", "creator": true, "guardBot": false, "mask": ["changeInfo"], "admin": ["id": "77", "guardBot": false, "bot": false, "me": false, "deleted": false]], participant: ["kind": "member", "admin": true, "rights": nil, "editable": true], updating: false, busy: "")
+    expect(element("transfer").exists)
+    set(info: ["kind": "group", "creator": true, "guardBot": false, "mask": ["changeInfo"], "admin": ["id": "77", "guardBot": false, "bot": false, "me": false, "deleted": true]])
+    expect(!element("transfer").exists)
+}

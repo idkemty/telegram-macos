@@ -69,8 +69,8 @@ func group(id, subs) = ["id": id, "subs": subs]
 func messages() = group("messages", ["postMessages", "editMessages", "deleteMessages"])
 func stories() = group("stories", ["postStories", "editStories", "deleteStories"])
 func order() = info.kind == "broadcast" ? [one("changeInfo"), messages(), stories(), one("manageDirect"), one("inviteUsers"), one("manageCalls"), one("manageWelcomeMessages"), one("addAdmins")]
-    : info.kind == "forum" ? [one("changeInfo"), one("deleteMessages"), one("banUsers"), one("inviteUsers"), one("pinMessages"), one("manageTopics"), one("manageCalls"), one("manageWelcomeMessages"), one("anonymous"), one("addAdmins")]
-    : info.kind == "supergroup" ? [one("changeInfo"), one("deleteMessages"), one("banUsers"), one("inviteUsers"), one("pinMessages"), stories(), one("manageCalls"), one("manageWelcomeMessages"), one("anonymous"), one("addAdmins")]
+    : info.kind == "forum" ? [one("changeInfo"), one("deleteMessages"), one("banUsers"), one("inviteUsers"), one("manageRanks"), one("pinMessages"), one("manageTopics"), stories(), one("manageCalls"), one("manageWelcomeMessages"), one("anonymous"), one("addAdmins")]
+    : info.kind == "supergroup" ? [one("changeInfo"), one("deleteMessages"), one("banUsers"), one("inviteUsers"), one("manageRanks"), one("pinMessages"), stories(), one("manageCalls"), one("manageWelcomeMessages"), one("anonymous"), one("addAdmins")]
     : [one("changeInfo"), one("deleteMessages"), one("banUsers"), one("inviteUsers"), one("manageCalls"), one("manageWelcomeMessages"), one("pinMessages"), one("anonymous"), one("addAdmins")]
 func visible() = info.kind == "group" ? filter(order(), x => contains(info.mask, x.id))
     : filter(order(), x => count(x.subs) == 0 ? contains(myRights(), x.id) : any(x.subs, s => contains(myRights(), s)))
@@ -87,9 +87,7 @@ func transferError(e) = e == "generic" ? l10n("UnknownError")
 func transferErrors() = ["generic": transferError("generic"), "tooMuchJoined": transferError("tooMuchJoined"), "authSessionTooFresh": transferError("authSessionTooFresh"), "twoStepAuthMissing": transferError("twoStepAuthMissing"), "twoStepAuthTooFresh": transferError("twoStepAuthTooFresh"), "restricted": transferError("restricted"), "userBlocked": transferError("userBlocked"), "adminsTooMuch": transferError("adminsTooMuch"), "userPublicChannelsTooMuch": transferError("userPublicChannelsTooMuch"), "limitExceeded": transferError("limitExceeded"), "userLocatedGroupsTooMuch": transferError("userLocatedGroupsTooMuch")]
 func canTransfer() {
     let current = rights()
-    return info.kind == "group"
-        ? info.creator && !info.admin.bot && !info.admin.me && all(minus(info.mask, ["anonymous"]), r => contains(current, r))
-        : info.creator && !info.admin.bot && !info.admin.me && !info.admin.deleted && all(minus(info.mask, ["anonymous"]), r => contains(current, r))
+    return info.creator && !info.admin.bot && !info.admin.me && !info.admin.deleted && all(minus(info.mask, ["anonymous"]), r => contains(current, r))
 }
 func primaryButton() = ["title": editable() ? "Modal.Save" : "Modal.OK", "enabled": known() && busy != "approval", "loading": busy == "save"]
 
