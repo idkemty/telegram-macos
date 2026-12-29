@@ -6,7 +6,6 @@ import LoomTelegram
 import LoomTelegramAPI
 import LoomUI
 import PlatformServices
-import Postbox
 import SwiftSignalKit
 import TelegramContext
 import TelegramCore
@@ -98,15 +97,15 @@ final class AIAssistantSidebarState {
             if let current = store.conversation(store.current), current.isDisposable, current.project == nil { ids.insert(current.id) }
             state.blank = ids.filter { chats.isBlank($0) }; state.hooks = chats.hooks
             let groups = store.conversations.filter { $0.group != nil }
-            state.groupPeers = Dictionary(groups.compactMap { c in chats.groupPeer(c).map { (c.id, EnginePeer($0)) } }, uniquingKeysWith: { _, l in l })
+            state.groupPeers = Dictionary(groups.compactMap { c in chats.groupPeer(c).map { (c.id, $0) } }, uniquingKeysWith: { _, l in l })
             state.busy = Set(store.conversations.map(\.id).filter { chats.isBusy($0) })
             state.groupAvatars = Dictionary(groups.compactMap { c in c.group.map { (c.id, chats.group(for: c)?.avatar ?? LocalAgentAvatar.default(for: $0, group: true)) } }, uniquingKeysWith: { _, l in l })
         }
         prepareAvatarStickers()
         let missing = Set(store.conversations.compactMap(\.peer)).subtracting(snapshot.peers.keys)
         guard !missing.isEmpty else { return }
-        peers.set((engine.data.get(EngineDataMap(missing.map { TelegramEngine.EngineData.Item.Peer.Peer(id: PeerId($0)) })) |> map { peers in
-            Dictionary(uniqueKeysWithValues: missing.compactMap { id in (peers[PeerId(id)] ?? nil).map { (id, $0) } })
+        peers.set((engine.data.get(EngineDataMap(missing.map { TelegramEngine.EngineData.Item.Peer.Peer(id: EnginePeer.Id($0)) })) |> map { peers in
+            Dictionary(uniqueKeysWithValues: missing.compactMap { id in (peers[EnginePeer.Id(id)] ?? nil).map { (id, $0) } })
         } |> deliverOnMainQueue).start(next: { [weak self] p in self?.update { $0.peers.merge(p, uniquingKeysWith: { _, n in n }) } }))
     }
 
@@ -114,13 +113,13 @@ final class AIAssistantSidebarState {
         guard let host else { return }
         let chats = host.chats, context = host.context, account = engine.account.peerId.toInt64()
         tasks.set((service.perform(account: account) { $0.tasks() } |> deliverOnMainQueue).start(next: { [weak self] t in self?.update { $0.tasks = Array(t.filter { $0.belongs(toAccount: account) }.prefix(50)) } }))
-        agents.set((service.perform { $0.agents() } |> map { list -> ([LocalAgentCustomAgent], [Int: Peer]) in
+        agents.set((service.perform { $0.agents() } |> map { list -> ([LocalAgentCustomAgent], [Int: EnginePeer]) in
             let p = context.engine.agentPeers(list)
             DispatchQueue.main.async { chats.agentPeersLoaded(p) }
             return (list, p)
         } |> deliverOnMainQueue).start(next: { [weak self] a, p in
             guard let self else { return }
-            self.update { $0.agents = a; $0.agentPeers = p.mapValues { EnginePeer($0) } }; self.prepareAvatarStickers()
+            self.update { $0.agents = a; $0.agentPeers = p }; self.prepareAvatarStickers()
         }))
         chats.loadGroups()
         automations.set((service.perform(account: account) { $0.automations() } |> deliverOnMainQueue).start(next: { [weak self] a in self?.update { $0.automations = a.filter { $0.belongs(toAccount: account) } } }))
@@ -130,7 +129,7 @@ final class AIAssistantSidebarState {
         guard let host else { return }
         let missing = Set(host.chats.hooks.flatMap { $0.chats ?? [] }).subtracting(snapshot.hookTitles.keys)
         guard !missing.isEmpty else { return }
-        hookTitles.set((engine.data.get(EngineDataMap(missing.map { TelegramEngine.EngineData.Item.Peer.Peer(id: PeerId($0)) })) |> deliverOnMainQueue).start(next: { [weak self] peers in
+        hookTitles.set((engine.data.get(EngineDataMap(missing.map { TelegramEngine.EngineData.Item.Peer.Peer(id: EnginePeer.Id($0)) })) |> deliverOnMainQueue).start(next: { [weak self] peers in
             guard let self else { return }
             var resolved: [Int64: String] = [:]
             for (pid, peer) in peers { if let peer { resolved[pid.toInt64()] = peer._asPeer().displayTitle } }

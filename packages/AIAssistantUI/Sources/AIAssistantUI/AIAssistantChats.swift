@@ -1,6 +1,5 @@
 import PlatformServices
 import Foundation
-import Postbox
 import TelegramCore
 import TelegramCoreBackend
 import SwiftSignalKit
@@ -51,9 +50,9 @@ public final class AIAssistantChats {
         }
     }
 
-    private static var downloadFetches: [MessageId: Disposable] = [:]
+    private static var downloadFetches: [EngineMessage.Id: Disposable] = [:]
 
-    private static func downloadFile(_ context: any AccountContextProtocol, _ id: MessageId) -> Signal<(Message, TelegramMediaFile, Bool)?, NoError> {
+    private static func downloadFile(_ context: any AccountContextProtocol, _ id: EngineMessage.Id) -> Signal<(EngineRawMessage, TelegramMediaFile, Bool)?, NoError> {
         context.engine.messages.loadChatMessage(id) |> `catch` { _ in .single(nil) } |> deliverOnMainQueue |> map { message in
             guard let message, let file = message.effectiveMedia.compactMap({ $0 as? TelegramMediaFile }).first else { return nil }
             return (message, file, context.engine.resources.completedResourceStoragePath(id: .init(file.resource.id)) != nil)
@@ -828,18 +827,18 @@ public final class AIAssistantChats {
         }
     }
 
-    private var agentPeers: [Int: Peer] = [:]
+    private var agentPeers: [Int: EnginePeer] = [:]
     private var agentPeersReload = AssistantReload()
     private let agentPeersDisposable = MetaDisposable()
 
-    func agentPeer(_ id: Int) -> Peer? {
+    func agentPeer(_ id: Int) -> EnginePeer? {
         return agentPeers[id]
     }
 
-    func agentPeersLoaded(_ peers: [Int: Peer]) {
+    func agentPeersLoaded(_ peers: [Int: EnginePeer]) {
         let previous = agentPeers
         agentPeers = peers
-        let changedAgents = Set(peers.compactMap { id, peer in previous[id].map({ !$0.isEqual(peer) }) ?? true ? id : nil })
+        let changedAgents = Set(peers.compactMap { id, peer in previous[id].map({ $0 != peer }) ?? true ? id : nil })
         for id in changedAgents {
             agentPeerChanged(id)
         }
@@ -886,8 +885,8 @@ public final class AIAssistantChats {
 
     private func setAgentPeer(_ agent: LocalAgentCustomAgent) {
         agentPeersReload.changed()
-        let peer = AIAgentPeers.agentPeer(agent, postbox: context.account.postbox)
-        if agentPeers[agent.id].map({ !$0.isEqual(peer) }) ?? true {
+        let peer = AIAgentPeers.agentPeer(agent, engine: context.engine)
+        if agentPeers[agent.id].map({ $0 != peer }) ?? true {
             agentPeers[agent.id] = peer
             agentPeerChanged(agent.id)
             groupAgentsChanged([agent.id])
@@ -970,7 +969,7 @@ public final class AIAssistantChats {
     }
 
     @discardableResult
-    public func openProfile(peerId: PeerId, for window: PlatformWindow? = nil) -> Bool {
+    public func openProfile(peerId: EnginePeer.Id, for window: PlatformWindow? = nil) -> Bool {
         guard let agentId = AIAgentPeers.agentId(peerId) else { return false }
         openProfile(agentId: agentId, for: window)
         return true
@@ -1114,7 +1113,7 @@ public final class AIAssistantChats {
     }
 
     func chatAgents(_ chat: Int64) -> [Int] { AIAssistantChatAgents.agents(in: chat, hooks: hooks) }
-    func chatAgentPeers(_ chat: Int64) -> [Peer] { chatAgents(chat).compactMap { agentPeers[$0] } }
+    func chatAgentPeers(_ chat: Int64) -> [EnginePeer] { chatAgents(chat).compactMap { agentPeers[$0] } }
     func chatAgentNames(_ chat: Int64) -> [AIAssistantChatAgents.Named] { chatAgents(chat).compactMap { id in agentName(id).map { AIAssistantChatAgents.Named(id: id, name: $0) } } }
     func chatAgentHooks(_ agent: Int, in chat: Int64) -> [LocalAgentHook] { AIAssistantChatAgents.hooks(of: agent, in: chat, hooks: hooks) }
 
@@ -1160,7 +1159,7 @@ public final class AIAssistantChats {
     public var groups: [LocalAgentGroup]? { groupList.groups }
     private let groupsDisposable = MetaDisposable()
     private let groupActions = DisposableSet()
-    private var groupPeers: [Int32: (key: String, peer: Peer)] = [:]
+    private var groupPeers: [Int32: (key: String, peer: EnginePeer)] = [:]
 
     private let connectionDisposable = MetaDisposable()
     private let hooksVersionDisposable = MetaDisposable()
@@ -1239,13 +1238,13 @@ public final class AIAssistantChats {
         conversation.group.flatMap { id in groups?.first { $0.id == id && AIAssistantConversation.stamp($0.created) == conversation.groupCreated } }
     }
 
-    func groupPeer(_ conversation: AIAssistantConversation) -> Peer? {
+    func groupPeer(_ conversation: AIAssistantConversation) -> EnginePeer? {
         guard let id = conversation.group else { return nil }
         let group = self.group(for: conversation)
         let avatar = group?.avatar ?? LocalAgentAvatar.default(for: id, group: true)
         let key = "\(id)|\(conversation.title)|\(avatar.emoji)|\(avatar.palette)|\(avatar.shape)|\(conversation.groupCreated ?? 0)"
         if let cached = groupPeers[conversation.id], cached.key == key { return cached.peer }
-        let peer = AIAgentPeers.groupPeer(id: conversation.id, title: conversation.title, avatar: avatar, created: group?.created ?? conversation.groupCreated.map { Date(timeIntervalSince1970: TimeInterval($0)) }, postbox: context.account.postbox)
+        let peer = AIAgentPeers.groupPeer(id: conversation.id, title: conversation.title, avatar: avatar, created: group?.created ?? conversation.groupCreated.map { Date(timeIntervalSince1970: TimeInterval($0)) }, engine: context.engine)
         groupPeers[conversation.id] = (key, peer)
         return peer
     }
