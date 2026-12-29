@@ -9,8 +9,6 @@
  "packages/AvatarEditorUI": 1,
  "packages/BusinessUI": 2,
  "packages/CallsUI": 1,
- "packages/ChatExportUI": 1,
- "packages/ChatExportUI:tests": 1,
  "packages/ChatHistoryModel": 3,
  "packages/ChatHistoryModel:tests": 1,
  "packages/ChatListUI": 22,
