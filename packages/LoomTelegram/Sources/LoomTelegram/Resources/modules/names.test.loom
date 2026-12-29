@@ -98,3 +98,8 @@ test "a phone has no key hints and a computer names its keys" {
     expect(touchOnly() == (keyLabel("Search (⌘K)") == "Search"))
     expect(keyHint("⌘R") == (touchOnly() ? "" : keyLabel("⌘R")))
 }
+
+test "Saved Messages is found by the start of its name, with spaces around it and in English" {
+    expect(savedMessages("saved") && savedMessages("Saved Messages ") && savedMessages(" Saved Messages "))
+    expect(!savedMessages("messages") && !savedMessages("   ") && !savedMessages("") && !savedMessages(nil))
+}
