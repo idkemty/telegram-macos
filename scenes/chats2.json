@@ -137,7 +137,7 @@
   ],
   "see": "Избранное без Premium, поиск, нажатие на метку Work: раньше ничего, теперь открывается Premium. Подставлена одна метка Work и её id",
   "env": {
-   "TG_CHECK_6": ""
+   "TG_CHECK_6": "free"
   },
   "supply": {
    "packages/ChatUI/Sources/ChatUI/Loom/chat.header.part.search.loom": {
@@ -246,7 +246,7 @@
   "ids": [],
   "see": "Список чатов в «Избранном», закреплено пять, закрепляется шестой (Films, внизу): раньше «you can only pin 5 topics», теперь «Limit Reached». с объяснением про 5 и 100 чатов: покупка Premium в учебных данных теперь открыта. Подставлены шесть чатов и отказ с числом 5; место 500,410 сверить по снимку",
   "env": {
-   "TG_CHECK_6": ""
+   "TG_CHECK_6": "free"
   },
   "supply": {
    "packages/ChatListUI/Sources/ChatListUI/Loom/chatlist.savedpeers.loom": {
