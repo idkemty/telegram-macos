@@ -1,10 +1,10 @@
 {
  "settings-search-path": {
   "bug": 193,
-  "build": "next8",
+  "build": "next9",
   "steps": [
    "--wait",
-   "6",
+   "12",
    "--click",
    "245,760",
    "--wait",
@@ -12,24 +12,27 @@
    "--tap",
    "search",
    "--wait",
-   "1",
-   "--type",
-   "gif",
-   "--wait",
-   "3"
+   "4"
   ],
   "words": [
    "Data and Storage > Autoplay media",
    "Data and Storage AUTOPLAY MEDIA"
   ],
-  "see": "поиск «gif» в настройках: под «GIFs» стоит «Data and Storage > Autoplay media», раньше «Data and Storage AUTOPLAY MEDIA». Вкладка настроек нажата по координатам (шестерёнка внизу)"
+  "see": "поиск «gif» в настройках: под «GIFs» стоит «Data and Storage > Autoplay media», раньше «Data and Storage AUTOPLAY MEDIA». Вкладка настроек нажата по координатам (шестерёнка внизу). Слова подставлены в поле страницей, потому что набор туда на Windows не доходит",
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/settings.root.loom": {
+    "replace": {
+     "        searching = focused\n        marked = \"\"": "        searching = focused\n        if focused { query = \"gif\" }\n        marked = \"\""
+    }
+   }
+  }
  },
  "settings-search-heading": {
   "bug": 193,
-  "build": "next8",
+  "build": "next9",
   "steps": [
    "--wait",
-   "6",
+   "12",
    "--click",
    "245,760",
    "--wait",
@@ -37,17 +40,20 @@
    "--tap",
    "search",
    "--wait",
-   "1",
-   "--type",
-   "text size",
-   "--wait",
-   "3"
+   "4"
   ],
   "words": [
    "Text size",
    "TEXT SIZE"
   ],
-  "see": "поиск «text size» в настройках: название «Text size» обычными буквами, раньше «TEXT SIZE». Вкладка настроек нажата по координатам (шестерёнка внизу)"
+  "see": "поиск «text size» в настройках: название «Text size» обычными буквами, раньше «TEXT SIZE». Вкладка настроек нажата по координатам (шестерёнка внизу). Слова подставлены в поле страницей, потому что набор туда на Windows не доходит",
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/settings.root.loom": {
+    "replace": {
+     "        searching = focused\n        marked = \"\"": "        searching = focused\n        if focused { query = \"text size\" }\n        marked = \"\""
+    }
+   }
+  }
  },
  "settings-network-usage": {
   "bug": 164,
@@ -438,31 +444,5 @@
    "Custom"
   ],
   "see": "Check Forum, Permissions, Add Exception, Boris Check, Duration: в меню сроков появился пункт «Custom»; раньше были только день, неделя, месяц и Forever. Нажатие на Boris в окне выбора по id не проверено; Apply не нажимать"
- },
- "typing-probe": {
-  "bug": 193,
-  "build": "next8",
-  "steps": [
-   "--verbose",
-   "--wait",
-   "6",
-   "--click",
-   "245,760",
-   "--wait",
-   "2",
-   "--tap",
-   "search",
-   "--wait",
-   "1",
-   "--type",
-   "gif",
-   "--wait",
-   "3"
-  ],
-  "words": [
-   "Data and Storage > Autoplay media",
-   "Data and Storage AUTOPLAY MEDIA"
-  ],
-  "see": "проба: в файле .log строки field N \"текст\": появляется ли набранное в поле поиска"
  }
 }
