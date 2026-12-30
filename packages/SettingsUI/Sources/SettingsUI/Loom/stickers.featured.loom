@@ -10,7 +10,6 @@ import "./stickers.shared.loom"
 state packs = nil from stickers.featured()
 state viewport = nil
 state seen = []
-state pending = []
 
 func markShown() {
     if packs == nil || viewport == nil { return }
@@ -18,14 +17,8 @@ func markShown() {
     let end = max(first, round((viewport.y + viewport.height - sectionGap) / 50))
     let ids = map(filter(slice(packs, first, end), pack => pack.unread == true && !contains(seen, pack.id)), pack => pack.id)
     if count(ids) > 0 {
-        if count(pending) == 0 {
-            after(0.3) {
-                stickers.markFeaturedSeen(pending)
-                pending = []
-            }
-        }
         seen = seen + ids
-        pending = pending + ids
+        stickers.markFeaturedSeen(ids)
     }
 }
 
