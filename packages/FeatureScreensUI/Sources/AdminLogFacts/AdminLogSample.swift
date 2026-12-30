@@ -14,7 +14,7 @@ extension AdminLogFact {
         ]
         let peers = [actor.id: actor._asPeer(), member.id: member._asPeer()]
         return actions.enumerated().map { index, action in
-            AdminLogFact(AdminLogItem(id: Int64(actions.count - index), date: date - Int32(index) * 7200, peerId: actor.id, action: action, peers: peers), media: { _ in nil })
+            AdminLogFact(AdminLogItem(id: Int64(actions.count - index), date: date - Int32(index) * 7200, peerId: actor.id, action: action, peers: peers), media: { _ in nil }, reactionId: String.init(describing:))
         }
     }
 }
