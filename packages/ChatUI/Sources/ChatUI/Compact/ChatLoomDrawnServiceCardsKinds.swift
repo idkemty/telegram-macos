@@ -4,8 +4,7 @@ import ChatCore
 import LoomCore
 
 extension ChatLoomDrawnCard {
-    static func suggestPostHeader(_ data: ChatServicePayloads.SuggestpostHeader, size: CGSize, into card: inout Self) -> Bool {
-        let attributes = data.attributes
+    static func suggestPostHeader(_ attributes: ChatServicePayloads.GiftData.UniqueAttributes, size: CGSize, into card: inout Self) -> Bool {
         guard let header = placeText(attributes.header, centeredIn: size.width, y: 5, into: &card) else { return false }
         var rows: [(name: ChatDrawnSelectableText, nameSize: CGSize, value: ChatDrawnSelectableText, valueSize: CGSize)] = []
         for attribute in attributes.attributes {

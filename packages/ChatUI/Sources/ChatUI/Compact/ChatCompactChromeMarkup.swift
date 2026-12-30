@@ -6,7 +6,6 @@ import ChatHistoryModel
 import ChatModeTypes
 import FoundationUtils
 import InputTextView
-import TelegramContext
 import TelegramCore
 import TelegramLinks
 import TelegramTheme
@@ -67,16 +66,9 @@ extension ChatCompactChrome {
 
     static func markupSource(_ message: EngineMessage, entry: ChatHistoryEntry, presentation: TelegramPresentationTheme,
                              isIncoming: Bool) -> (supported: Bool, source: MarkupSource?) {
-        let plain = message._asMessage()
-        var replyMarkup = plain.replyMarkup
-        #if DEBUG || SAMPLE_ACCOUNT
-        if CheckSample.isOn, isIncoming, replyMarkup == nil, let post = plain.suggestPostAttribute, post.state == nil {
-            func button(_ title: String, _ command: String) -> ReplyMarkupButton { .init(title: title, titleWhenForwarded: nil, action: .url(command), style: nil) }
-            replyMarkup = ReplyMarkupMessageAttribute(rows: [.init(buttons: [button("Decline", SuggestedPostMessageAttribute.commandDecline), button("Publish", SuggestedPostMessageAttribute.commandApprove)])], flags: .inline, placeholder: nil)
-        }
-        #endif
-        guard let attribute = replyMarkup, attribute.flags.contains(.inline), !attribute.rows.isEmpty, !plain.hasExtendedMedia,
-              entry.additionalData.canHighlightLinks || !isIncoming else { return (true, nil) }
+        let plain = message._asMessage(), suggested = SuggestedPostAnswer.markup(plain)
+        guard let attribute = suggested ?? plain.replyMarkup, attribute.flags.contains(.inline), !attribute.rows.isEmpty, !plain.hasExtendedMedia,
+              suggested != nil || entry.additionalData.canHighlightLinks || !isIncoming else { return (true, nil) }
         guard markupSupported(message) else { return (false, nil) }
         let invoice = plain.anyMedia as? TelegramMediaInvoice
         let paid = invoice?.receiptMessageId != nil
@@ -118,7 +110,7 @@ extension ChatCompactChrome {
     private static func markupIcon(_ action: ReplyMarkupButtonAction, presentation: TelegramPresentationTheme, xtr: Bool) -> LoomPixelImage? {
         let icon: ChatServiceIcon
         switch action {
-        case let .url(url) where !url.isSingleEmoji: icon = opensMiniApp(url) ? .actionWebUrl : .actionUrl
+        case let .url(url) where !url.isSingleEmoji && !url.hasPrefix("_suggest_"): icon = opensMiniApp(url) ? .actionWebUrl : .actionUrl
         case .urlAuth: icon = .actionUrl
         case .payment where !xtr: icon = .invoice
         case .switchInline: icon = .actionShare
