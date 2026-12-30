@@ -178,7 +178,7 @@ extension OfflineAccountSeed {
         add([store(Check.clara, 1, from: selfId, "Read, no reaction", tags: .pinned), store(Check.clara, 2, from: selfId, "Read, with a reaction", attributes: [reaction(from: Check.clara, listed: false)]),
              store(Check.clara, 3, from: selfId, "Read, with a reaction and its list", attributes: [reaction(from: Check.clara, listed: true)])], to: Check.clara, pinned: true)
 
-        let channelRights: TelegramChatAdminRightsFlags = [.canPostMessages, .canEditMessages, .canDeleteMessages, .canManageDirect]
+        let channelRights: TelegramChatAdminRightsFlags = [.canChangeInfo, .canPostMessages, .canEditMessages, .canDeleteMessages, .canManageDirect]
         channel(Check.news, title: "Check Channel", info: .broadcast(TelegramChannelBroadcastInfo(flags: [])), rights: channelRights, linked: Check.direct, members: 1_250, cached: [.canViewStats])
         channel(Check.direct, title: "Check Channel Direct", flags: [.isMonoforum], rights: channelRights, linked: Check.news)
         add([store(Check.news, 1, from: Check.news, "Right click: View Statistics", attributes: [ViewCountMessageAttribute(count: 2048), ForwardCountMessageAttribute(count: 17)])], to: Check.news)
