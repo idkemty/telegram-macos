@@ -181,5 +181,96 @@
   ],
   "ids": [],
   "see": "Check Forum: в теме Questions набран черновик, затем открыта General и снова Questions. Открытая тема Questions в столбце показывала «Draft: See you there», теперь её последнее сообщение «An answer in a topic». Снять ещё и картинку, пока открыта General: там черновик должен остаться. 350,186 (Questions) и 700,768 (поле) прикинуты"
+ },
+ "suggest-emoji-switch": {
+  "bug": 201,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "settings.general",
+   "--wait",
+   "12"
+  ],
+  "size": "1000x1400",
+  "words": [
+   "Suggest Emoji"
+  ],
+  "ids": [
+   "predictEmoji"
+  ],
+  "see": "Settings, General, раздел Emoji: при включённых подсказках строки «Suggest Emoji» не было, теперь она есть и включена. Затем нажать её (--tap predictEmoji): выключилась, строка осталась"
+ },
+ "suggest-emoji-switch-off": {
+  "bug": 201,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "settings.general",
+   "--wait",
+   "12",
+   "--tap",
+   "predictEmoji",
+   "--wait",
+   "2"
+  ],
+  "size": "1000x1400",
+  "words": [
+   "Suggest Emoji"
+  ],
+  "ids": [
+   "predictEmoji"
+  ],
+  "see": "То же, строка нажата: выключена и осталась на месте. До: нажать нечего"
+ },
+ "download-name-opens": {
+  "bug": 204,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chatlist.downloads",
+   "--wait",
+   "12",
+   "--click",
+   "300,95",
+   "--wait",
+   "2"
+  ],
+  "supply": {
+   "packages/ChatListUI/Sources/ChatListUI/Loom/chatlist.downloads.loom": {
+    "data": {
+     "ready": true,
+     "active": [],
+     "recent": [
+      {
+       "id": "r1_0_1",
+       "fileName": "Report.pdf",
+       "size": 1572864,
+       "timestamp": 1798500000,
+       "thumb": "media:r1_0_1",
+       "previewCount": 0,
+       "status": "local",
+       "progress": 0,
+       "copyProtected": false,
+       "canForward": true
+      },
+      {
+       "id": "r1_0_2",
+       "fileName": "Photo album.zip",
+       "size": 5242880,
+       "timestamp": 1798500000,
+       "thumb": "media:r1_0_2",
+       "previewCount": 0,
+       "status": "local",
+       "progress": 0,
+       "copyProtected": false,
+       "canForward": true
+      }
+     ]
+    }
+   }
+  },
+  "words": [],
+  "ids": [],
+  "see": "Загрузки, щелчок по имени скачанного файла: раньше ничего, теперь страница просит открыть файл. Самих файлов нет, поэтому смотреть журнал (--verbose): событие open с id файла только после. 300,95 прикинуто"
  }
 }
