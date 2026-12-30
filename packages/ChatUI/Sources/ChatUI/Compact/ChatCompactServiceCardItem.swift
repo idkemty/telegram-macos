@@ -118,7 +118,7 @@ class ChatCompactServiceCardItem: ChatHistoryMessageItem, ChatCompactPassiveRow 
         guard ChatLoomDrawnRecord.validRect(frame) else { return nil }
         card.open(ChatLoomDrawnCard.Kind.suggestPostHeader.rawValue, frame: frame, radius: 20, clips: true)
         ChatLoomDrawnCard.cardBackground(blur: shouldBlurService, presentation: presentation, size: frame.size, into: &card)
-        guard ChatLoomDrawnCard.suggestPostHeader(header, size: frame.size, into: &card) else { return nil }
+        guard ChatCompactGiftCardItem.addAttributes(header, top: 0, width: frame.width, to: &card) else { return nil }
         return card
     }
 
