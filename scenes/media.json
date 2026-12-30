@@ -1,0 +1,14 @@
+{
+  "shared-media-menu-deselect": {
+    "bug": 166, "build": "next6",
+    "steps": ["--open", "peerinfo.media", "--peer", "4302737596", "--wait", "6", "--click", "650,82", "--wait", "2", "--menu", "940,185", "--wait", "1", "--type", "Select", "--key", "return", "--wait", "1", "--menu", "940,185", "--wait", "1"],
+    "words": ["Deselect", "Select"], "ids": ["tabs"],
+    "see": "Message Lab, вкладка Links, строка уже выбрана: в её меню было Select, стало Deselect. Координаты прикинуты: 650,82 вкладка Links (середина полосы вкладок), 940,185 пустое место справа в строке"
+  },
+  "stories-archive-empty-no-menu-button": {
+    "bug": 153, "build": "next6",
+    "steps": ["--open", "chat.screen", "--peer", "7770002", "--wait", "6", "--click", "650,768", "--wait", "1", "--type", "tg://settings/my-stories", "--wait", "1", "--key", "return", "--wait", "2", "--click", "830,722", "--wait", "3", "--tap", "more", "--wait", "1", "--key", "down", "--wait", "1", "--key", "return", "--wait", "3"],
+    "words": ["Archive", "My Stories"], "ids": ["more"],
+    "see": "Пустой архив историй: справа вверху была кнопка меню, которая ничего не открывала, стало пусто (id more есть только до). Путь: ссылка в чате, My Stories, меню, Archive. Координаты прикинуты: 830,722 отправленная ссылка внизу чата"
+  }
+}
