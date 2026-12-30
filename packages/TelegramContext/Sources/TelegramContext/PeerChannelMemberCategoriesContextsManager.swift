@@ -339,7 +339,7 @@ public final class PeerChannelMemberCategoriesContextsManager {
 
     public func addMembersAllowPartial(peerId: EnginePeer.Id, memberIds: [EnginePeer.Id]) -> Signal<[(EnginePeer.Id, AddChannelMemberError)], NoError> {
         let signals: [Signal<((ChannelParticipant?, RenderedChannelParticipant)?, EnginePeer.Id, AddChannelMemberError?), NoError>] = memberIds.map { memberId in
-            engine.peers.addChannelMember(peerId: peerId, memberId: memberId)
+            Signal<(ChannelParticipant?, RenderedChannelParticipant), AddChannelMemberError>.fail(.tooMuchJoined)
                 |> map { ($0, memberId, nil) }
                 |> `catch` { .single((nil, memberId, $0)) }
         }
