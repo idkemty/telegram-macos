@@ -315,6 +315,12 @@ extension OfflineAccountSeed {
         ]
         group(Check.samples, title: "Check Samples", about: "A file, a place, two invitations and a film", created: old - 7200, transaction: transaction, timestamp: timestamp)
         add(samples.enumerated().map { index, sample in store(Check.samples, Int32(index + 1), from: anna, sample.0, date: old - 600 + Int32(index), tags: sample.2, media: [sample.1]) }, to: Check.samples)
+        group(Check.film, title: "Check Film", about: "A film in one quality", created: old - 7200, transaction: transaction, timestamp: timestamp)
+        add([store(Check.film, 1, from: anna, "A short film", date: old - 900, tags: [.photoOrVideo, .video], media: [film(9_989, width: 640, height: 360, codec: nil, name: "clip.mp4")])], to: Check.film)
+
+        group(Check.music, title: "Check Music", about: "Two songs, the second has no tags", created: old - 7200, transaction: transaction, timestamp: timestamp)
+        let untagged = file(items[5], id: 9_988, mimeType: "audio/mp4", size: 4_096, attributes: [.Audio(isVoice: false, duration: 3, title: nil, performer: nil, waveform: nil), .FileName(fileName: "Interview.m4a")])
+        add([song(9_987, "Song", by: "Band"), untagged].enumerated().map { index, song in store(Check.music, Int32(index + 1), from: anna, date: old - 1000 + Int32(index), tags: .music, media: [song]) }, to: Check.music)
 
         channel(Check.paid, title: "Check Paid Messages", price: 25)
         add([store(Check.paid, 1, from: anna, "A message here costs 25 Stars", date: old - 1200)], to: Check.paid)
@@ -330,9 +336,10 @@ extension OfflineAccountSeed {
 
         group(Check.mention, title: "Check Mention", about: "One unread message for you", created: old - 7200, transaction: transaction, timestamp: timestamp)
         let call = "Media, look at this", name = [TextEntitiesMessageAttribute(entities: [MessageTextEntity(range: 0 ..< 5, type: .TextMention(peerId: selfId))]), ConsumablePersonalMentionMessageAttribute(consumed: false, pending: false)] as [EngineMessage.Attribute]
-        add([store(Check.mention, 1, from: anna, "Read before", date: old - 2400), store(Check.mention, 2, from: anna, call, date: old - 2390, tags: .unseenPersonalMessage, attributes: name)], to: Check.mention)
+        // The counter first: a message stored after it in the same transaction is the one it counts.
+        transaction.resetMessageCounter(.init(peerId: Check.mention, threadId: nil, kind: .mention), holeUpperBound: 0, count: 1, confirmed: true, answerMessageIds: [2])
+        add([store(Check.mention, 1, from: anna, "Read before", date: old - 2400), store(Check.mention, 2, from: anna, call, date: old - 2390, attributes: name)], to: Check.mention)
         transaction.resetIncomingReadStates([Check.mention: [Namespaces.Message.Cloud: .idBased(maxIncomingReadId: 1, maxOutgoingReadId: 2, maxKnownId: 2, count: 1, markedUnread: false)]])
-        transaction.replaceMessageTagSummary(peerId: Check.mention, threadId: nil, tagMask: .unseenPersonalMessage, namespace: Namespaces.Message.Cloud, customTag: nil, count: 1, maxId: 2)
 
         let sticker = file(items[6], id: 9_920, mimeType: "application/x-tgsticker", size: 4_096, attributes: [.Sticker(displayText: "😀", packReference: nil, maskData: nil), .FileName(fileName: "sticker.tgs")])
         let scheduled = [timestamp + 86_400, 0x7ffffffe].enumerated().map { index, date in

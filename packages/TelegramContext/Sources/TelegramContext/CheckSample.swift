@@ -10,7 +10,7 @@ public enum CheckSample {
 
     public static let me = user(7_770_001), anna = user(7_776_001), boris = user(7_776_002), clara = user(7_776_003), deleted = user(7_776_004), dora = user(7_776_005), bot = user(7_776_006), managed = user(7_776_007)
     public static let news = channel(7_776_110), direct = channel(7_776_111), forum = channel(7_776_120), manyMember = channel(7_776_130), manyAdmin = channel(7_776_131), joinedForum = channel(7_776_121), paid = channel(7_776_132), slow = channel(7_776_133)
-    public static let basic = chat(7_776_140), cards = chat(7_776_141), imported = chat(7_776_142), samples = chat(7_776_143), mention = chat(7_776_144)
+    public static let basic = chat(7_776_140), cards = chat(7_776_141), imported = chat(7_776_142), samples = chat(7_776_143), mention = chat(7_776_144), music = chat(7_776_145), film = chat(7_776_146)
     public static let people: Int32 = 2, autoDelete: Int32 = 86_400
     public static let groupInvite = "CheckBuilders", channelInvite = "CheckNewsRoom"
 
