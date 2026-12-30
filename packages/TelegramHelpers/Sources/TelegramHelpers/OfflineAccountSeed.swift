@@ -200,6 +200,9 @@ public enum OfflineAccountSeed {
         if ProcessInfo.processInfo.environment["TG_OFFLINE_SEED_MESSAGES"] == "1" {
             populateMessageGroup(transaction: transaction, timestamp: now)
         }
+        if ProcessInfo.processInfo.environment["TG_OFFLINE_SEED_SUGGESTED"] == "1" {
+            populateSuggestedPosts(transaction: transaction, timestamp: now)
+        }
         if ProcessInfo.processInfo.environment["TG_OFFLINE_SEED_STORIES"] == "1" {
             populateStoryChats(transaction: transaction, timestamp: now)
         }
@@ -343,6 +346,34 @@ public enum OfflineAccountSeed {
         }
         let _ = transaction.addMessages(messages, location: .UpperHistoryBlock)
         transaction.closeHistoryRange(peerId: channelId, threadId: nil, namespace: Namespaces.Message.Cloud, space: .everywhere, range: 1 ... Int32.max)
+    }
+
+    private static func populateSuggestedPosts(transaction: EngineTestTransaction, timestamp: Int32) {
+        func id(_ value: Int64) -> EnginePeer.Id { EnginePeer.Id(namespace: Namespaces.Peer.CloudChannel, id: ._internalFromInt64Value(value)) }
+        func channel(_ value: Int64, _ title: String, linked: Int64, direct: Bool, own: Bool) -> TelegramChannel {
+            TelegramChannel(id: id(value), accessHash: .personal(value), title: title, username: nil, photo: [], creationDate: timestamp - 7200, version: 0,
+                            participationStatus: .member, info: direct ? .group(TelegramChannelGroupInfo(flags: [])) : .broadcast(TelegramChannelBroadcastInfo(flags: [.hasMonoforum])),
+                            flags: (direct ? TelegramChannelFlags.isMonoforum : []).union(own ? .isCreator : []), restrictionInfo: nil, adminRights: nil, bannedRights: nil, defaultBannedRights: nil,
+                            usernames: [], storiesHidden: nil, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, emojiStatus: nil,
+                            approximateBoostLevel: nil, subscriptionUntilDate: nil, verificationIconFileId: nil, sendPaidMessageStars: nil, linkedMonoforumId: id(linked))
+        }
+        let peers = [channel(7_770_301, "City News", linked: 7_770_302, direct: false, own: false), channel(7_770_302, "City News", linked: 7_770_301, direct: true, own: false),
+                     channel(7_770_303, "My Channel", linked: 7_770_304, direct: false, own: true), channel(7_770_304, "My Channel", linked: 7_770_303, direct: true, own: true)]
+        transaction.updatePeersInternal(peers, update: { _, updated in updated })
+        for (chat, author, posts) in [(id(7_770_302), id(7_770_301), [("We can publish your post for this price", Int64(500)), ("Or on the front page for this price", 50_000)]),
+                                      (id(7_770_304), friendId, [("Please publish my announcement", 500)])] {
+            let thread = author == friendId ? friendId : selfId
+            let messages = posts.enumerated().map { index, post in
+                EngineTestStoreMessage(id: EngineMessage.Id(peerId: chat, namespace: Namespaces.Message.Cloud, id: Int32(index + 1)), customStableId: nil, globallyUniqueId: nil, groupingKey: nil,
+                                       threadId: thread.toInt64(), timestamp: timestamp - 300 + Int32(index) * 60, flags: [.Incoming], tags: [], globalTags: [], localTags: [], forwardInfo: nil,
+                                       authorId: author, text: post.0, attributes: [SuggestedPostMessageAttribute(amount: CurrencyAmount(amount: StarsAmount(value: post.1, nanos: 0), currency: .stars),
+                                                                                                                  timestamp: timestamp + 86_400, state: nil)], media: [])
+            }
+            let _ = transaction.addMessages(messages, location: .UpperHistoryBlock)
+            transaction.closeHistoryRange(peerId: chat, threadId: nil, namespace: Namespaces.Message.Cloud, space: .everywhere, range: 1 ... Int32.max)
+            transaction.closeHistoryRange(peerId: chat, threadId: thread.toInt64(), namespace: Namespaces.Message.Cloud, space: .everywhere, range: 1 ... Int32.max)
+            transaction.updatePeerChatListInclusion(chat, inclusion: .ifHasMessagesOrOneOf(groupId: .root, pinningIndex: nil, minTimestamp: nil))
+        }
     }
 
     static func sampleStory(peerId: EnginePeer.Id, id: Int32, media: EngineRawMedia, text: String, timestamp: Int32, expiration: Int32, isPinned: Bool = false, isPublic: Bool = false, isMy: Bool = false) -> Stories.StoredItem {
