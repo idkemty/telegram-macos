@@ -1,0 +1,185 @@
+{
+ "video-adjust-note": {
+  "bug": 198,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "media.video_tools",
+   "--wait",
+   "12",
+   "--mouse-down",
+   "360,330",
+   "--wait",
+   "1",
+   "--mouse-drag",
+   "300,330",
+   "--wait",
+   "1"
+  ],
+  "words": [],
+  "ids": [
+   "hud"
+  ],
+  "see": "Правка видео, ползунок Contrast тянут влево и держат: надпись поверх видео была «Contrast  -50», а в строке «-0.50»; теперь надпись как в строке. 360,330 и 300,330 прикинуты: взять с первой картинки середину ползунка Contrast, кнопку не отпускать до снимка",
+  "supply": {
+   "packages/ImageCanvasUI/Sources/ImageCanvasUI/Loom/media.video_tools.loom": {
+    "without_host": true
+   }
+  }
+ },
+ "incoming-call-decline": {
+  "bug": 197,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "call.peer",
+   "--wait",
+   "12"
+  ],
+  "size": "720x560",
+  "words": [
+   "Decline",
+   "Accept",
+   "End"
+  ],
+  "ids": [
+   "action_end",
+   "action_accept"
+  ],
+  "see": "Входящий звонок: красная кнопка называлась End, теперь Decline, рядом Accept. Подставлено состояние звонка, настоящего звонка нет",
+  "supply": {
+   "packages/PrivateCallScreen/Sources/Loom/call.peer.loom": {
+    "without_host": true,
+    "data": {
+     "width": 720,
+     "height": 560,
+     "backingScale": 1,
+     "peer": {
+      "isUser": true,
+      "firstName": "Sample Contact"
+     },
+     "callStatus": {
+      "phase": "ringing",
+      "canBeRemoved": false
+     },
+     "remoteBatteryLow": false,
+     "participants": [],
+     "videos": [],
+     "callStateKnown": true,
+     "videoAvailable": false,
+     "videoActive": false,
+     "videoOff": true,
+     "cameraPermitted": true,
+     "outgoingVideoPaused": false,
+     "isScreenCapture": false,
+     "isMuted": false,
+     "remoteMuted": false,
+     "isConference": false,
+     "supportsConferenceCalls": true,
+     "mouseInside": true,
+     "secretKey": "",
+     "metal": false,
+     "avatar": "",
+     "animated": false
+    }
+   }
+  }
+ },
+ "active-call-end": {
+  "bug": 197,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "call.peer",
+   "--wait",
+   "12"
+  ],
+  "size": "720x560",
+  "words": [
+   "Decline",
+   "End"
+  ],
+  "ids": [
+   "action_end",
+   "action_accept"
+  ],
+  "see": "Тот же экран, разговор уже идёт: кнопка End до и после, Decline нет",
+  "supply": {
+   "packages/PrivateCallScreen/Sources/Loom/call.peer.loom": {
+    "without_host": true,
+    "data": {
+     "width": 720,
+     "height": 560,
+     "backingScale": 1,
+     "peer": {
+      "isUser": true,
+      "firstName": "Sample Contact"
+     },
+     "callStatus": {
+      "phase": "active",
+      "startedAt": 100,
+      "observedAt": 110,
+      "reception": 4,
+      "canBeRemoved": false
+     },
+     "remoteBatteryLow": false,
+     "participants": [],
+     "videos": [],
+     "callStateKnown": true,
+     "videoAvailable": false,
+     "videoActive": false,
+     "videoOff": true,
+     "cameraPermitted": true,
+     "outgoingVideoPaused": false,
+     "isScreenCapture": false,
+     "isMuted": false,
+     "remoteMuted": false,
+     "isConference": false,
+     "supportsConferenceCalls": true,
+     "mouseInside": true,
+     "secretKey": "",
+     "metal": false,
+     "avatar": "",
+     "animated": false
+    }
+   }
+  }
+ },
+ "topic-open-without-draft": {
+  "bug": 195,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "8597710712",
+   "--wait",
+   "12",
+   "--click",
+   "350,186",
+   "--wait",
+   "3",
+   "--click",
+   "700,768",
+   "--wait",
+   "1",
+   "--type",
+   "See you there",
+   "--wait",
+   "2",
+   "--click",
+   "350,256",
+   "--wait",
+   "3",
+   "--click",
+   "350,186",
+   "--wait",
+   "3"
+  ],
+  "words": [
+   "Draft"
+  ],
+  "ids": [],
+  "see": "Check Forum: в теме Questions набран черновик, затем открыта General и снова Questions. Открытая тема Questions в столбце показывала «Draft: See you there», теперь её последнее сообщение «An answer in a topic». Снять ещё и картинку, пока открыта General: там черновик должен остаться. 350,186 (Questions) и 700,768 (поле) прикинуты"
+ }
+}
