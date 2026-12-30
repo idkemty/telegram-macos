@@ -1,0 +1,316 @@
+{
+ "menu-delete-several-authors": {
+  "bug": 93,
+  "build": "next6",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "8597710712",
+   "--wait",
+   "6",
+   "--tap",
+   "cluster|menu",
+   "--wait",
+   "1",
+   "--type",
+   "Edit",
+   "--key",
+   "return",
+   "--wait",
+   "2",
+   "--click",
+   "430,714",
+   "--wait",
+   "1",
+   "--click",
+   "430,655",
+   "--wait",
+   "1",
+   "--click",
+   "332,768",
+   "--wait",
+   "3",
+   "--tap",
+   "expand.history",
+   "--wait",
+   "2",
+   "--tap",
+   "history.7776001",
+   "--wait",
+   "2",
+   "--tap",
+   "delete",
+   "--wait",
+   "2"
+  ],
+  "words": [
+   "Delete Messages"
+  ],
+  "ids": [
+   "delete",
+   "history.7776001"
+  ],
+  "see": "Check Forum, выбраны сообщения Anna и Boris, удалить, отмечено «удалить всё» только у Anna, галочка «Delete Messages» снята: теперь она гаснет, раньше оставалась, хотя сообщение Boris не удалялось. Координаты прикинуты: 430,714 и 430,655 два нижних сообщения, 332,768 корзина",
+  "before": false
+ },
+ "menu-pinned-unpin": {
+  "bug": 183,
+  "build": "next8",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302737596",
+   "--wait",
+   "6",
+   "--menu",
+   "600,84",
+   "--wait",
+   "1"
+  ],
+  "words": [
+   "Hide pinned message",
+   "Unpin"
+  ],
+  "ids": [],
+  "see": "Message Lab (я создатель), правый щелчок по полосе закреплённого: раньше «Hide pinned message», теперь «Unpin». 600,84 (полоса под шапкой) прикинуто",
+  "env": {
+   "TG_CHECK_6": ""
+  },
+  "size": "960x800"
+ },
+ "menu-pinned-show-message": {
+  "bug": 194,
+  "build": "next8",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302737596",
+   "--wait",
+   "6",
+   "--click",
+   "926,84",
+   "--wait",
+   "3",
+   "--menu",
+   "430,714",
+   "--wait",
+   "1"
+  ],
+  "words": [
+   "SHOW MESSAGE",
+   "Show Message"
+  ],
+  "ids": [],
+  "see": "Message Lab, список закреплённых, правый щелчок по сообщению: раньше «SHOW MESSAGE» без значка, теперь «Show Message» со значком. Координаты прикинуты: 926,84 значок списка справа в полосе закреплённого, 430,714 нижнее сообщение",
+  "env": {
+   "TG_CHECK_6": ""
+  },
+  "size": "960x800"
+ },
+ "menu-list-clear-history-icon": {
+  "bug": 194,
+  "build": "next8",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--menu",
+   "200,265",
+   "--wait",
+   "1"
+  ],
+  "words": [
+   "Clear History",
+   "Delete and Leave"
+  ],
+  "ids": [],
+  "see": "Список чатов, правый щелчок по Lab Group: раньше у «Clear History» и «Delete and Leave» одна и та же корзина, теперь у «Clear History» свой значок. 200,265 (третья строка списка) взято со снимка полного приложения",
+  "env": {
+   "TG_CHECK_6": ""
+  }
+ },
+ "share-chosen-deselect": {
+  "bug": 141,
+  "build": "next6",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--click",
+   "650,768",
+   "--wait",
+   "1",
+   "--type",
+   "tg://msg_url?url=https://example.com",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2",
+   "--click",
+   "800,722",
+   "--wait",
+   "3",
+   "--tap",
+   "peer:7770001",
+   "--wait",
+   "1",
+   "--menu",
+   "480,174",
+   "--wait",
+   "1"
+  ],
+  "words": [
+   "Deselect"
+  ],
+  "ids": [
+   "peer:7770001"
+  ],
+  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url, отправленной в чат Alice; 800,722 (ссылка внизу чата) прикинуто. Избранное отмечено, правый щелчок по нему: раньше «Select», теперь «Deselect». 480,174 (первая строка) посчитано по коду для окна 1000x800",
+  "env": {
+   "TG_CHECK_6": ""
+  }
+ },
+ "share-saved-reminder": {
+  "bug": 142,
+  "build": "next6",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--click",
+   "650,768",
+   "--wait",
+   "1",
+   "--type",
+   "tg://msg_url?url=https://example.com",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2",
+   "--click",
+   "800,722",
+   "--wait",
+   "3",
+   "--tap",
+   "peer:7770001",
+   "--wait",
+   "1",
+   "--menu",
+   "648,675",
+   "--wait",
+   "1"
+  ],
+  "words": [
+   "Set a Reminder",
+   "Send Without Sound",
+   "Schedule Message"
+  ],
+  "ids": [
+   "sendButton"
+  ],
+  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url, отправленной в чат Alice; 800,722 (ссылка внизу чата) прикинуто. Получатель только «Избранное», правый щелчок по кнопке отправки: раньше «Send Without Sound» и «Schedule Message», теперь одно «Set a Reminder». 648,675 (кнопка отправки) посчитано по коду",
+  "env": {
+   "TG_CHECK_6": ""
+  }
+ },
+ "share-number-picks": {
+  "bug": 192,
+  "build": "next8",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--click",
+   "650,768",
+   "--wait",
+   "1",
+   "--type",
+   "tg://msg_url?url=https://example.com",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2",
+   "--click",
+   "800,722",
+   "--wait",
+   "3",
+   "--key",
+   "cmd+2",
+   "--wait",
+   "1",
+   "--key",
+   "cmd+3",
+   "--wait",
+   "1"
+  ],
+  "words": [],
+  "ids": [
+   "sendButton"
+  ],
+  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url, отправленной в чат Alice; 800,722 (ссылка внизу чата) прикинуто. Нажаты ⌘2 и ⌘3 (на Windows Ctrl): раньше ничего не происходило, теперь отмечены второй и третий чат",
+  "env": {
+   "TG_CHECK_6": ""
+  }
+ },
+ "share-number-saved": {
+  "bug": 192,
+  "build": "next8",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--click",
+   "650,768",
+   "--wait",
+   "1",
+   "--type",
+   "tg://msg_url?url=https://example.com",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2",
+   "--click",
+   "800,722",
+   "--wait",
+   "3",
+   "--key",
+   "cmd+0",
+   "--wait",
+   "3"
+  ],
+  "words": [],
+  "ids": [
+   "sendButton"
+  ],
+  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url, отправленной в чат Alice; 800,722 (ссылка внизу чата) прикинуто. Нажато ⌘0 (на Windows Ctrl): раньше окно оставалось открытым, теперь ссылка отправлена в «Избранное» и окно закрыто",
+  "env": {
+   "TG_CHECK_6": ""
+  }
+ }
+}
