@@ -1,7 +1,7 @@
 {
-  "app": "8a648fee345fc0d262e7e410f7ca54b5b28d6561",
+  "app": "316f40d47483cc29d3169a36ea95a90495ed252c",
+  "after_app": "1e33adf7a720e70f4d2ea853789d65d31410117d",
   "systems": [
-    "windows-2022",
     "ubuntu-24.04"
   ]
 }
