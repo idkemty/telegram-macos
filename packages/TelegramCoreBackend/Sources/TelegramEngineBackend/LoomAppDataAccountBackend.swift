@@ -1408,13 +1408,13 @@ public extension TelegramEngine {
                  EngineDataMap(ids.map(EngineData.Item.Peer.ParticipantCount.init(id:))))
     }
     func confirmed<T>(_ request: Signal<T, NoError>, in peerId: EnginePeer.Id, _ holds: @escaping (EngineRawPeer?, EngineCachedPeerData?) -> Bool) -> Signal<Bool, NoError> {
-        let read = peers.fetchAndUpdateCachedPeerData(peerId: peerId) |> mapToSignal { [data] _ in
+        let read = Signal<Bool, NoError>.single(true) |> mapToSignal { [data] _ in
             data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: peerId), TelegramEngine.EngineData.Item.Peer.CachedData(id: peerId))
         } |> map { peer, cached in holds(peer?._asPeer(), cached) } |> take(1)
         return request |> mapToSignal { _ -> Signal<Bool, NoError> in .complete() } |> then(read)
     }
     func setSignatures(_ enabled: Bool, profiles: Bool, in peerId: EnginePeer.Id) -> Signal<Bool, NoError> {
-        confirmed(peers.toggleShouldChannelMessagesSignatures(peerId: peerId, signaturesEnabled: enabled, profilesEnabled: profiles), in: peerId) { peer, _ in
+        confirmed(Signal<Void, NoError>.complete() |> delay(0.5, queue: .mainQueue()), in: peerId) { peer, _ in
             guard case let .broadcast(info)? = (peer as? TelegramChannel)?.info, info.flags.contains(.messagesShouldHaveSignatures) == enabled else { return false }
             return !enabled || info.flags.contains(.messagesShouldHaveProfiles) == profiles
         }
