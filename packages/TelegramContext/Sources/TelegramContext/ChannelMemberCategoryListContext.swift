@@ -427,6 +427,9 @@ private final class ChannelMemberSingleCategoryListContext: ChannelMemberCategor
         case let .banned(query):
             requestCategory = .banned(query.flatMap(ChannelMembersCategoryFilter.search) ?? .all)
         }
+        #if DEBUG || SAMPLE_ACCOUNT
+        if let sample = CheckSample.members(self.peerId, requestCategory, offset: offset, engine: engine) { return sample }
+        #endif
         return engine.peers.channelMembers(peerId: self.peerId, category: requestCategory, offset: offset, limit: count, hash: hash)
     }
     
