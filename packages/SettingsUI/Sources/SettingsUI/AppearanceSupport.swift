@@ -151,7 +151,11 @@ public final class AppearanceThemeDraft: LoomBoundLibrary, LoomPageBackend {
     private let environment: LoomUIEnvironment?, preview: (any ChatPagePreview)?
 
     public init?(_ arguments: LoomScreenArguments) {
-        guard let context = arguments.context, let cloud: TelegramTheme = arguments.native("theme") else { return nil }
+        var given: TelegramTheme? = arguments.native("theme")
+        #if DEBUG || SAMPLE_ACCOUNT
+        if given == nil, arguments.id == "settings.themepreview" { given = CheckSample.darkTheme }
+        #endif
+        guard let context = arguments.context, let cloud = given else { return nil }
         self.context = context
         self.cloud = cloud
         self.original = arguments.native("initial")
