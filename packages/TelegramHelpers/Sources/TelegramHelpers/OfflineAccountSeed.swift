@@ -257,6 +257,12 @@ public enum OfflineAccountSeed {
         transaction.replaceItemCollectionItems(collectionId: stickers, items: files.enumerated().map { StickerPackItem(index: EngineItemCollectionItemIndex(index: Int32($0.offset), id: $0.element.fileId.id), file: $0.element, indexKeys: [EngineMemoryBuffer(data: Data(faces[$0.offset].utf8))]) })
         transaction.replaceItemCollectionInfos(namespace: Namespaces.ItemCollection.CloudEmojiPacks, itemCollectionInfos: [(emoji, StickerPackCollectionInfo(id: emoji, flags: [.isEmoji], accessHash: 1, title: "Lab Emoji", shortName: "labemoji", thumbnail: nil, thumbnailFileId: emojis[0].fileId.id, immediateThumbnailData: nil, hash: 1, count: Int32(emojis.count)))])
         transaction.replaceItemCollectionItems(collectionId: emoji, items: emojis.enumerated().map { StickerPackItem(index: EngineItemCollectionItemIndex(index: Int32($0.offset), id: $0.element.fileId.id), file: $0.element, indexKeys: [EngineMemoryBuffer(data: Data(faces[$0.offset].utf8))]) })
+        transaction.replaceOrderedItemListItems(collectionId: Namespaces.OrderedItemList.CloudFeaturedStickerPacks, items: (1 ... 30).compactMap { number -> EngineOrderedItemListEntry? in
+            let id = EngineItemCollectionId(namespace: Namespaces.ItemCollection.CloudStickerPacks, id: 8_900_000 + Int64(number))
+            let info = StickerPackCollectionInfo(id: id, flags: [], accessHash: 1, title: "Trending \(number)", shortName: "trending\(number)", thumbnail: nil, thumbnailFileId: nil, immediateThumbnailData: nil, hash: 1, count: 5)
+            let item = FeaturedStickerPackItem(info: StickerPackCollectionInfo.Accessor(info), topItems: [], unread: true)
+            return EngineCodableEntry(item).map { EngineOrderedItemListEntry(id: FeaturedStickerPackItemId(id.id).rawValue, contents: $0) }
+        })
         func recent(_ file: TelegramMediaFile) -> EngineOrderedItemListEntry? { EngineCodableEntry(RecentMediaItem(file)).map { EngineOrderedItemListEntry(id: RecentMediaItemId(file.fileId).rawValue, contents: $0) } }
         transaction.replaceOrderedItemListItems(collectionId: Namespaces.OrderedItemList.CloudRecentStickers, items: files.prefix(3).reversed().compactMap(recent))
         transaction.replaceOrderedItemListItems(collectionId: Namespaces.OrderedItemList.CloudSavedStickers, items: files.prefix(2).enumerated().compactMap { index, file in
