@@ -5,6 +5,7 @@ import TelegramCore
 extension ChatHistoryMediaModeTests {
     func testASuggestedPostIsAnsweredOnceAndLosesItsButtons() throws {
         try cardContext { context, author, interaction in
+            context.playbackWindow = UITestBootstrap.window()
             func id(_ value: Int64) -> EnginePeer.Id { .init(namespace: Namespaces.Peer.CloudChannel, id: ._internalFromInt64Value(value)) }
             let channel = makeChatTestChannel(id: id(71), title: "News", info: .broadcast(.init(flags: [])), flags: [.isCreator])
             let direct = makeChatTestChannel(id: id(72), title: "News", info: .group(.init(flags: [])), flags: [.isMonoforum], linkedMonoforumId: channel.id)
