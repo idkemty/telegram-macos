@@ -1,4 +1,4 @@
-"""python run.py --before <Telegram.exe> --next6 <Telegram.exe> --next8 <Telegram.exe> [--jobs 3] [name ...]
+"""python run.py --before <Telegram.exe> --next6 <Telegram.exe> --next8 <Telegram.exe> [--sample <folder>] [--jobs 4] [name ...]
 
 Runs the scenes of scenes/*.json without a window, before and after the fixes, and keeps a picture, the tree and the messages of each run.
 scene: {"bug": 1, "build": "next6" | "next8", "steps": [...], "env": {}, "size": "1000x800", "words": [...], "ids": [...], "see": "...",
@@ -20,7 +20,8 @@ HERE = Path(__file__).resolve().parent
 ask = argparse.ArgumentParser()
 for name in ("before", "next6", "next8"):
     ask.add_argument("--" + name, type=Path)
-ask.add_argument("--jobs", type=int, default=3)
+ask.add_argument("--sample", type=Path, help="photos and files for the sample chats")
+ask.add_argument("--jobs", type=int, default=4)
 ask.add_argument("--out", type=Path, default=HERE / "shots")
 ask.add_argument("--check", action="store_true", help="only read the scenes")
 ask.add_argument("names", nargs="*")
@@ -59,9 +60,13 @@ def run(job):
     scene = chosen[name]
     program = asked.before if side == "before" else getattr(asked, scene["build"])
     home = Path(tempfile.mkdtemp(prefix="scene-"))
-    (home / "sample").mkdir()
+    if asked.sample:
+        shutil.copytree(asked.sample, home / "sample")
+    else:
+        (home / "sample").mkdir()
+    (home / "local").mkdir()
     file = asked.out / f"{name}-{side}"
-    environment = dict(os.environ, TG_LOOM_SOURCE_ROOT="", TG_CHECK_6="1", TG_OFFLINE_SEED_MESSAGES="1") | scene.get("env", {})
+    environment = dict(os.environ, TG_LOOM_SOURCE_ROOT="", TG_CHECK_6="1", TG_OFFLINE_SEED_MESSAGES="1", LOCALAPPDATA=str(home / "local")) | scene.get("env", {})
     command = [program, "--root", home / "root", "--sample", home / "sample", "--day", "--size", scene.get("size", "1000x800"),
                *scene["steps"], "--wait", "1", "--wait", "1", "--shot", f"{file}.png", "--tree", f"{file}.json"]
     began = time.time()
