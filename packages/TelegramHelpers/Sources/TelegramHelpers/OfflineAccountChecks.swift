@@ -153,6 +153,7 @@ extension OfflineAccountSeed {
             if case let .dictionary(stored)? = config.data { values = stored }
             values["autoarchive_setting_available"] = .bool(false)
             values["hidden_members_group_size_min"] = .number(100)
+            values["premium_purchase_blocked"] = .bool(false)
             config.data = .dictionary(values)
             return EnginePreferencesEntry(config)
         }
