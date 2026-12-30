@@ -272,5 +272,49 @@
   "words": [],
   "ids": [],
   "see": "Загрузки, щелчок по имени скачанного файла: раньше ничего, теперь страница просит открыть файл. Самих файлов нет, поэтому смотреть журнал (--verbose): событие open с id файла только после. 300,95 прикинуто"
+ },
+ "trending-number": {
+  "bug": 203,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "stickers.installed",
+   "--wait",
+   "12"
+  ],
+  "words": [
+   "Trending Stickers",
+   "30"
+  ],
+  "ids": [
+   "trending"
+  ],
+  "see": "Settings, Stickers and Emoji до просмотра: у «Trending Stickers» 30 в обеих сборках"
+ },
+ "trending-number-after-look": {
+  "bug": 203,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "stickers.installed",
+   "--wait",
+   "12",
+   "--tap",
+   "trending",
+   "--wait",
+   "5",
+   "--key",
+   "escape",
+   "--wait",
+   "3"
+  ],
+  "words": [
+   "Trending Stickers",
+   "30"
+  ],
+  "ids": [
+   "trending"
+  ],
+  "see": "Наборы открыты на пять секунд, потом назад: до остаётся 30, после меньше на число строк, что были на экране. Если Escape не возвращает назад, взять кнопку назад"
  }
 }
