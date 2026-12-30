@@ -12,12 +12,28 @@ public final class AppLanguage {
     public init(in folder: URL, changed: @escaping () -> Void = {}) {
         self.folder = folder
         self.changed = changed
+        #if DEBUG || SAMPLE_ACCOUNT
+        if let sample = Self.sample { return applyUILocalization(sample) }
+        #endif
         guard let strings = ColdStartStrings.load(from: folder) else { return }
         applyUILocalization(strings.localizationSettings)
         showsColdStartStrings = true
     }
 
+    #if DEBUG || SAMPLE_ACCOUNT
+    private static let sample: LocalizationSettings? = {
+        guard let path = ProcessInfo.processInfo.environment["TG_SAMPLE_LANGUAGE"], let data = FileManager.default.contents(atPath: path),
+              let strings = try? JSONDecoder().decode([String: String].self, from: data) else { return nil }
+        let code = URL(fileURLWithPath: path).deletingPathExtension().lastPathComponent
+        let localization = TelegramCore.Localization(version: 0, entries: strings.map { .string(key: $0.key, value: $0.value) })
+        return LocalizationSettings(primaryComponent: LocalizationComponent(languageCode: code, localizedName: code, localization: localization, customPluralizationCode: nil), secondaryComponent: nil)
+    }()
+    #endif
+
     public func apply(_ prepared: PreparedUILocalization?) {
+        #if DEBUG || SAMPLE_ACCOUNT
+        if Self.sample != nil { return }
+        #endif
         if let prepared {
             prepared.apply()
             changed()
