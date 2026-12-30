@@ -1,0 +1,370 @@
+{
+ "caption-code-refused-story": {
+  "bug": 106,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "stickers.installed",
+   "--wait",
+   "12",
+   "--tap",
+   "archived",
+   "--wait",
+   "3",
+   "--tap",
+   "captionCode.0"
+  ],
+  "words": [
+   "Copied to Clipboard",
+   "You can't share this story"
+  ],
+  "ids": [],
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/stickers.installed.loom": {
+    "replace": {
+     "ui.open(\"stickers.archived\")": "ui.open(\"stories.viewer.chrome\", [\"height\": 600, \"width\": 360, \"protected\": true, \"cap\": [\"on\": true, \"revealed\": true, \"animated\": false, \"overflows\": false, \"serial\": 1, \"appear\": false, \"textW\": 336, \"textH\": 40, \"text\": [[\"text\": \"let a = 1\", \"color\": \"#3390ec\"]], \"spoken\": \"let a = 1\", \"headers\": [[\"index\": 0, \"x\": 0, \"y\": 0, \"w\": 336, \"h\": 20]], \"more\": nil, \"endsLeft\": false, \"h\": 60, \"repost\": [\"on\": false]]])"
+    }
+   }
+  },
+  "see": "Подпись истории, которой нельзя делиться, нажат заголовок блока кода: раньше плашка «Copied to Clipboard», хотя ничего не скопировано, теперь «You can't share this story». Открыта сама страница подписи, в неё подставлены подпись и запрет; буфер обмена не трогается: страница без окна истории никому ничего не отдаёт"
+ },
+ "caption-code-refused-photo": {
+  "bug": 106,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "stickers.installed",
+   "--wait",
+   "12",
+   "--tap",
+   "archived",
+   "--wait",
+   "3",
+   "--tap",
+   "captionSection.0.code.0"
+  ],
+  "words": [
+   "Copied to Clipboard"
+  ],
+  "ids": [],
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/stickers.installed.loom": {
+    "replace": {
+     "ui.open(\"stickers.archived\")": "ui.open(\"gallery.caption\", [\"shown\": 1, \"protected\": true, \"caption\": [\"sections\": [[\"key\": \"s0\", \"id\": \"captionSection.0\", \"index\": 0, \"textId\": \"caption.0\", \"text\": [[\"text\": \"let a = 1\", \"color\": \"#ffffff\"]], \"spoken\": \"let a = 1\", \"width\": 240, \"height\": 70, \"textWidth\": 240, \"textHeight\": 70, \"quote\": true, \"collapsed\": false, \"fadeLineBottom\": 70, \"headers\": [[\"index\": 0, \"x\": 0, \"y\": 3, \"width\": 240, \"height\": 22]], \"disclosureBlocks\": []]], \"photo\": [], \"photoWidth\": 0, \"photoHeight\": 0, \"spoken\": \"\"]])"
+    }
+   }
+  },
+  "see": "Подпись фото в чате с запретом копирования, нажат заголовок блока кода: раньше плашка «Copied to Clipboard», теперь её нет. Сами слова отказа говорит окно просмотра (Swift), на отдельной странице их не будет. Подставлены подпись и запрет, буфер обмена не трогается"
+ },
+ "player-bar-spoken-modes": {
+  "bug": 112,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "audio.playerbar",
+   "--wait",
+   "12"
+  ],
+  "words": [
+   "Repeat = All",
+   "Playback Order = Shuffle",
+   "Repeat = -",
+   "Playback Order = -"
+  ],
+  "ids": [],
+  "supply": {
+   "packages/FeatureScreensUI/Sources/FeatureScreensUI/Loom/audio.playerbar.loom": {
+    "compact": true,
+    "player": {
+     "track": {
+      "title": "Lab Tune",
+      "artist": "Lab Band",
+      "canOpen": true,
+      "previous": true,
+      "next": true,
+      "canRepeat": true,
+      "hasList": true,
+      "canPause": true,
+      "repeat": "circle",
+      "order": "random",
+      "volume": 1,
+      "rate": 1,
+      "duration": 65,
+      "music": true
+     },
+     "timeline": {
+      "duration": 65,
+      "progress": 0.3,
+      "played": 20
+     },
+     "animated": false
+    },
+    "bar": {
+     "title": "Lab Tune",
+     "artist": "Lab Band",
+     "canOpen": true,
+     "previous": true,
+     "next": true,
+     "canRepeat": true,
+     "hasList": true,
+     "canPause": true,
+     "repeat": "circle",
+     "order": "random",
+     "volume": 1,
+     "rate": 1,
+     "duration": 65,
+     "music": true
+    },
+    "facts": null,
+    "host": null,
+    "width": 624,
+    "geometry": {
+     "width": 624,
+     "height": 36,
+     "lineY": 30,
+     "lineHeight": 6,
+     "thickness": 2,
+     "expansion": 0
+    },
+    "replace": {
+     ".accessibility(l10n(\"VoiceOver.Common.PlaybackOrder\"), role: \"button\"": ".accessibility(l10n(\"VoiceOver.Common.PlaybackOrder\"), role: \"button\").margin(leading: orderX).id(\"order-button\")\n            SpokenOrder(name: l10n(\"VoiceOver.Common.PlaybackOrder\")",
+     "component CompactTransport(bar, view, w) {": "component SpokenOrder(name, role = \"button\", value = \"\") {\n    Label(text: name + \" = \" + (value == \"\" ? \"-\" : value)).frame(width: 260).offset(y: 80)\n}\n\ncomponent CompactTransport(bar, view, w) {",
+     "    PlayerBar(bar: playerBar(bar), geometry: geometry, artistFade: artistFade)": "    PlayerBar(bar: playerBar(bar), geometry: geometry, artistFade: artistFade)\n    for control in filter(playerBar(bar).controls, c => c.id == \"mode\") key control.id {\n        Label(text: l10n(\"DateSelector.Schedule.Repeat\") + \" = \" + (control.value == \"\" ? \"-\" : control.value)).margin(leading: 20, top: 130).id(\"spoken-repeat\")\n    }"
+    }
+   }
+  },
+  "see": "Узкая полоса плеера, повтор всего и порядок «вперемешку»: под полосой выведено то, что получает диктор. Раньше «Repeat = -» и «Playback Order = -», теперь «Repeat = All» и «Playback Order = Shuffle». Подставлены песня и вывод этих двух значений: сами они лежат в value, которого в дереве нет"
+ },
+ "supplied-quick-reaction-page": {
+  "bug": 139,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "premium.status",
+   "--wait",
+   "12",
+   "--tap",
+   "emoji.pack.8800002.8_8820001",
+   "--wait",
+   "1",
+   "--type",
+   "Set As Quick",
+   "--wait",
+   "1",
+   "--key",
+   "return"
+  ],
+  "env": {
+   "TG_CHECK_6": "free"
+  },
+  "words": [
+   "Chosen as by a click"
+  ],
+  "ids": [],
+  "supply": {
+   "packages/EntertainmentUI/Sources/EntertainmentUI/Loom/premium.status.loom": {
+    "mode": "reaction",
+    "catalog": {
+     "ready": true,
+     "premium": false,
+     "selectedId": null,
+     "clear": null,
+     "topReactions": [],
+     "recentReactions": [],
+     "reactions": null,
+     "collectibles": [],
+     "packs": [],
+     "categories": [],
+     "statusSearch": [],
+     "focusFilter": false
+    },
+    "sections": [
+     {
+      "id": "pack.8800002",
+      "title": "Lab Emoji",
+      "titleKey": null,
+      "expiry": null,
+      "items": [
+       {
+        "id": "8_8820001",
+        "customText": "😀",
+        "stickerText": null,
+        "isCustomEmoji": true,
+        "isAnimatedSticker": false,
+        "isPremium": false,
+        "media": "emoji:8820001"
+       }
+      ],
+      "pack": true,
+      "installed": true,
+      "hasPremium": false,
+      "gap": false
+     }
+    ],
+    "replace": {
+     ".onTap { emit(\"choose\", item, tile, nil) }": ".onTap { emit(\"showMenu\", item, tile) }",
+     "import emojiStatus\n": "",
+     "emojiStatus.chooseMedia(\"chosen\", item.id, timeout, tile)": "ui.toast(\"Chosen as by a click: \" + item.id)",
+     "emojiStatus.copyEmoji(menuItem.id, itemRules.copyText(menuItem), menuItem.stickerText == nil)": "ui.beep()"
+    }
+   }
+  },
+  "see": "Запасной вид той же правки: страница выбора реакции открыта сама по себе, без Premium, «Set As Quick» у своего эмодзи. Раньше ничего не сказано (реакция сохранена молча), теперь выбор идёт тем же путём, что нажатие: плашка «Chosen as by a click». Плашка подставлена вместо ответа окна, которому страница принадлежит; подставлены и список эмодзи"
+ },
+ "supplied-quick-reaction-menu": {
+  "bug": 139,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "premium.status",
+   "--wait",
+   "12",
+   "--tap",
+   "emoji.pack.8800002.8_8820001",
+   "--wait",
+   "1"
+  ],
+  "env": {
+   "TG_CHECK_6": "free"
+  },
+  "words": [
+   "Set As Quick"
+  ],
+  "ids": [],
+  "supply": {
+   "packages/EntertainmentUI/Sources/EntertainmentUI/Loom/premium.status.loom": {
+    "mode": "reaction",
+    "catalog": {
+     "ready": true,
+     "premium": false,
+     "selectedId": null,
+     "clear": null,
+     "topReactions": [],
+     "recentReactions": [],
+     "reactions": null,
+     "collectibles": [],
+     "packs": [],
+     "categories": [],
+     "statusSearch": [],
+     "focusFilter": false
+    },
+    "sections": [
+     {
+      "id": "pack.8800002",
+      "title": "Lab Emoji",
+      "titleKey": null,
+      "expiry": null,
+      "items": [
+       {
+        "id": "8_8820001",
+        "customText": "😀",
+        "stickerText": null,
+        "isCustomEmoji": true,
+        "isAnimatedSticker": false,
+        "isPremium": false,
+        "media": "emoji:8820001"
+       }
+      ],
+      "pack": true,
+      "installed": true,
+      "hasPremium": false,
+      "gap": false
+     }
+    ],
+    "replace": {
+     ".onTap { emit(\"choose\", item, tile, nil) }": ".onTap { emit(\"showMenu\", item, tile) }",
+     "import emojiStatus\n": "",
+     "emojiStatus.chooseMedia(\"chosen\", item.id, timeout, tile)": "ui.toast(\"Chosen as by a click: \" + item.id)",
+     "emojiStatus.copyEmoji(menuItem.id, itemRules.copyText(menuItem), menuItem.stickerText == nil)": "ui.beep()"
+    }
+   }
+  },
+  "see": "Меню с «Set As Quick» у своего эмодзи, до выбора; до и после одинаково, снимок показывает только, что меню открылось"
+ },
+ "supplied-bot-sticker-time-text": {
+  "bug": 167,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.history.stamp-tooltip",
+   "--wait",
+   "12"
+  ],
+  "words": [
+   "Weather, Weather, 18:05",
+   "scheduled: Weather, 18:05"
+  ],
+  "ids": [],
+  "supply": {
+   "packages/ChatUI/Sources/ChatUI/Loom/chat.history.stamp-tooltip.loom": {
+    "replace": {
+     "\n\nSpacer()": "\n\nVStack(spacing: 20, alignment: .leading) {\n    Label(text: \"scheduled: \" + stampTime([\"clock\": \"18:05\", \"bot\": \"Weather\", \"sticker\": true, \"scheduled\": true]), role: .title)\n    Label(text: \"weekly: \" + stampTime([\"clock\": \"18:05\", \"period\": 604800, \"bot\": \"Weather\", \"sticker\": true, \"scheduled\": true]), role: .title)\n    Label(text: \"sent: \" + stampTime([\"clock\": \"18:05\", \"bot\": \"Weather\", \"sticker\": true]), role: .title)\n}.padding(40)"
+    }
+   }
+  },
+  "see": "Не окно программы, а только подписи времени, выведенные на пустую страницу: отложенный стикер от бота Weather, он же с повтором раз в неделю, обычный стикер. До «Weather, Weather, 18:05» и «Weather, weekly · Weather, 18:05», после «Weather, 18:05» и «weekly · Weather, 18:05», третий одинаков. Подставлен вывод подписей"
+ },
+ "avatar-letters-preview": {
+  "bug": 196,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "settings.editAccountInfo",
+   "--wait",
+   "12",
+   "--tap",
+   "check.photo",
+   "--wait",
+   "4",
+   "--tap",
+   "item.m",
+   "--wait",
+   "3"
+  ],
+  "words": [],
+  "ids": [
+   "preview",
+   "monogram"
+  ],
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/settings.editAccountInfo.loom": {
+    "replace": {
+     "AccountPhotoEditor(image: avatarLetters(data.avatar, 22), progress: data.uploadProgress, upload: data.uploadImage ?? \"\", label: l10n(\"VoiceOver.Common.ProfilePhoto\"))": "AccountPhotoEditor(image: avatarLetters(data.avatar, 22), progress: data.uploadProgress, upload: data.uploadImage ?? \"\", label: l10n(\"VoiceOver.Common.ProfilePhoto\"))\n                TextButton(title: \"Letters photo\").id(\"check.photo\").onTap { account.pickAvatar(\"customize\", l10n(\"VideoAvatar.ChooseDesc.Profile\")) }"
+    }
+   }
+  },
+  "see": "Своё фото из букв, предпросмотр слева внизу (id preview): раньше буквы на четверть крупнее, чем на готовой картинке, теперь того же размера относительно круга. Сравнить с avatar-letters-finished. Подставлена кнопка, открывающая этот редактор без меню"
+ },
+ "avatar-letters-finished": {
+  "bug": 196,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "settings.editAccountInfo",
+   "--wait",
+   "12",
+   "--tap",
+   "check.photo",
+   "--wait",
+   "4",
+   "--tap",
+   "item.m",
+   "--wait",
+   "3",
+   "--tap",
+   "set",
+   "--wait",
+   "5"
+  ],
+  "words": [],
+  "ids": [],
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/settings.editAccountInfo.loom": {
+    "replace": {
+     "AccountPhotoEditor(image: avatarLetters(data.avatar, 22), progress: data.uploadProgress, upload: data.uploadImage ?? \"\", label: l10n(\"VoiceOver.Common.ProfilePhoto\"))": "AccountPhotoEditor(image: avatarLetters(data.avatar, 22), progress: data.uploadProgress, upload: data.uploadImage ?? \"\", label: l10n(\"VoiceOver.Common.ProfilePhoto\"))\n                TextButton(title: \"Letters photo\").id(\"check.photo\").onTap { account.pickAvatar(\"customize\", l10n(\"VideoAvatar.ChooseDesc.Profile\")) }"
+    }
+   }
+  },
+  "see": "То же, нажато Set: готовая картинка в окне обрезки. Одинакова до и после, это образец для avatar-letters-preview: отношение ширины букв к кругу должно совпасть только после. Дальше не нажимать: фото не ставится"
+ }
+}

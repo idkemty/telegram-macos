@@ -351,7 +351,7 @@
  },
  "reaction-quick-asks-premium": {
   "bug": 139,
-  "build": "next6",
+  "build": "next9",
   "steps": [
    "--open",
    "stickers.installed",
@@ -360,9 +360,9 @@
    "--tap",
    "quickReaction",
    "--wait",
-   "3",
-   "--menu",
-   "690,580",
+   "5",
+   "--tap",
+   "emoji.pack.8800002.8_8820001",
    "--wait",
    "1",
    "--type",
@@ -372,17 +372,24 @@
    "--key",
    "return",
    "--wait",
-   "2"
+   "1"
   ],
+  "env": {
+   "TG_CHECK_6": "free"
+  },
   "words": [
    "Subscribe to Telegram Premium",
    "Set As Quick"
   ],
   "ids": [],
-  "see": "Settings, Stickers, Quick Reaction, без Premium, правый щелчок по своему эмодзи из Lab Emoji, «Set As Quick»: раньше молча сохранялось, теперь окно закрыто и сказано про Premium. 690,580 (первый эмодзи Lab Emoji в открывшемся окне) только прикинуто, поправить по первому снимку",
-  "env": {
-   "TG_CHECK_6": ""
-  }
+  "supply": {
+   "packages/EntertainmentUI/Sources/EntertainmentUI/Loom/premium.status.loom": {
+    "replace": {
+     ".onTap { emit(\"choose\", item, tile, nil) }": ".onTap { emit(\"showMenu\", item, tile) }"
+    }
+   }
+  },
+  "see": "Settings, Stickers, Quick Reaction, без Premium: у своего эмодзи из Lab Emoji открыто меню, выбрано «Set As Quick»: раньше молча сохранялось и окно оставалось открытым, теперь окно закрыто и внизу «Subscribe to Telegram Premium to unlock this reaction». Подставлено одно: меню открывает обычное нажатие вместо правого"
  },
  "reaction-clear-recent-asks": {
   "bug": 170,
@@ -510,17 +517,20 @@
    "--tap",
    "k3.tap.scheduled",
    "--wait",
-   "3",
-   "--hover",
-   "955,490",
-   "--wait",
-   "3"
+   "4"
   ],
   "words": [
    "Weather, Weather",
-   "Weather"
+   "Weather, "
   ],
   "ids": [],
-  "see": "Чат Alice, отложенные, курсор на времени верхнего стикера от бота Weather: в подсказке «Weather, время», раньше «Weather, Weather, время». 955,490 только прикинуто, поправить по первому снимку"
+  "supply": {
+   "packages/ChatUI/Sources/ChatUI/Loom/chat.history.stamp-tooltip.loom": {
+    "replace": {
+     "on stamp(f) { text = stampTime(f) }": "on stamp(f) { text = stampTime([...f, \"bot\": f.sticker ? \"Weather\" : f.bot]) }"
+    }
+   }
+  },
+  "see": "Чат Alice, отложенные, два стикера: подпись времени на пузыре первого была «Weather, Weather, 18:05», стала «Weather, 18:05»; у второго («until online») имя и раньше было одно. Подставлено имя бота Weather: в учебных данных у стикера нет самого бота. Наводить курсор не нужно"
  }
 }
