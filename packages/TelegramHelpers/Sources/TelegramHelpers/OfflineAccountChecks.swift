@@ -249,10 +249,11 @@ extension OfflineAccountSeed {
         let stickers = [stickerFile(8_810_001, "😀", pack: .id(id: 8_800_001, accessHash: 1))]
         group(Check.cards, title: "Check Cards", about: "Polls, links and buttons", created: timestamp - 7200, transaction: transaction, timestamp: timestamp)
         let groupLink = "Join the group Builders", channelLink = "Join the channel News Room"
+        let longAnswer = "In the lab on the second floor, next to the big window, after the morning meeting is over and everybody has had time to put the samples away and to clean the bench"
         let cards: [(EnginePeer.Id, String, [EngineMessage.Attribute], EngineRawMedia?)] = [
             (anna, "", [], poll(9_951, "Vote for the first two", answers)),
             (anna, "", [], poll(9_952, "Already answered, right click it", answers, right: [0, 1], chosen: [0, 2])),
-            (anna, "", [], poll(9_953, "Where do we meet?", [option(0, "In the lab"), option(1, "In the park")], quiz: false, open: true)),
+            (anna, "", [], poll(9_953, "Where do we meet?", [option(0, longAnswer), option(1, "In the park")], quiz: false, open: true)),
             (selfId, "", [], poll(9_954, "Closed, right click my option", [option(0, "In the lab"), option(1, "On the roof", by: selfId)], quiz: false, right: [], chosen: [1], closed: true, open: true)),
             (anna, groupLink, link(groupLink, "https://t.me/+" + Check.groupInvite), nil),
             (anna, channelLink, link(channelLink, "https://t.me/+" + Check.channelInvite), nil),
@@ -295,7 +296,9 @@ extension OfflineAccountSeed {
             moved(8, to: Check.imported, "Anna's own message, not imported", nil),
             moved(9, to: Check.imported, by: selfId, "My reply to Ada", nil, attributes: [ReplyMessageAttribute(messageId: EngineMessage.Id(peerId: Check.imported, namespace: Namespaces.Message.Cloud, id: 1), threadMessageId: nil, quote: nil, isQuote: false, innerSubject: nil)])
         ], to: Check.imported)
-        add([moved(1, to: Check.dora, by: Check.dora, "An imported message in a private chat", from("Dora Check", sent: longAgo)), moved(2, to: Check.dora, by: Check.dora, "This chat is in the archive", nil)], to: Check.dora)
+        let voice = file(voiceItem, mimeType: "audio/ogg", size: 4_096, attributes: [.Audio(isVoice: true, duration: 7, title: nil, performer: nil, waveform: nil)])
+        add([moved(1, to: Check.dora, by: Check.dora, "An imported message in a private chat", from("Dora Check", sent: longAgo)), moved(2, to: Check.dora, by: Check.dora, "This chat is in the archive", nil),
+             store(Check.dora, 3, from: selfId, date: old + 3, tags: .voiceOrInstantVideo, media: [voice])], to: Check.dora)
 
         func film(_ id: Int64, width: Int32, height: Int32, codec: String?, name: String, others: [TelegramMediaFile] = []) -> TelegramMediaFile {
             TelegramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: id), partialReference: nil, resource: resource(items[2]), previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "video/mp4", size: 311_487,
