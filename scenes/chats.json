@@ -15,16 +15,18 @@
    "1",
    "--type",
    "Edit",
+   "--wait",
+   "1",
    "--key",
    "return",
    "--wait",
    "2",
    "--click",
-   "430,714",
+   "560,714",
    "--wait",
    "1",
    "--click",
-   "430,655",
+   "560,655",
    "--wait",
    "1",
    "--click",
@@ -51,7 +53,7 @@
    "delete",
    "history.7776001"
   ],
-  "see": "Check Forum, выбраны сообщения Anna и Boris, удалить, отмечено «удалить всё» только у Anna, галочка «Delete Messages» снята: теперь она гаснет, раньше оставалась, хотя сообщение Boris не удалялось. Координаты прикинуты: 430,714 и 430,655 два нижних сообщения, 332,768 корзина",
+  "see": "Check Forum, выбраны сообщения Anna и Boris, удалить, отмечено «удалить всё» только у Anna, галочка «Delete Messages» снята: теперь она гаснет, раньше оставалась, хотя сообщение Boris не удалялось. Координаты прикинуты: 560,714 и 560,655 два нижних сообщения, 332,768 корзина",
   "before": false
  },
  "menu-pinned-unpin": {
@@ -312,5 +314,249 @@
   "env": {
    "TG_CHECK_6": ""
   }
+ },
+ "field-edit-voice-no-caption": {
+  "bug": 182,
+  "build": "next8",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302737396",
+   "--wait",
+   "6",
+   "--click",
+   "650,768",
+   "--wait",
+   "1",
+   "--key",
+   "up",
+   "--wait",
+   "2",
+   "--menu",
+   "650,724",
+   "--wait",
+   "1"
+  ],
+  "words": [
+   "Move Caption Up"
+  ],
+  "ids": [],
+  "see": "Lab Group, правка своего голосового (стрелка вверх в пустом поле), правый щелчок по полосе правки: раньше меню с «Move Caption Up», которое ничего не меняло, теперь меню нет. 650,724 (полоса над полем) прикинуто",
+  "env": {
+   "TG_CHECK_6": ""
+  }
+ },
+ "field-dictation-key-removed": {
+  "bug": 99,
+  "build": "next6",
+  "steps": [
+   "--open",
+   "settings.shortcuts",
+   "--wait",
+   "6",
+   "--tap",
+   "edit_media",
+   "--wait",
+   "1",
+   "--key",
+   "delete",
+   "--wait",
+   "2",
+   "--click",
+   "200,125",
+   "--wait",
+   "3",
+   "--menu",
+   "968,768",
+   "--wait",
+   "1"
+  ],
+  "words": [
+   "Automatic"
+  ],
+  "ids": [],
+  "see": "Settings, Keyboard Shortcuts: у «Record Voice Message» клавиша убрана, затем первый чат списка, правый щелчок по микрофону: раньше меню всё равно обещало «Ctrl+R: Automatic», теперь клавиши в нём нет. Меню есть, только если в Windows есть своё распознавание речи. 200,125 (первая строка списка чатов) и 968,768 (микрофон) прикинуты",
+  "env": {
+   "TG_CHECK_6": ""
+  }
+ },
+ "reaction-quick-asks-premium": {
+  "bug": 139,
+  "build": "next6",
+  "steps": [
+   "--open",
+   "stickers.installed",
+   "--wait",
+   "6",
+   "--tap",
+   "quickReaction",
+   "--wait",
+   "3",
+   "--menu",
+   "690,580",
+   "--wait",
+   "1",
+   "--type",
+   "Set As Quick",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2"
+  ],
+  "words": [
+   "Subscribe to Telegram Premium",
+   "Set As Quick"
+  ],
+  "ids": [],
+  "see": "Settings, Stickers, Quick Reaction, без Premium, правый щелчок по своему эмодзи из Lab Emoji, «Set As Quick»: раньше молча сохранялось, теперь окно закрыто и сказано про Premium. 690,580 (первый эмодзи Lab Emoji в открывшемся окне) только прикинуто, поправить по первому снимку",
+  "env": {
+   "TG_CHECK_6": ""
+  }
+ },
+ "reaction-clear-recent-asks": {
+  "bug": 170,
+  "build": "next6",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7776003",
+   "--wait",
+   "6",
+   "--menu",
+   "900,690",
+   "--wait",
+   "2",
+   "--tap",
+   "showMore",
+   "--wait",
+   "3",
+   "--tap",
+   "pack_8800002",
+   "--wait",
+   "3",
+   "--tap",
+   "a.set_8800002.5_8820001",
+   "--wait",
+   "3",
+   "--menu",
+   "900,690",
+   "--wait",
+   "2",
+   "--tap",
+   "showMore",
+   "--wait",
+   "3",
+   "--tap",
+   "clearRecentReactions",
+   "--wait",
+   "2"
+  ],
+  "words": [
+   "undone"
+  ],
+  "ids": [
+   "clearRecentReactions"
+  ],
+  "see": "Чат Clara: на своё сообщение поставлена реакция Lab Emoji, реакции открыты снова, нажат крестик у «Recently Used»: теперь сначала вопрос, раньше стиралось сразу. 900,690 (нижнее своё сообщение) прикинуто",
+  "before": false
+ },
+ "topic-general-no-icon-heading": {
+  "bug": 175,
+  "build": "next6",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "8597710712",
+   "--wait",
+   "6",
+   "--menu",
+   "350,256",
+   "--wait",
+   "1",
+   "--type",
+   "Edit",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "3"
+  ],
+  "words": [
+   "TOPIC ICON",
+   "Show in Topics"
+  ],
+  "ids": [
+   "iconHeading",
+   "hidden"
+  ],
+  "see": "Check Forum, правый щелчок по теме General в столбце тем, Edit: над «Show in Topics» больше нет заголовка «TOPIC ICON», раньше он был. 350,256 (третья строка столбца, после All и Questions) посчитано по коду, порядок тем прикинут",
+  "before": false
+ },
+ "topic-new-color": {
+  "bug": 179,
+  "build": "next6",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "8597710712",
+   "--wait",
+   "6",
+   "--tap",
+   "cluster|menu",
+   "--wait",
+   "1",
+   "--type",
+   "New Topic",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "3",
+   "--tap",
+   "nextColor",
+   "--wait",
+   "1"
+  ],
+  "words": [],
+  "ids": [
+   "nextColor"
+  ],
+  "see": "Check Forum, меню, New Topic, нажатие на значок с буквой: теперь берётся следующий из шести цветов, раньше нажатие ничего не делало. Первый цвет случайный, поэтому на одной картинке смену не видно",
+  "before": false
+ },
+ "bot-scheduled-sticker-time": {
+  "bug": 167,
+  "build": "next6",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--tap",
+   "k3.tap.scheduled",
+   "--wait",
+   "3",
+   "--hover",
+   "955,490",
+   "--wait",
+   "3"
+  ],
+  "words": [
+   "Weather, Weather",
+   "Weather"
+  ],
+  "ids": [],
+  "see": "Чат Alice, отложенные, курсор на времени верхнего стикера от бота Weather: в подсказке «Weather, время», раньше «Weather, Weather, время». 955,490 только прикинуто, поправить по первому снимку",
+  "before": false
  }
 }

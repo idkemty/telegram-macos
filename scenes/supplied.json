@@ -1,0 +1,670 @@
+{
+ "supplied-privacy-phone": {
+  "bug": 148,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "settings.privacy.selective",
+   "--wait",
+   "6"
+  ],
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/settings.privacy.selective.loom": {
+    "without_host": true,
+    "barTitle": "PrivacySettings.PhoneNumber",
+    "setting": "nobody",
+    "discovery": true,
+    "data": {
+     "kind": "phoneNumber",
+     "premium": true,
+     "exceptionUsers": {
+      "disable": [],
+      "enable": [],
+      "p2pDisable": [],
+      "p2pEnable": []
+     },
+     "enableForPremium": false,
+     "enableForBots": false,
+     "hasBirthday": false,
+     "hasFallbackPhoto": false,
+     "fallbackAvatar": null,
+     "uploading": false,
+     "initial": {
+      "setting": "nobody",
+      "discovery": true
+     }
+    }
+   }
+  },
+  "words": [],
+  "ids": [],
+  "see": "Номер телефона, видит Nobody, найти по номеру может Everybody: пояснение под вторым списком говорило, что найдут только контакты, теперь оно про всех. Подставлены сами настройки приватности"
+ },
+ "supplied-privacy-last-seen": {
+  "bug": 148,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "settings.privacy.selective",
+   "--wait",
+   "6"
+  ],
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/settings.privacy.selective.loom": {
+    "without_host": true,
+    "barTitle": "PrivacySettings.LastSeen",
+    "setting": "everybody",
+    "hideReadTime": false,
+    "data": {
+     "kind": "presence",
+     "premium": true,
+     "exceptionUsers": {
+      "disable": [],
+      "enable": [],
+      "p2pDisable": [],
+      "p2pEnable": []
+     },
+     "enableForPremium": false,
+     "enableForBots": false,
+     "hasBirthday": false,
+     "hasFallbackPhoto": false,
+     "fallbackAvatar": null,
+     "uploading": false,
+     "initial": {
+      "setting": "everybody",
+      "hideReadTime": false
+     }
+    }
+   }
+  },
+  "words": [],
+  "ids": [
+   "hideReadTime"
+  ],
+  "see": "Last Seen, видят все, исключений нет: переключатель Hide Read Time был, хотя ничего не скрывал, теперь его нет (id hideReadTime есть только до). Подставлены сами настройки приватности"
+ },
+ "supplied-folder-link-updated": {
+  "bug": 120,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "folder.sharing",
+   "--wait",
+   "6",
+   "--tap",
+   "modal.accept"
+  ],
+  "supply": {
+   "packages/ChatListUI/Sources/ChatListUI/Loom/folder.sharing.loom": {
+    "without_host": true,
+    "counts": {
+     "4302737396": 24,
+     "8597704792": 1200
+    },
+    "invitations": [],
+    "folder": {
+     "mode": "join",
+     "name": "Work",
+     "nameEmoji": [],
+     "localFilterId": 5,
+     "hasSharedLinks": false,
+     "defaultSelection": null,
+     "peers": [
+      {
+       "id": "4302737396",
+       "title": "Lab Group",
+       "joined": false,
+       "isChannel": false,
+       "isForum": false
+      },
+      {
+       "id": "8597704792",
+       "title": "Lab Channel",
+       "joined": false,
+       "isChannel": true,
+       "isForum": false
+      }
+     ]
+    },
+    "replace": {
+     "let result = await folders.joinInvite(selected)": "let result = [\"name\": \"Work\", \"folderId\": 5, \"joinedCount\": 2]"
+    }
+   }
+  },
+  "words": [],
+  "ids": [],
+  "see": "Ссылка папки, которая уже есть, нажато добавление чатов: в сообщении было «Folder Work Added», стало «Folder Work Updated». Подставлены папка и ответ сервера о двух чатах, сервер не спрашивается. Сообщение быстро гаснет, его может не быть в дереве, смотреть картинку"
+ },
+ "supplied-invite-card": {
+  "bug": 122,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302743437",
+   "--wait",
+   "6"
+  ],
+  "size": "1000x1600",
+  "supply": {
+   "packages/ChatUI/Sources/ChatUI/Loom/chat.webpage.texts.loom": {
+    "replace": {
+     "\"action\": action(w)": "\"action\": action([...w, \"type\": \"telegram_megagroup\", \"link\": \"joinchat\"])"
+    }
+   }
+  },
+  "words": [
+   "VIEW GROUP",
+   "REQUEST TO JOIN"
+  ],
+  "ids": [],
+  "see": "Check Cards, у всех карточек ссылок кнопка: была «REQUEST TO JOIN», стала «VIEW GROUP». Подставлены вид ссылки (приглашение) и вид чата (группа без заявок) для каждой карточки. Нужна сборка с учебными чатами Check; без них смотреть supplied-invite-card-text"
+ },
+ "supplied-invite-card-text": {
+  "bug": 122,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.webpage.texts",
+   "--wait",
+   "6"
+  ],
+  "supply": {
+   "packages/ChatUI/Sources/ChatUI/Loom/chat.webpage.texts.loom": {
+    "replace": {
+     "\n}\n\nSpacer()": "\n}\n\nVStack(spacing: 20, alignment: .leading) {\n    for kind in [\"telegram_megagroup\", \"telegram_megagroup_request\", \"telegram_channel\"] key kind {\n        Label(text: kind + \": \" + (action([\"type\": kind, \"link\": \"joinchat\"]) ?? \"-\"), role: .title)\n    }\n}.padding(40)"
+    }
+   }
+  },
+  "words": [
+   "telegram_megagroup: VIEW GROUP",
+   "telegram_channel: VIEW CHANNEL"
+  ],
+  "ids": [],
+  "see": "Не окно программы, а только подписи кнопки карточки, выведенные на пустую страницу: группа, группа с заявкой, канал. До у всех трёх «REQUEST TO JOIN», после «VIEW GROUP», «REQUEST TO JOIN», «VIEW CHANNEL». Подставлен вывод подписей"
+ },
+ "supplied-dark-theme-preview": {
+  "bug": 161,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "settings.themepreview",
+   "--wait",
+   "6"
+  ],
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/settings.themepreview.loom": {
+    "without_host": true,
+    "preview": {
+     "status": "ready",
+     "wallpaper": {
+      "colors": [
+       5979798,
+       3108751,
+       9387871,
+       3046747
+      ],
+      "rotation": 45,
+      "hasPattern": true,
+      "intensity": 50
+     },
+     "chatBackground": 1581613,
+     "slug": "night",
+     "linkPrefix": "https://t.me/",
+     "glass": false,
+     "dark": true,
+     "imagePrefix": "supplied-"
+    },
+    "replace": {
+     "previewImageName(\"pattern\") : \"\"": "\"theme:Icon_SharedFolder\" : \"\""
+    }
+   }
+  },
+  "words": [],
+  "ids": [],
+  "see": "Предпросмотр тёмной темы: фон был яркий, цвета темы на всю площадь, стал тёмный, цвета видны только в рисунке. Подставлены цвета темы и признак тёмной; вместо узора темы с сервера взят значок программы, поэтому рисунок крупный, пузырей сообщений нет. Если значок не нарисовался, сцена ничего не доказывает"
+ },
+ "supplied-translate-again": {
+  "bug": 108,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "translate.modal",
+   "--wait",
+   "6"
+  ],
+  "supply": {
+   "packages/FeatureScreensUI/Sources/FeatureScreensUI/Loom/translate.modal.loom": {
+    "without_host": true,
+    "configuredStyles": [],
+    "data": {
+     "ready": true,
+     "isInputMode": false,
+     "dismissOnly": false,
+     "hasSend": false,
+     "hasTranslateEntireChat": false,
+     "isRich": false,
+     "mode": "translate",
+     "copyRestrictionKind": "",
+     "canCopy": true,
+     "fromCode": "en",
+     "text": "Good morning",
+     "entities": [],
+     "fromRichHeight": null,
+     "fromRevealed": true,
+     "toCode": "es",
+     "toneId": "neutral",
+     "translationStyle": null,
+     "tones": [],
+     "styles": [],
+     "authors": {},
+     "styleId": "",
+     "customPrompt": "",
+     "emojify": false,
+     "limitExceeded": false,
+     "isTranslating": false,
+     "translated": null,
+     "translatedEntities": [],
+     "translatedRich": 0,
+     "hasAlwaysUse": false,
+     "alwaysUse": false,
+     "failed": true
+    }
+   }
+  },
+  "words": [
+   "Try Again"
+  ],
+  "ids": [
+   "try_again"
+  ],
+  "see": "Окно перевода после отказа сервера: была только ошибка, под ней появилась кнопка Try Again. Подставлены текст и отказ"
+ },
+ "supplied-photo-translation": {
+  "bug": 152,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "gallery.recognition",
+   "--wait",
+   "6"
+  ],
+  "supply": {
+   "packages/GalleryUI/Sources/GalleryRecognition/Loom/gallery.recognition.loom": {
+    "recognition": {
+     "blocks": [
+      {
+       "text": "Straight line",
+       "tl": [
+        0.1,
+        0.9
+       ],
+       "tr": [
+        0.5,
+        0.9
+       ],
+       "br": [
+        0.5,
+        0.82
+       ],
+       "bl": [
+        0.1,
+        0.82
+       ]
+      },
+      {
+       "text": "Goes up",
+       "tl": [
+        0.1,
+        0.4
+       ],
+       "tr": [
+        0.4,
+        0.6
+       ],
+       "br": [
+        0.36,
+        0.68
+       ],
+       "bl": [
+        0.06,
+        0.48
+       ]
+      },
+      {
+       "text": "Goes down",
+       "tl": [
+        0.55,
+        0.65
+       ],
+       "tr": [
+        0.85,
+        0.45
+       ],
+       "br": [
+        0.81,
+        0.37
+       ],
+       "bl": [
+        0.51,
+        0.57
+       ]
+      }
+     ],
+     "barcodes": []
+    },
+    "translation": {
+     "blocks": [
+      {
+       "text": "Straight line",
+       "tl": [
+        0.1,
+        0.9
+       ],
+       "tr": [
+        0.5,
+        0.9
+       ],
+       "br": [
+        0.5,
+        0.82
+       ],
+       "bl": [
+        0.1,
+        0.82
+       ]
+      },
+      {
+       "text": "Goes up",
+       "tl": [
+        0.1,
+        0.4
+       ],
+       "tr": [
+        0.4,
+        0.6
+       ],
+       "br": [
+        0.36,
+        0.68
+       ],
+       "bl": [
+        0.06,
+        0.48
+       ]
+      },
+      {
+       "text": "Goes down",
+       "tl": [
+        0.55,
+        0.65
+       ],
+       "tr": [
+        0.85,
+        0.45
+       ],
+       "br": [
+        0.81,
+        0.37
+       ],
+       "bl": [
+        0.51,
+        0.57
+       ]
+      }
+     ],
+     "texts": [
+      "Прямая строка",
+      "Идёт вверх",
+      "Идёт вниз"
+     ]
+    }
+   }
+  },
+  "words": [],
+  "ids": [
+   "translated-0",
+   "translated-1",
+   "translated-2"
+  ],
+  "see": "Перевод поверх фото: наклонённая вниз строка лежала ровно, теперь обе наклонные строки повторяют свой наклон. Подставлены найденные строки и перевод, самого фото под ними нет"
+ },
+ "supplied-location-accuracy": {
+  "bug": 178,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "location.picker",
+   "--wait",
+   "6"
+  ],
+  "supply": {
+   "packages/FeatureScreensUI/Sources/FeatureScreensUI/Loom/location.picker.loom": {
+    "without_host": true,
+    "initialFocus": null,
+    "pinRaised": false,
+    "pick": {
+     "kind": "user",
+     "location": {
+      "latitude": 52.52,
+      "longitude": 13.405,
+      "accuracy": 25.0
+     }
+    },
+    "locateHidden": false,
+    "userLocation": {
+     "latitude": 52.52,
+     "longitude": 13.405,
+     "accuracy": 25.0
+    },
+    "searchLocation": {
+     "latitude": 52.52,
+     "longitude": 13.405,
+     "accuracy": 1500.0
+    },
+    "searchReady": true,
+    "venues": {
+     "loading": false,
+     "query": "",
+     "items": []
+    },
+    "venueResult": null,
+    "choices": {
+     "exact": null,
+     "city": null
+    },
+    "address": null
+   }
+  },
+  "words": [],
+  "ids": [],
+  "see": "Отправка места: под Send My Current Location стояла точность первого определения (1500 м), теперь точность той точки, что уйдёт (25 м). Подставлены два определения места, карты под ними нет"
+ },
+ "supplied-location-coordinates": {
+  "bug": 160,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "location.preview",
+   "--wait",
+   "6"
+  ],
+  "supply": {
+   "packages/FeatureScreensUI/Sources/FeatureScreensUI/Loom/location.preview.loom": {
+    "without_host": true,
+    "without_caller": true,
+    "venue": {
+     "latitude": 52.520006599999,
+     "longitude": 13.404953999999,
+     "title": null,
+     "address": null
+    },
+    "live": null
+   }
+  },
+  "words": [
+   "52.520006599999",
+   "52.52001, 13.40495"
+  ],
+  "ids": [],
+  "see": "Место без адреса: были сырые координаты 52.520006599999, 13.404953999999, стало 52.52001, 13.40495. Подставлена точка, карты нет"
+ },
+ "supplied-storage-one-chat": {
+  "bug": 140,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "storage.usage",
+   "--wait",
+   "6"
+  ],
+  "supply": {
+   "packages/DataUsageUI/Sources/DataUsageUI/Loom/storage.usage.loom": {
+    "peerId": "7770002",
+    "data": {
+     "ready": true,
+     "headerAppearance": 0,
+     "peer": "7770002",
+     "avatar": "peer:7770002",
+     "title": "Alice Cooper",
+     "cleared": false,
+     "hasStats": true,
+     "total": 900000000,
+     "allTotal": 5300000000,
+     "device": 250000000000,
+     "categories": [
+      {
+       "id": "photos",
+       "bytes": 600000000
+      },
+      {
+       "id": "videos",
+       "bytes": 300000000
+      }
+     ],
+     "limit": 32,
+     "keep": {
+      "privateChats": 86400,
+      "groups": 86400,
+      "channels": 86400,
+      "stories": 86400
+     },
+     "exceptions": [],
+     "tabs": [],
+     "editing": false,
+     "selecting": false,
+     "selectedBytes": 0,
+     "hasMessages": false,
+     "hasPeers": false
+    }
+   }
+  },
+  "words": [
+   "Clear Entire Cache",
+   "Clear Selected"
+  ],
+  "ids": [
+   "clear"
+  ],
+  "see": "Хранилище одного чата: кнопка была «Clear Entire Cache», стала «Clear Selected». Подставлены размеры файлов чата Alice Cooper. Кнопку не нажимать"
+ },
+ "supplied-sidebar-member-menu": {
+  "bug": 104,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "peer.info.page",
+   "--wait",
+   "6",
+   "--menu",
+   "500,160",
+   "--wait",
+   "1"
+  ],
+  "supply": {
+   "packages/PeerInfoUI/Sources/PeerInfoUI/Loom/peer.info.page.loom": {
+    "memberKey": "check",
+    "sidebarMembers": [
+     {
+      "id": "7770002",
+      "peerNumber": 7770002,
+      "avatar": "peer:7770002",
+      "title": "Alice Cooper",
+      "role": "member",
+      "presence": "recently",
+      "channelParticipant": true,
+      "promotedBy": null,
+      "joinedAt": 1700000000,
+      "activity": null
+     },
+     {
+      "id": "7770003",
+      "peerNumber": 7770003,
+      "avatar": "peer:7770003",
+      "title": "Bob Marley",
+      "role": "member",
+      "presence": "recently",
+      "channelParticipant": true,
+      "promotedBy": null,
+      "joinedAt": 1700000000,
+      "activity": null
+     }
+    ],
+    "memberFacts": {
+     "rows": [
+      {
+       "id": "7770002",
+       "peerNumber": 7770002,
+       "avatar": "peer:7770002",
+       "title": "Alice Cooper",
+       "role": "member",
+       "presence": "recently",
+       "channelParticipant": true,
+       "promotedBy": null,
+       "joinedAt": 1700000000,
+       "activity": null
+      },
+      {
+       "id": "7770003",
+       "peerNumber": 7770003,
+       "avatar": "peer:7770003",
+       "title": "Bob Marley",
+       "role": "member",
+       "presence": "recently",
+       "channelParticipant": true,
+       "promotedBy": null,
+       "joinedAt": 1700000000,
+       "activity": null
+      }
+     ],
+     "basicGroup": false,
+     "basicRole": null,
+     "channelRights": {
+      "isCreator": true,
+      "banMembers": true,
+      "addAdmins": true,
+      "manageRanks": true,
+      "editRank": true
+     },
+     "accountId": "7770001",
+     "memberCount": 2,
+     "removing": {},
+     "now": 1767070000,
+     "timeDifference": 0,
+     "highlightAdmins": false,
+     "text": "#000000",
+     "secondary": "#808080",
+     "accent": "#2481cc",
+     "background": "#ffffff",
+     "border": "#dddddd"
+    }
+   }
+  },
+  "words": [],
+  "ids": [
+   "sidebarMember:7770002"
+  ],
+  "see": "Список участников боковой панели, правая кнопка на участнике: меню не было, теперь есть Restrict, Promote и удаление. Подставлены участники и права создателя; сама страница открыта отдельно, без шапки и без оформления Desktop. Координата 500,160 прикинута"
+ }
+}
