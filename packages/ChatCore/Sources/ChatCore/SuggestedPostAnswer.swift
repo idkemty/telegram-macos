@@ -71,6 +71,11 @@ public struct SuggestedPostAnswer {
             let currency = message.suggestPostAttribute?.amount?.currency ?? .stars
             facts["commission"] = .int(Int(context.appConfiguration.getGeneralValue("\(currency == .ton ? "ton" : "stars")_suggested_post_commission_permille", orElse: 850)))
             guard facts["currency"] != nil, facts["admin"] != .bool(true) else { return .single(facts) }
+            #if DEBUG || SAMPLE_ACCOUNT
+            if SuggestedPostSample.covers(context, id) {
+                return .single(facts.merging(["balance": .int(Int(SuggestedPostSample.balance.value)), "balanceNanos": .int(0)]) { $1 })
+            }
+            #endif
             let funds = context.currencyContext(currency)
             funds.load(force: true)
             return funds.state |> filter { $0 != nil } |> take(1) |> timeout(3, queue: .mainQueue(), alternate: .single(nil)) |> map { state in
@@ -101,6 +106,17 @@ public struct SuggestedPostAnswer {
 extension SuggestedPostAnswer {
     init(context: any AccountContextProtocol, id: EngineMessage.Id, analyticsContext: AnalyticsContext) {
         let messages = context.engine.messages
+        #if DEBUG || SAMPLE_ACCOUNT
+        if SuggestedPostSample.covers(context, id) {
+            self.init(context: context, id: id, analyticsContext: analyticsContext, load: messages.getMessagesLoadIfNecessary([id], strategy: .local) |> mapToSignal { result in
+                guard case let .result(found) = result else { return .complete() }
+                return .single(found.first)
+            } |> `catch` { _ in .single(nil) }, perform: { step in
+                SuggestedPostSample.answer(context, id, accepted: step["action"] == "approve", timestamp: step["timestamp"]?.asInt.map { Int32(clamping: $0) })
+            })
+            return
+        }
+        #endif
         self.init(context: context, id: id, analyticsContext: analyticsContext, load: messages.getMessagesLoadIfNecessary([id], strategy: .cloud(skipLocal: true)) |> mapToSignal { result in
             guard case let .result(found) = result else { return .complete() }
             return .single(found.first)
