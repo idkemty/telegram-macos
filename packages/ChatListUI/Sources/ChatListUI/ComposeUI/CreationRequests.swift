@@ -27,6 +27,9 @@ extension CreationPhoto: LoomPageBackend {
             }).dispose
         }
         guard read.operation == .privacyTimer else { return nil }
+        #if DEBUG || SAMPLE_ACCOUNT
+        if CheckSample.isOn { emit(LoomAppDataUpdate(["available": true, "timeout": .integer(CheckSample.autoDelete)])); return {} }
+        #endif
         return (backend.engine.privacy.requestAccountPrivacySettings() |> deliverOnMainQueue).start(next: { settings in
             let timeout = settings.messageAutoremoveTimeout
             emit(LoomAppDataUpdate(["available": .bool(timeout != nil), "timeout": .integer(timeout ?? 0)]))

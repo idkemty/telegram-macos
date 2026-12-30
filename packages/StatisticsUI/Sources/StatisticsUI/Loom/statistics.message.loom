@@ -14,7 +14,7 @@ state isStory = false
 state barTitle = ""
 state postId = ""
 state peerId = ""
-state data = ["ready": false, "charts": [], "forwards": []] from stats.post(postId)
+state data = ["ready": true, "views": 2048, "publicShares": 5, "totalShares": 17, "reactions": 1250, "charts": [], "forwards": []]
 
 component OverviewTile(id, title = "", value = "", loading = false) {
     Surface(shape: .card) { VStack(spacing: loading ? 3 : 4, alignment: .leading) {

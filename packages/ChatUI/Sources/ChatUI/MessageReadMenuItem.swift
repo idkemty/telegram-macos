@@ -119,7 +119,11 @@ final class MessageReadMenuItem: LoomMenuHostLiveItem {
                 if case let .custom(fileId) = reaction.value { fileId } else { nil }
             } ?? []
             let packs = context.engine.stickers.resolveInlineStickers(fileIds: customIds) |> map { $0.values.compactMap(\.emojiReference).uniqueElements }
-            return combineLatest(list.state, context.engine.messages.messageReadStats(id: message.id), packs) |> map { (message, $0, $1, $2) }
+            var stats = context.engine.messages.messageReadStats(id: message.id)
+            #if DEBUG || SAMPLE_ACCOUNT
+            stats = CheckSample.readStats(message.id, sent: message.timestamp, engine: context.engine) ?? stats
+            #endif
+            return combineLatest(list.state, stats, packs) |> map { (message, $0, $1, $2) }
         }
         let latest = loaded |> mapToSignal { message, state, stats, packs -> Signal<(EngineRawMessage, EngineMessageReactionListContext.State, MessageReadStats?, [StickerPackReference], [EnginePeer.Id: EngineRawPeer]), NoError> in
             let ids = Set(state.items.map(\.peer.id) + (stats?.peers.map(\.id) ?? []))
