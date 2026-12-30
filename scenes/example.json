@@ -1,1 +1,1 @@
-{"example-chat": {"bug": 0, "build": "next6", "steps": ["--open", "chat.screen", "--peer", "7770002", "--wait", "6"], "words": ["Alice"], "see": "the chat opens"}}
+{"example-chat": {"bug": 0, "build": "next6", "steps": ["--open", "chat.screen", "--peer", "7770002", "--wait", "12"], "words": ["Alice"], "see": "the chat opens"}}

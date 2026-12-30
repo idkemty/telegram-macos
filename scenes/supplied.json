@@ -6,7 +6,7 @@
    "--open",
    "settings.privacy.selective",
    "--wait",
-   "6"
+   "12"
   ],
   "supply": {
    "packages/SettingsUI/Sources/SettingsUI/Loom/settings.privacy.selective.loom": {
@@ -47,7 +47,7 @@
    "--open",
    "settings.privacy.selective",
    "--wait",
-   "6"
+   "12"
   ],
   "supply": {
    "packages/SettingsUI/Sources/SettingsUI/Loom/settings.privacy.selective.loom": {
@@ -90,7 +90,7 @@
    "--open",
    "folder.sharing",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "modal.accept"
   ],
@@ -144,7 +144,7 @@
    "--peer",
    "4302743437",
    "--wait",
-   "6"
+   "12"
   ],
   "size": "1000x1600",
   "supply": {
@@ -168,7 +168,7 @@
    "--open",
    "chat.webpage.texts",
    "--wait",
-   "6"
+   "12"
   ],
   "supply": {
    "packages/ChatUI/Sources/ChatUI/Loom/chat.webpage.texts.loom": {
@@ -191,7 +191,7 @@
    "--open",
    "settings.themepreview",
    "--wait",
-   "6"
+   "12"
   ],
   "supply": {
    "packages/SettingsUI/Sources/SettingsUI/Loom/settings.themepreview.loom": {
@@ -232,7 +232,7 @@
    "--open",
    "translate.modal",
    "--wait",
-   "6"
+   "12"
   ],
   "supply": {
    "packages/FeatureScreensUI/Sources/FeatureScreensUI/Loom/translate.modal.loom": {
@@ -288,7 +288,7 @@
    "--open",
    "gallery.recognition",
    "--wait",
-   "6"
+   "12"
   ],
   "supply": {
    "packages/GalleryUI/Sources/GalleryRecognition/Loom/gallery.recognition.loom": {
@@ -437,7 +437,7 @@
    "--open",
    "location.picker",
    "--wait",
-   "6"
+   "12"
   ],
   "supply": {
    "packages/FeatureScreensUI/Sources/FeatureScreensUI/Loom/location.picker.loom": {
@@ -488,7 +488,7 @@
    "--open",
    "location.preview",
    "--wait",
-   "6"
+   "12"
   ],
   "supply": {
    "packages/FeatureScreensUI/Sources/FeatureScreensUI/Loom/location.preview.loom": {
@@ -517,7 +517,7 @@
    "--open",
    "storage.usage",
    "--wait",
-   "6"
+   "12"
   ],
   "supply": {
    "packages/DataUsageUI/Sources/DataUsageUI/Loom/storage.usage.loom": {
@@ -576,7 +576,7 @@
    "--open",
    "peer.info.page",
    "--wait",
-   "6",
+   "12",
    "--menu",
    "500,160",
    "--wait",

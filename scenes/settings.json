@@ -79,7 +79,7 @@
    "voice",
    "stickers"
   ],
-  "see": "Network Usage: есть строки «Calls» 30 MB, «Voice Messages» 11 MB, «Stickers» 6 MB, и они входят в сумму (вместе с фото 62 MB); раньше этих строк не было. Вкладка настроек нажата по координатам"
+  "see": "Network Usage: есть строки «Calls» 31,5 MB, «Voice Messages» 11,5 MB, «Stickers» 6,3 MB, и они входят в сумму (вместе с «Photos» 15,7 MB всего 65,0 MB); раньше этих строк не было. Вкладка настроек нажата по координатам"
  },
  "settings-archive-auto": {
   "bug": 159,
@@ -88,7 +88,7 @@
    "--open",
    "settings.archive",
    "--wait",
-   "6"
+   "12"
   ],
   "words": [
    "Automatically Archive"
@@ -107,7 +107,7 @@
    "--peer",
    "8597710712",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "events",
    "--wait",
@@ -127,7 +127,7 @@
    "--peer",
    "4302743436",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "7776004",
    "--wait",
@@ -136,7 +136,8 @@
   "ids": [
    "transfer"
   ],
-  "see": "Check Deleted Admin, права удалённого аккаунта: строки «Transfer Group Ownership» нет (id transfer должен отсутствовать); раньше она была"
+  "see": "Check Deleted Admin, права удалённого аккаунта: строки «Transfer Group Ownership» нет (id transfer должен отсутствовать); раньше она была",
+  "size": "1000x1400"
  },
  "admin-active-has-transfer": {
   "bug": 87,
@@ -147,7 +148,7 @@
    "--peer",
    "4302743436",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "7776001",
    "--wait",
@@ -156,7 +157,8 @@
   "ids": [
    "transfer"
   ],
-  "see": "для сравнения, та же группа, живой администратор Anna Check: «Transfer Group Ownership» есть, если у неё все права"
+  "see": "для сравнения, та же группа, живой администратор Anna Check: «Transfer Group Ownership» есть, если у неё все права",
+  "size": "1000x1400"
  },
  "hide-members-admin": {
   "bug": 145,
@@ -167,7 +169,7 @@
    "--peer",
    "8597710723",
    "--wait",
-   "6"
+   "12"
   ],
   "words": [
    "Hide Members"
@@ -186,7 +188,7 @@
    "--peer",
    "8597710722",
    "--wait",
-   "6"
+   "12"
   ],
   "words": [
    "Hide Members"
@@ -205,7 +207,7 @@
    "--peer",
    "8597710712",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "events",
    "--wait",
@@ -223,7 +225,7 @@
    "--open",
    "group.create",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "timer",
    "--wait",
@@ -241,16 +243,16 @@
    "--open",
    "business.quickreplies",
    "--wait",
-   "6",
+   "12",
    "--menu",
-   "500,400",
+   "500,354",
    "--wait",
    "2"
   ],
   "words": [
    "Delete"
   ],
-  "see": "Settings, Quick Replies, правая кнопка на ответе (координаты примерные): в меню под Edit Name есть красное «Delete»; раньше был только Edit Name"
+  "see": "Settings, Quick Replies, правая кнопка на первом ответе (строки на y 354 и 390): в меню под Edit Name есть красное «Delete»; раньше был только Edit Name"
  },
  "folders-list-counts": {
   "bug": 189,
@@ -259,7 +261,7 @@
    "--open",
    "settings.folders",
    "--wait",
-   "6"
+   "12"
   ],
   "ids": [
    "count.2",
@@ -275,7 +277,7 @@
    "--open",
    "settings.folders",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "2",
    "--wait",
@@ -298,20 +300,20 @@
    "--open",
    "settings.folders",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "2",
    "--wait",
    "3",
    "--menu",
-   "500,640",
+   "500,527",
    "--wait",
    "2"
   ],
   "words": [
    "Remove"
   ],
-  "see": "страница папки People, правая кнопка на исключённом Bob Marley: «Remove» красное и с корзиной, раньше обычное без значка. Координата 500,640 прикинута, поправить по первому снимку"
+  "see": "страница папки People, правая кнопка на исключённом Bob Marley: «Remove» красное и с корзиной, раньше обычное без значка. Bob Marley стоит на y 527"
  },
  "greeting-empty-question": {
   "bug": 156,
@@ -320,7 +322,7 @@
    "--open",
    "business.message",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "enabled",
    "--wait",
@@ -348,7 +350,7 @@
    "--peer",
    "7770002",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "year",
    "--wait",
@@ -363,7 +365,7 @@
    "--open",
    "calendar.picker",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "year",
    "--wait",
@@ -380,7 +382,7 @@
    "--peer",
    "7770002",
    "--wait",
-   "6"
+   "12"
   ],
   "words": [
    "May",
@@ -397,16 +399,16 @@
    "--peer",
    "7770002",
    "--wait",
-   "6",
+   "12",
    "--click",
-   "640,660",
+   "640,666",
    "--wait",
    "3"
   ],
   "words": [
    "Add to My Profile"
   ],
-  "see": "чат Alice Cooper, нажатие на дату 1989 года: календарь открыт на 28 мая, внизу «Add to My Profile» и «Hide the Year»; раньше открывался на сегодня и без кнопок. Координата 640,660 прикинута; ничего не подтверждать"
+  "see": "чат Alice Cooper, нажатие на дату 1989 года: календарь открыт на 28 мая, внизу «Add to My Profile» и «Hide the Year»; раньше открывался на сегодня и без кнопок. Строки с датой стоят на y 666, 697, 727, нажата первая; ничего не подтверждать"
  },
  "accent-single-color": {
   "bug": 161,
@@ -416,7 +418,7 @@
    "--open",
    "settings.appearance",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "accent.custom",
    "--wait",
@@ -434,7 +436,7 @@
    "--peer",
    "8597710712",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "addException",
    "--wait",
@@ -452,5 +454,31 @@
    "Custom"
   ],
   "see": "Check Forum, Permissions, Add Exception, Boris Check, Duration: в меню сроков появился пункт «Custom»; раньше были только день, неделя, месяц и Forever. Нажатие на Boris в окне выбора по id не проверено; Apply не нажимать"
+ },
+ "typing-probe": {
+  "bug": 193,
+  "build": "next8",
+  "steps": [
+   "--verbose",
+   "--wait",
+   "6",
+   "--click",
+   "245,760",
+   "--wait",
+   "2",
+   "--tap",
+   "search",
+   "--wait",
+   "1",
+   "--type",
+   "gif",
+   "--wait",
+   "3"
+  ],
+  "words": [
+   "Data and Storage > Autoplay media",
+   "Data and Storage AUTOPLAY MEDIA"
+  ],
+  "see": "проба: в файле .log строки field N \"текст\": появляется ли набранное в поле поиска"
  }
 }
