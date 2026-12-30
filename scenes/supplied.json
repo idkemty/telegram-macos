@@ -193,37 +193,9 @@
    "--wait",
    "12"
   ],
-  "supply": {
-   "packages/SettingsUI/Sources/SettingsUI/Loom/settings.themepreview.loom": {
-    "without_host": true,
-    "preview": {
-     "status": "ready",
-     "wallpaper": {
-      "colors": [
-       5979798,
-       3108751,
-       9387871,
-       3046747
-      ],
-      "rotation": 45,
-      "hasPattern": true,
-      "intensity": 50
-     },
-     "chatBackground": 1581613,
-     "slug": "night",
-     "linkPrefix": "https://t.me/",
-     "glass": false,
-     "dark": true,
-     "imagePrefix": "supplied-"
-    },
-    "replace": {
-     "previewImageName(\"pattern\") : \"\"": "\"theme:Icon_SharedFolder\" : \"\""
-    }
-   }
-  },
   "words": [],
   "ids": [],
-  "see": "Предпросмотр тёмной темы: фон был яркий, цвета темы на всю площадь, стал тёмный, цвета видны только в рисунке. Подставлены цвета темы и признак тёмной; вместо узора темы с сервера взят значок программы, поэтому рисунок крупный, пузырей сообщений нет. Если значок не нарисовался, сцена ничего не доказывает"
+  "see": "Предпросмотр тёмной темы CheckNight (учебная, узор настоящий, встроенный в программу; нужна сборка с коммитом образца после 08:08). Было: яркие цвета на всю площадь. Стало: фон чёрный, цвета видны только внутри узора. Если страница не открылась, в сборке нет этого коммита"
  },
  "supplied-translate-again": {
   "bug": 108,
