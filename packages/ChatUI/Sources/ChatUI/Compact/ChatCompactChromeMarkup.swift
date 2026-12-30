@@ -6,6 +6,7 @@ import ChatHistoryModel
 import ChatModeTypes
 import FoundationUtils
 import InputTextView
+import TelegramContext
 import TelegramCore
 import TelegramLinks
 import TelegramTheme
@@ -67,7 +68,14 @@ extension ChatCompactChrome {
     static func markupSource(_ message: EngineMessage, entry: ChatHistoryEntry, presentation: TelegramPresentationTheme,
                              isIncoming: Bool) -> (supported: Bool, source: MarkupSource?) {
         let plain = message._asMessage()
-        guard let attribute = plain.replyMarkup, attribute.flags.contains(.inline), !attribute.rows.isEmpty, !plain.hasExtendedMedia,
+        var replyMarkup = plain.replyMarkup
+        #if DEBUG || SAMPLE_ACCOUNT
+        if CheckSample.isOn, isIncoming, replyMarkup == nil, let post = plain.suggestPostAttribute, post.state == nil {
+            func button(_ title: String, _ command: String) -> ReplyMarkupButton { .init(title: title, titleWhenForwarded: nil, action: .url(command), style: nil) }
+            replyMarkup = ReplyMarkupMessageAttribute(rows: [.init(buttons: [button("Decline", SuggestedPostMessageAttribute.commandDecline), button("Publish", SuggestedPostMessageAttribute.commandApprove)])], flags: .inline, placeholder: nil)
+        }
+        #endif
+        guard let attribute = replyMarkup, attribute.flags.contains(.inline), !attribute.rows.isEmpty, !plain.hasExtendedMedia,
               entry.additionalData.canHighlightLinks || !isIncoming else { return (true, nil) }
         guard markupSupported(message) else { return (false, nil) }
         let invoice = plain.anyMedia as? TelegramMediaInvoice
