@@ -14,6 +14,13 @@ public enum CheckSample {
     public static let people: Int32 = 2, autoDelete: Int32 = 86_400
     public static let groupInvite = "CheckBuilders", channelInvite = "CheckNewsRoom"
 
+    /// A dark cloud theme with the wallpaper that is in the program: its preview needs no server.
+    public static var darkTheme: TelegramTheme? {
+        guard isOn else { return nil }
+        let settings = TelegramThemeSettings(baseTheme: .night, accentColor: 0x2ea6ff, outgoingAccentColor: nil, messageColors: [], animateMessageColors: false, wallpaper: .builtin(WallpaperSettings()))
+        return TelegramTheme(id: 7_776_900, accessHash: 0, slug: "CheckNight", emoticon: nil, title: "Check Night", file: nil, settings: [settings], isCreator: false, isDefault: false, installCount: nil)
+    }
+
     public static func folderCount(_ id: Int32) -> Int? { isOn ? id == people ? 12 : 128 : nil }
 
     private static func user(_ id: Int64) -> EnginePeer.Id { .init(namespace: Namespaces.Peer.CloudUser, id: ._internalFromInt64Value(id)) }
