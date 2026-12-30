@@ -48,6 +48,9 @@ final class FolderSettingsPage: LoomAppDataHost, LoomBoundLibrary {
             (self.filters, self.featured) = (filters, featured)
             let isPremium = context.isPremium
             let rows: [Value] = counted.0.filter { isPremium || !$0.0.isAllChats }.map { filter, count in
+                #if DEBUG || SAMPLE_ACCOUNT
+                let count = CheckSample.folderCount(filter.folderId) ?? count
+                #endif
                 let icon = FolderIcon(filter)
                 return ["id": .string(String(filter.folderId)), "icon": .string(icon.settingsImage), "iconWidth": .int(Int(sidebarFolderImage(icon.emoticon.iconName).size.width)),
                         "tagColor": .string(filter.data?.color.map { theme.colors.peerColors(Int($0.rawValue)).bottom.hexString } ?? ""),

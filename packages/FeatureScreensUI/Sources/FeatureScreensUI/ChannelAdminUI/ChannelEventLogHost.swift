@@ -53,6 +53,16 @@ final class ChannelEventLogHost: LoomAppDataHost, LoomBoundLibrary {
 
     func observe(_ request: LoomReadRequest, call: LoomCall, update: @escaping (Value) -> Void) -> () -> Void {
         guard case let .recentActionsHistory(query, flags, admins) = request.fields else { return {} }
+        #if DEBUG || SAMPLE_ACCOUNT
+        if CheckSample.isOn, peer.id == CheckSample.forum {
+            let peers = context.engine.data.get(TelegramEngine.EngineData.Item.Peer.Peer(id: CheckSample.anna), TelegramEngine.EngineData.Item.Peer.Peer(id: CheckSample.boris)) |> deliverOnMainQueue
+            let sample = peers.start(next: { actor, member in
+                guard let actor, let member else { return }
+                update(AdminLogPage(events: AdminLogFact.checkSample(actor: actor, member: member, date: Int32(Date().timeIntervalSince1970) - 600), more: false, complete: true).loomValue)
+            }), unbind = bind(call)
+            return { sample.dispose(); unbind() }
+        }
+        #endif
         let log = context.engine.peers.channelAdminEventLog(peerId: peer.id), unbind = bind(call)
         self.log = log
         let filter = ChannelAdminEventLogFilter(query: query.isEmpty ? nil : query, events: AdminLogEventsFlags(rawValue: UInt32(flags)), adminPeerIds: admins?.compactMap { Int64($0.text).map(EnginePeer.Id.init) })
