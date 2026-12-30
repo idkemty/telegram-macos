@@ -87,8 +87,7 @@
  },
  "calls-group-in-chat": {
   "bug": 157,
-  "build": "next6",
-  "before": false,
+  "build": "next9",
   "size": "1000x900",
   "steps": [
    "--open",
@@ -108,8 +107,7 @@
  },
  "calls-group-in-recent": {
   "bug": 157,
-  "build": "next6",
-  "before": false,
+  "build": "next9",
   "size": "1000x900",
   "steps": [
    "--open",
@@ -129,8 +127,7 @@
  },
  "post-statistics-reactions": {
   "bug": 163,
-  "build": "next6",
-  "before": false,
+  "build": "next9",
   "steps": [
    "--open",
    "chat.screen",
@@ -158,8 +155,7 @@
  },
  "suggested-post-amount": {
   "bug": 168,
-  "build": "next6",
-  "before": false,
+  "build": "next9",
   "steps": [
    "--open",
    "chat.screen",
@@ -209,8 +205,7 @@
  },
  "edit-clip-link": {
   "bug": 181,
-  "build": "next8",
-  "before": false,
+  "build": "next9",
   "steps": [
    "--open",
    "chat.screen",
@@ -343,8 +338,7 @@
  },
  "voice-transcribe-label": {
   "bug": 77,
-  "build": "next6",
-  "before": false,
+  "build": "next9",
   "size": "1000x1200",
   "steps": [
    "--open",
@@ -355,5 +349,385 @@
    "6"
   ],
   "see": "На картинке разницы нет: смотреть в файле дерева. У кнопки расшифровки голосового раньше не было подписи (label), теперь Convert to Text. run.py подписи не ищет, проверять поиском по файлу"
+ },
+ "imported-names": {
+  "bug": 190,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302743438",
+   "--wait",
+   "6"
+  ],
+  "size": "1000x1400",
+  "words": [
+   "Ada Lovelace",
+   "Alan Turing"
+  ],
+  "see": "Check Imported: у перенесённых сообщений стоят имя и время автора из другого приложения (Ada Lovelace, Alan Turing, Boris Check) вместо Anna Check и времени переноса"
+ },
+ "mention-narrow-list": {
+  "bug": 135,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--mouse-down",
+   "299,700",
+   "--wait",
+   "1",
+   "--mouse-drag",
+   "180,700",
+   "--wait",
+   "1",
+   "--mouse-drag",
+   "72,700",
+   "--wait",
+   "1",
+   "--mouse-up",
+   "72,700",
+   "--wait",
+   "2"
+  ],
+  "size": "1000x1700",
+  "see": "Список чатов сужен до картинок: у Check Mention был только счётчик 1, стал ещё значок упоминания @ (id avatar-mark-…). Чат внизу списка, поэтому окно высокое. Координаты прикинуты: граница списка x=299 тянется до 72"
+ },
+ "slow-mode-label": {
+  "bug": 107,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "8597710725",
+   "--wait",
+   "6",
+   "--click",
+   "650,768",
+   "--wait",
+   "1",
+   "--type",
+   "Hello",
+   "--wait",
+   "1"
+  ],
+  "see": "На картинке разницы нет, смотреть label кнопки отправки в дереве: был обратный отсчёт, стало Slow Mode is active. Вторая половина правки (цена в Check Paid Messages, peer 8597710724) лежит только в value, в дереве её нет"
+ },
+ "bot-bar-labels": {
+  "bug": 94,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7776007",
+   "--wait",
+   "6"
+  ],
+  "see": "Чат Elena With a Bot, полоса бота под шапкой. На картинке разницы нет, смотреть дерево: у фото бота появились label Profile Photo и role button"
+ },
+ "film-quality-badge": {
+  "bug": 151,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302743439",
+   "--wait",
+   "6",
+   "--click",
+   "480,620",
+   "--wait",
+   "3",
+   "--tap",
+   "options",
+   "--wait",
+   "1",
+   "--type",
+   "360",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2"
+  ],
+  "size": "1000x900",
+  "words": [
+   "SD",
+   "L"
+  ],
+  "ids": [
+   "videoQualityBadge"
+  ],
+  "see": "Фильм 720x408 и 1440x816, выбрано 360p: на шестерёнке был значок SD, стал L. Координаты прикинуты: 480,620 фильм внизу чата Check Samples. Если меню закрылось без выбора, значка не будет в обеих программах"
+ },
+ "film-seek-preview": {
+  "bug": 177,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302743442",
+   "--wait",
+   "6",
+   "--click",
+   "480,620",
+   "--wait",
+   "4",
+   "--hover",
+   "640,853",
+   "--wait",
+   "2",
+   "--hover",
+   "645,853",
+   "--wait",
+   "2"
+  ],
+  "size": "1000x900",
+  "ids": [
+   "previewCard"
+  ],
+  "see": "Нужен video.mp4 в папке --sample. Курсор на полосе фильма в 3 секунды: время над ней округлялось вверх, стало той секундой, куда попадёт нажатие. Координаты прикинуты: 480,620 фильм, 640,853 полоса, посчитано по коду. Картинка в картинке не снята: это отдельное окно"
+ },
+ "story-strip-channel-menu": {
+  "bug": 172,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--tap",
+   "stories-expand",
+   "--wait",
+   "2",
+   "--menu",
+   "100,95",
+   "--wait",
+   "1"
+  ],
+  "env": {
+   "TG_OFFLINE_SEED_STORIES": "1"
+  },
+  "words": [
+   "Hide My View"
+  ],
+  "see": "Лента историй раскрыта, меню канала Check Channel: был пункт Hide My View, его не стало. Координаты прикинуты: 100,95 второй кружок ленты"
+ },
+ "stories-pinned-can-unpin": {
+  "bug": 101,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--click",
+   "650,768",
+   "--wait",
+   "1",
+   "--type",
+   "tg://settings/my-stories",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2",
+   "--click",
+   "830,722",
+   "--wait",
+   "3",
+   "--tap",
+   "more",
+   "--wait",
+   "1",
+   "--key",
+   "down",
+   "--wait",
+   "1",
+   "--key",
+   "down",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2",
+   "--click",
+   "360,200",
+   "--wait",
+   "1"
+  ],
+  "env": {
+   "TG_OFFLINE_SEED_STORIES": "1"
+  },
+  "ids": [
+   "pin"
+  ],
+  "see": "Мои истории, выбрана закреплённая: в панели внизу кнопка была «закрепить», стала «открепить» (label Unpin). Координаты прикинуты: 360,200 первая история, 830,722 ссылка в чате"
+ },
+ "song-without-tags": {
+  "bug": 165,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302743441",
+   "--wait",
+   "6",
+   "--click",
+   "392,712",
+   "--wait",
+   "3",
+   "--tap",
+   "track",
+   "--wait",
+   "2"
+  ],
+  "ids": [
+   "title",
+   "playlist"
+  ],
+  "see": "Нужен audio.m4a в папке --sample. Большой плеер, песня без тегов: имя Interview.m4a стояло дважды, стало один раз. Координаты прикинуты: 392,712 кнопка песни внизу чата Check Music"
+ },
+ "playlist-current-song": {
+  "bug": 113,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302743441",
+   "--wait",
+   "6",
+   "--click",
+   "392,712",
+   "--wait",
+   "3",
+   "--tap",
+   "track",
+   "--wait",
+   "2"
+  ],
+  "ids": [
+   "playlist"
+  ],
+  "see": "Нужен audio.m4a в папке --sample. На картинке разницы нет, смотреть дерево: у играющей строки списка появилось selected. Координаты как в song-without-tags"
+ },
+ "invite-cards-real": {
+  "bug": 122,
+  "build": "next9",
+  "size": "1000x1400",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302743439",
+   "--wait",
+   "6"
+  ],
+  "words": [
+   "REQUEST TO JOIN",
+   "VIEW GROUP"
+  ],
+  "see": "Check Samples, две карточки приглашений: на обеих была кнопка REQUEST TO JOIN, осталась только у Asks before joining, у Open to everybody стало VIEW GROUP"
+ },
+ "supplied-repost-privacy-row": {
+  "bug": 105,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "stories.privacy",
+   "--wait",
+   "6"
+  ],
+  "supply": {
+   "packages/StoriesUI/Sources/StoriesUI/Loom/stories.privacy.loom": {
+    "mode": "share",
+    "ready": true,
+    "saved": null,
+    "account": {
+     "self": "7770001",
+     "senders": [
+      {
+       "id": "7770001",
+       "title": "Media Lab",
+       "avatar": "peer:7770001",
+       "kind": "user"
+      }
+     ],
+     "friends": [],
+     "hidden": {},
+     "blocked": [],
+     "captionLimit": 2048
+    },
+    "names": {},
+    "audiences": {
+     "everyone": [],
+     "contacts": [],
+     "friends": [],
+     "selected": []
+    },
+    "privacy": {
+     "selected": "selected",
+     "sendAs": "7770001",
+     "screenshots": true,
+     "pin": true
+    }
+   }
+  },
+  "words": [
+   "choose"
+  ],
+  "ids": [],
+  "see": "Репост истории, выбраны люди, но никто не отмечен: в строке Privacy справа было пусто, стало choose. Состояние подставлено"
+ },
+ "supplied-call-bar-microphone": {
+  "bug": 103,
+  "build": "next9",
+  "size": "640x120",
+  "steps": [
+   "--open",
+   "calls.navigationbar",
+   "--wait",
+   "6"
+  ],
+  "supply": {
+   "packages/CallsUI/Sources/CallsUI/Loom/calls.navigationbar.loom": {
+    "viewWidth": 640,
+    "width": 616,
+    "waveBaseHeight": 37,
+    "hostHeight": 47,
+    "bar": {
+     "group": true,
+     "title": "Design sync",
+     "enabled": true,
+     "muted": true,
+     "isConnected": true,
+     "isSpeaking": false,
+     "canUnmute": false,
+     "flatWaves": false
+    }
+   }
+  },
+  "ids": [
+   "mute"
+  ],
+  "see": "Полоса группового звонка, говорить нельзя: значок микрофона был яркий, как рабочий, стал бледнее. Состояние подставлено"
  }
 }

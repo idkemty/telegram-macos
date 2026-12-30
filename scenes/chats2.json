@@ -1,0 +1,321 @@
+{
+ "supplied-downloads-delete-asks": {
+  "bug": 170,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chatlist.downloads",
+   "--wait",
+   "6",
+   "--menu",
+   "500,95",
+   "--wait",
+   "1",
+   "--type",
+   "Delete",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2"
+  ],
+  "words": [
+   "Media and documents will stay in the cloud"
+  ],
+  "ids": [],
+  "see": "Загрузки, правый щелчок по файлу, Delete: раньше файл удалялся без вопроса (на снимке ничего нет), теперь сначала вопрос с именем файла. Подставлен список из двух скачанных файлов, самих файлов нет. 500,95 (строка файла) прикинуто",
+  "supply": {
+   "packages/ChatListUI/Sources/ChatListUI/Loom/chatlist.downloads.loom": {
+    "data": {
+     "ready": true,
+     "active": [],
+     "recent": [
+      {
+       "id": "r1_0_1",
+       "fileName": "Report.pdf",
+       "size": 1572864,
+       "timestamp": 1798500000,
+       "thumb": "media:r1_0_1",
+       "previewCount": 0,
+       "status": "local",
+       "progress": 0,
+       "copyProtected": false,
+       "canForward": true
+      },
+      {
+       "id": "r1_0_2",
+       "fileName": "Photo album.zip",
+       "size": 5242880,
+       "timestamp": 1798500000,
+       "thumb": "media:r1_0_2",
+       "previewCount": 0,
+       "status": "local",
+       "progress": 0,
+       "copyProtected": false,
+       "canForward": true
+      }
+     ]
+    }
+   }
+  }
+ },
+ "supplied-topic-refused": {
+  "bug": 121,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "8597710712",
+   "--wait",
+   "6",
+   "--tap",
+   "cluster|menu",
+   "--wait",
+   "1",
+   "--type",
+   "New Topic",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "3",
+   "--tap",
+   "name",
+   "--wait",
+   "1",
+   "--type",
+   "Plans",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2"
+  ],
+  "words": [
+   "Couldn't create the topic: generic",
+   "An error occurred, please try again later."
+  ],
+  "ids": [],
+  "see": "Check Forum, новая тема, сервер отказал: раньше «Couldn't create the topic: generic», теперь «An error occurred, please try again later.», имя темы на месте. Подставлен сам отказ generic вместо запроса к серверу",
+  "supply": {
+   "packages/ChannelSettingsUI/Sources/ChannelSettingsUI/Loom/forum.topic.loom": {
+    "replace": {
+     "try {\n                let isNew = purpose == \"create\"": "if false {\n                let isNew = purpose == \"create\"",
+     "} catch err {\n                setSaving(false)": "}\n            if true {\n                let err = \"generic\"\n                setSaving(false)"
+    }
+   }
+  }
+ },
+ "supplied-tag-opens-premium": {
+  "bug": 123,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770001",
+   "--wait",
+   "6",
+   "--tap",
+   "cluster|search",
+   "--wait",
+   "2",
+   "--tap",
+   "tag.work",
+   "--wait",
+   "1"
+  ],
+  "words": [
+   "Not Available"
+  ],
+  "ids": [
+   "tag.work"
+  ],
+  "see": "Избранное без Premium, поиск, нажатие на метку Work: раньше ничего, теперь путь к Premium (в учебной программе покупка закрыта, поэтому видна подсказка «Not Available»). Подставлена одна метка Work и её id",
+  "env": {
+   "TG_CHECK_6": ""
+  },
+  "supply": {
+   "packages/ChatUI/Sources/ChatUI/Loom/chat.header.part.search.loom": {
+    "replace": {
+     "p.isPremium == false ? [searchUnlockChip(p.unlock)] + p.tags : p.tags": "p.isPremium == false ? [searchUnlockChip(p.unlock)] + [[\"key\": \"8820001\", \"title\": \"Work\", \"titled\": true, \"count\": 3, \"selected\": false]] : p.tags",
+     "ns + \"tag.\" + t.key": "\"tag.work\""
+    }
+   }
+  }
+ },
+ "supplied-reactions-at-limit": {
+  "bug": 124,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302737596",
+   "--wait",
+   "6",
+   "--menu",
+   "430,714",
+   "--wait",
+   "2"
+  ],
+  "words": [],
+  "ids": [],
+  "see": "Message Lab, меню сообщения, на котором уже предельное число разных реакций: раньше в ряду над меню только два обычных эмодзи, теперь ещё три своих из Lab Emoji. Подставлены реакции сообщения и предел 5. 430,714 (нижнее сообщение) прикинуто",
+  "supply": {
+   "packages/ChatUI/Sources/ChatUI/Loom/chat.history.reaction-palette.loom": {
+    "replace": {
+     "output = reactionPalette(raw)": "output = reactionPalette([...raw, \"tags\": false, \"channel\": false, \"stars\": false, \"allowedKind\": \"all\", \"limit\": 5, \"onMessage\": map(slice(raw.enabled, 0, 2), r => [\"source\": \"message\", \"kind\": \"builtin\", \"key\": r.key]) + [[\"source\": \"message\", \"kind\": \"custom\", \"value\": 8820001], [\"source\": \"message\", \"kind\": \"custom\", \"value\": 8820002], [\"source\": \"message\", \"kind\": \"custom\", \"value\": 8820003]]])"
+    }
+   }
+  }
+ },
+ "supplied-emoji-set-in-saved": {
+  "bug": 128,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770001",
+   "--wait",
+   "6",
+   "--click",
+   "650,768",
+   "--wait",
+   "1",
+   "--type",
+   "tg://addemoji?set=labemoji",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2",
+   "--click",
+   "830,722",
+   "--wait",
+   "3",
+   "--tap",
+   "emoji.8800002.8820001",
+   "--wait",
+   "2"
+  ],
+  "words": [
+   "Subscribe to Telegram Premium"
+  ],
+  "ids": [],
+  "see": "Избранное без Premium, окно набора Lab Emoji, нажатие на эмодзи: раньше просьба о Premium, теперь эмодзи вставлен в поле. Подставлено, что все эмодзи набора только для Premium. 830,722 (отправленная ссылка внизу чата) прикинуто",
+  "env": {
+   "TG_CHECK_6": ""
+  },
+  "supply": {
+   "packages/EntertainmentUI/Sources/EntertainmentUI/Loom/stickers.set.loom": {
+    "replace": {
+     "[\"files\": uniqueById(pack.files)]": "[\"files\": map(uniqueById(pack.files), file => [...file, \"premiumEmoji\": true])]"
+    }
+   }
+  }
+ },
+ "supplied-saved-chats-pin-limit": {
+  "bug": 129,
+  "build": "next9",
+  "steps": [
+   "--open",
+   "chatlist.savedpeers",
+   "--wait",
+   "6",
+   "--menu",
+   "500,410",
+   "--wait",
+   "1",
+   "--type",
+   "Pin",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2"
+  ],
+  "words": [
+   "you can only pin 5 topics",
+   "Limit Reached"
+  ],
+  "ids": [],
+  "see": "Список чатов в «Избранном», закреплено пять, закрепляется шестой (Films, внизу): раньше «you can only pin 5 topics», теперь «Limit Reached». Текст про 5 и 100 чатов виден только там, где Premium можно купить, в учебной программе покупка закрыта. Подставлены шесть чатов и отказ с числом 5. 500,410 (шестая строка) прикинуто",
+  "env": {
+   "TG_CHECK_6": ""
+  },
+  "supply": {
+   "packages/ChatListUI/Sources/ChatListUI/Loom/chatlist.savedpeers.loom": {
+    "data": {
+     "ready": true,
+     "items": [
+      {
+       "id": "1",
+       "threadId": "1",
+       "title": "Films",
+       "pinned": false,
+       "avatar": "icon.newChatCamera",
+       "text": "Saved here",
+       "date": ""
+      },
+      {
+       "id": "2",
+       "threadId": "2",
+       "title": "Music",
+       "pinned": true,
+       "avatar": "icon.newChatCamera",
+       "text": "Saved here",
+       "date": ""
+      },
+      {
+       "id": "3",
+       "threadId": "3",
+       "title": "Recipes",
+       "pinned": true,
+       "avatar": "icon.newChatCamera",
+       "text": "Saved here",
+       "date": ""
+      },
+      {
+       "id": "4",
+       "threadId": "4",
+       "title": "Work",
+       "pinned": true,
+       "avatar": "icon.newChatCamera",
+       "text": "Saved here",
+       "date": ""
+      },
+      {
+       "id": "5",
+       "threadId": "5",
+       "title": "Books",
+       "pinned": true,
+       "avatar": "icon.newChatCamera",
+       "text": "Saved here",
+       "date": ""
+      },
+      {
+       "id": "6",
+       "threadId": "6",
+       "title": "Travel",
+       "pinned": true,
+       "avatar": "icon.newChatCamera",
+       "text": "Saved here",
+       "date": ""
+      }
+     ]
+    },
+    "replace": {
+     "try { await savedMessages.togglePin(chat.id) } catch err {": "let err = \"5\"\n            if true {"
+    }
+   }
+  }
+ }
+}
