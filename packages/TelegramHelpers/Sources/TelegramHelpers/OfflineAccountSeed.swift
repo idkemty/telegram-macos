@@ -52,7 +52,10 @@ public enum OfflineAccountSeed {
         disposable.set((proxy |> map { _ in } |> then(.complete() |> delay(1.5, queue: .mainQueue())) |> then(seed) |> then(populate) |> then(switchAccount)).start(completed: {
             NSLog("OfflineAccountSeed: switched to the offline account")
             stress?.start(accounts)
-            if CheckSample.isOn { countCheckTraffic(accounts) }
+            if CheckSample.isOn {
+                countCheckTraffic(accounts)
+                countCheckDownload(accounts)
+            }
             if ProcessInfo.processInfo.environment["TG_OFFLINE_SEED_ONLINE"] == "1" { disposable.set(stayOnline(accounts).start()) }
         }))
     }
@@ -342,9 +345,9 @@ public enum OfflineAccountSeed {
         transaction.closeHistoryRange(peerId: channelId, threadId: nil, namespace: Namespaces.Message.Cloud, space: .everywhere, range: 1 ... Int32.max)
     }
 
-    static func sampleStory(peerId: EnginePeer.Id, id: Int32, media: EngineRawMedia, text: String, timestamp: Int32, expiration: Int32) -> Stories.StoredItem {
-        return .item(Stories.Item(id: id, timestamp: timestamp, expirationTimestamp: expiration, media: media, alternativeMediaList: [], mediaAreas: [], text: text, entities: [], views: nil, privacy: nil, isPinned: false, isExpired: false,
-                                  isPublic: false, isCloseFriends: false, isContacts: false, isSelectedContacts: false, isForwardingDisabled: false, isEdited: false, isMy: false, myReaction: nil, forwardInfo: nil, music: nil, authorId: peerId, folderIds: nil))
+    static func sampleStory(peerId: EnginePeer.Id, id: Int32, media: EngineRawMedia, text: String, timestamp: Int32, expiration: Int32, isPinned: Bool = false, isPublic: Bool = false, isMy: Bool = false) -> Stories.StoredItem {
+        return .item(Stories.Item(id: id, timestamp: timestamp, expirationTimestamp: expiration, media: media, alternativeMediaList: [], mediaAreas: [], text: text, entities: [], views: nil, privacy: nil, isPinned: isPinned, isExpired: false,
+                                  isPublic: isPublic, isCloseFriends: false, isContacts: false, isSelectedContacts: false, isForwardingDisabled: false, isEdited: false, isMy: isMy, myReaction: nil, forwardInfo: nil, music: nil, authorId: peerId, folderIds: nil))
     }
 
     static func representation(_ item: Item, size: PixelDimensions = PixelDimensions(width: 640, height: 360), bytes: Int? = nil, video: Bool = false) -> TelegramMediaImageRepresentation {
@@ -368,7 +371,7 @@ public enum OfflineAccountSeed {
         }
         transaction.updatePeersInternal(peers, update: { _, updated in updated })
         let subscriptions = EngineCodableEntry(Stories.SubscriptionsState(opaqueState: "offline-lab", refreshId: 0, hasMore: false))
-        transaction.replaceAllStorySubscriptions(key: .filtered, state: subscriptions, peerIds: peers.prefix(16).map(\.id))
+        transaction.replaceAllStorySubscriptions(key: .filtered, state: subscriptions, peerIds: (CheckSample.isOn ? [CheckSample.news, CheckSample.manyMember] : []) + peers.prefix(16).map(\.id))
         transaction.replaceAllStorySubscriptions(key: .hidden, state: subscriptions, peerIds: peers.suffix(4).map(\.id))
 
         var messages: [EngineTestStoreMessage] = []
@@ -393,6 +396,7 @@ public enum OfflineAccountSeed {
             transaction.closeHistoryRange(peerId: peer.id, threadId: nil, namespace: Namespaces.Message.Cloud, space: .everywhere, range: 1 ... Int32.max)
         }
         _ = transaction.addMessages(messages, location: .UpperHistoryBlock)
+        if CheckSample.isOn { storeCheckStories(transaction, timestamp: timestamp) }
     }
 }
 #endif

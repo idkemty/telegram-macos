@@ -23,6 +23,41 @@ extension OfflineAccountSeed {
     static func storeCheckEmoji(_ engine: TelegramEngineUnauthorized) {
         guard let emoji = checkEmoji.first else { return }
         engine.resources.storeResourceData(id: EngineMediaResource.Id(resource(emoji).id), data: spinningCircles, synchronous: true)
+        engine.resources.storeResourceData(id: EngineMediaResource.Id(resource(downloaded).id), data: Data(count: downloadedSize), synchronous: true)
+    }
+
+    private static let downloaded = Item(id: 9_981, fixture: "Archive.zip"), downloadedSize = 3_000_000
+
+    /// Files of a chat are counted in Storage Usage only when the storage knows the message they came with.
+    static func countCheckDownload(_ accounts: OpenAccounts) {
+        _ = (accounts.states |> filter { $0.primary?.peerId == selfId } |> take(1)).start(next: { state in
+            guard let box = state.primary?.postbox.mediaBox.storageBox else { return }
+            let id = Data(resource(downloaded).id.stringRepresentation.utf8)
+            box.add(reference: .init(peerId: CheckSample.samples.toInt64(), messageNamespace: UInt8(Namespaces.Message.Cloud), messageId: 1), to: id, contentType: MediaResourceUserContentType.file.rawValue)
+            box.update(id: id, size: Int64(downloadedSize))
+        })
+    }
+
+    private struct StoryListHead: Codable {
+        let items: [Stories.StoredItem], pinnedIds: [Int32], totalCount: Int32, folders: [String]
+    }
+
+    static func storeCheckStories(_ transaction: EngineTestTransaction, timestamp: Int32) {
+        for (index, owner) in [CheckSample.news, CheckSample.manyMember].enumerated() {
+            let expiration = timestamp + 86_400
+            let story = sampleStory(peerId: owner, id: 1, media: picture(items[0]), text: index == 0 ? "A story of a channel" : "A story of a group", timestamp: timestamp - 30 - Int32(index) * 10, expiration: expiration, isPublic: true)
+            guard let entry = EngineCodableEntry(story), let state = EngineCodableEntry(Stories.PeerState(maxReadId: 0)) else { continue }
+            transaction.setStoryItems(peerId: owner, items: [EngineStoredStoryEntry(value: entry, id: 1, expirationTimestamp: expiration, isCloseFriends: false, isLiveStream: false)])
+            transaction.setPeerStoryState(peerId: owner, state: EngineStoredStoryPeerState(entry: state, maxSeenId: 0))
+        }
+        let own = (1 ... 3 as ClosedRange<Int32>).reversed().map { id in
+            sampleStory(peerId: selfId, id: id, media: picture(items[Int(id) % 2]), text: id == 3 ? "My story" : "My pinned story \(id)", timestamp: timestamp - 200_000 + id * 60, expiration: timestamp - 100_000 + id * 60, isPinned: true, isPublic: true, isMy: true)
+        }
+        guard let head = EngineCodableEntry(StoryListHead(items: own, pinnedIds: [2, 1], totalCount: Int32(own.count), folders: [])) else { return }
+        let key = EngineRawValueBoxKey(length: 9)
+        key.setInt64(0, value: selfId.toInt64())
+        key.setInt8(8, value: 0)
+        transaction.putItemCacheEntry(id: EngineItemCacheEntryId(collectionId: Namespaces.CachedItemCollection.cachedPeerStoryListHeads, key: key), entry: head)
     }
 
     private static func storeCheckFolders(_ transaction: EngineTestTransaction) {
@@ -59,9 +94,9 @@ extension OfflineAccountSeed {
         let anna = Check.anna, boris = Check.boris
 
         func store(_ peerId: EnginePeer.Id, _ number: Int32, from author: EnginePeer.Id, _ text: String = "", namespace: Int32 = Namespaces.Message.Cloud, date: Int32? = nil, thread: Int64? = nil,
-                   tags: EngineMessage.Tags = [], globalTags: EngineMessage.GlobalTags = [], attributes: [EngineMessage.Attribute] = [], media: [EngineRawMedia] = []) -> EngineTestStoreMessage {
+                   tags: EngineMessage.Tags = [], globalTags: EngineMessage.GlobalTags = [], attributes: [EngineMessage.Attribute] = [], media: [EngineRawMedia] = [], forward: EngineLocalMessageForwardInfo? = nil) -> EngineTestStoreMessage {
             EngineTestStoreMessage(id: EngineMessage.Id(peerId: peerId, namespace: namespace, id: number), customStableId: nil, globallyUniqueId: nil, groupingKey: nil, threadId: thread,
-                         timestamp: date ?? timestamp - 3600 + number * 60, flags: author == selfId ? [] : [.Incoming], tags: tags, globalTags: globalTags, localTags: [], forwardInfo: nil,
+                         timestamp: date ?? timestamp - 3600 + number * 60, flags: author == selfId ? [] : [.Incoming], tags: tags, globalTags: globalTags, localTags: [], forwardInfo: forward,
                          authorId: author, text: text, attributes: attributes, media: media)
         }
         func add(_ messages: [EngineTestStoreMessage], to peerId: EnginePeer.Id, threads: [Int64?] = [nil], pinned: Bool = false) {
@@ -77,16 +112,19 @@ extension OfflineAccountSeed {
             transaction.updatePeerChatListInclusion(peerId, inclusion: .ifHasMessagesOrOneOf(groupId: archived ? Namespaces.PeerGroup.archive : .root, pinningIndex: nil, minTimestamp: nil))
         }
         func channel(_ channelId: EnginePeer.Id, title: String, info: TelegramChannelInfo = .group(TelegramChannelGroupInfo(flags: [])), flags: TelegramChannelFlags = [], rights: TelegramChatAdminRightsFlags? = nil,
-                     banned: TelegramChatBannedRightsFlags = [], linked: EnginePeer.Id? = nil, members: Int32 = 4, cached: CachedChannelFlags = [.canDisplayParticipants]) {
+                     banned: TelegramChatBannedRightsFlags = [], linked: EnginePeer.Id? = nil, members: Int32 = 4, cached: CachedChannelFlags = [.canDisplayParticipants],
+                     price: Int64? = nil, slowMode: Int32? = nil) {
+            let stars = price.map { StarsAmount(value: $0, nanos: 0) }
             let channel = TelegramChannel(id: channelId, accessHash: .personal(channelId.toInt64()), title: title, username: nil, photo: [], creationDate: timestamp - 7200, version: 0,
                                           participationStatus: .member, info: info, flags: flags, restrictionInfo: nil, adminRights: rights.map { TelegramChatAdminRights(rights: $0) }, bannedRights: nil,
                                           defaultBannedRights: TelegramChatBannedRights(flags: banned, untilDate: .max), usernames: [], storiesHidden: nil, nameColor: nil,
                                           backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, emojiStatus: nil, approximateBoostLevel: nil,
-                                          subscriptionUntilDate: nil, verificationIconFileId: nil, sendPaidMessageStars: nil, linkedMonoforumId: linked)
+                                          subscriptionUntilDate: nil, verificationIconFileId: nil, sendPaidMessageStars: stars, linkedMonoforumId: linked)
             transaction.updatePeersInternal([channel], update: { _, updated in updated })
             transaction.updatePeerCachedData(peerIds: [channelId]) { _, _ in
                 CachedChannelData().withUpdatedFlags(cached).withUpdatedMembersHidden(.known(PeerMembersHidden(value: false)))
                     .withUpdatedParticipantsSummary(.init(memberCount: members, adminCount: 2, bannedCount: nil, kickedCount: nil))
+                    .withUpdatedSendPaidMessageStars(stars).withUpdatedSlowModeTimeout(slowMode).withUpdatedSlowModeValidUntilTimestamp(slowMode.map { timestamp + $0 })
             }
             show(channelId)
         }
@@ -235,7 +273,66 @@ extension OfflineAccountSeed {
         _ = transaction.addMessages(replies.map { store(selfId, $0.0, from: selfId, $0.1, namespace: Namespaces.Message.QuickReplyCloud, thread: Int64($0.0)) }, location: .Random)
 
         show(Check.dora, archived: true)
-        add([store(Check.dora, 1, from: Check.dora, "This chat is in the archive")], to: Check.dora)
+        func from(_ name: String?, _ user: EnginePeer.Id? = nil, sent: Int32) -> EngineLocalMessageForwardInfo {
+            EngineLocalMessageForwardInfo(authorId: user, sourceId: nil, sourceMessageId: nil, date: sent, authorSignature: name, psaType: nil, flags: [.isImported])
+        }
+        // Older than the chats above, so that the chat list keeps its first rows.
+        let old = timestamp - 80_000
+        func moved(_ number: Int32, to peerId: EnginePeer.Id, by author: EnginePeer.Id = anna, _ text: String = "", _ forward: EngineLocalMessageForwardInfo?, attributes: [EngineMessage.Attribute] = [], media: [EngineRawMedia] = []) -> EngineTestStoreMessage {
+            store(peerId, number, from: author, text, date: old + number, tags: media.isEmpty ? [] : media[0] is TelegramMediaImage ? [.photoOrVideo, .photo] : .file, attributes: attributes, media: media, forward: forward)
+        }
+        group(Check.imported, title: "Check Imported", about: "Messages from another app, added by Anna", created: old - 7200, transaction: transaction, timestamp: timestamp)
+        let longAgo = timestamp - 40 * 86_400, yesterday = timestamp - 86_400
+        let paper = file(items[4], id: 9_971, mimeType: "application/pdf", size: 4_096, attributes: [.FileName(fileName: "Plan.pdf")])
+        add([
+            moved(1, to: Check.imported, "Hello from the other app", from("Ada Lovelace", sent: longAgo)),
+            moved(2, to: Check.imported, "Two messages of Ada in a row", from("Ada Lovelace", sent: longAgo + 60)),
+            moved(3, to: Check.imported, "Boris is found by his number", from(nil, boris, sent: longAgo + 120)),
+            moved(4, to: Check.imported, "", from("Alan Turing", sent: yesterday), media: [picture(items[0], id: 9_972)]),
+            moved(5, to: Check.imported, "A photo with a caption", from("Alan Turing", sent: yesterday + 60), media: [picture(items[1], id: 9_973)]),
+            moved(6, to: Check.imported, "", from("Ada Lovelace", sent: yesterday + 120), media: [paper]),
+            moved(7, to: Check.imported, "Written when it was imported", from("Ada Lovelace", sent: old + 7)),
+            moved(8, to: Check.imported, "Anna's own message, not imported", nil),
+            moved(9, to: Check.imported, by: selfId, "My reply to Ada", nil, attributes: [ReplyMessageAttribute(messageId: EngineMessage.Id(peerId: Check.imported, namespace: Namespaces.Message.Cloud, id: 1), threadMessageId: nil, quote: nil, isQuote: false, innerSubject: nil)])
+        ], to: Check.imported)
+        add([moved(1, to: Check.dora, by: Check.dora, "An imported message in a private chat", from("Dora Check", sent: longAgo)), moved(2, to: Check.dora, by: Check.dora, "This chat is in the archive", nil)], to: Check.dora)
+
+        func film(_ id: Int64, width: Int32, height: Int32, codec: String?, name: String, others: [TelegramMediaFile] = []) -> TelegramMediaFile {
+            TelegramMediaFile(fileId: EngineMedia.Id(namespace: Namespaces.Media.LocalFile, id: id), partialReference: nil, resource: resource(items[2]), previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: "video/mp4", size: 311_487,
+                              attributes: [.Video(duration: 3, size: PixelDimensions(width: width, height: height), flags: [.supportsStreaming], preloadSize: nil, coverTime: nil, videoCodec: codec), .FileName(fileName: name)], alternativeRepresentations: others)
+        }
+        let sizes = [(9_982, 1440, 816), (9_983, 720, 408)] as [(Int64, Int32, Int32)]
+        let qualities = sizes.flatMap { id, width, height in
+            [film(id, width: width, height: height, codec: "h264", name: "film.mp4"), file(items[2], id: id + 10, mimeType: "application/x-mpegurl", size: 512, attributes: [.FileName(fileName: "mtproto:\(id)")])]
+        }
+        func groupCard(_ id: Int64, _ url: String, type: String, title: String) -> TelegramMediaWebpage { webpage(id, url: url, type: type, site: "Telegram", title: title, text: "You are invited to this group") }
+        let samples: [(String, EngineRawMedia, EngineMessage.Tags)] = [
+            ("A downloaded file", file(downloaded, mimeType: "application/zip", size: downloadedSize, attributes: [.FileName(fileName: downloaded.fixture)]), .file),
+            ("", TelegramMediaMap(latitude: 50.087654321098765, longitude: 14.421098765432109, heading: nil, accuracyRadius: nil, venue: nil), []),
+            ("https://t.me/+CheckRequest", groupCard(9_984, "https://t.me/+CheckRequest", type: "telegram_megagroup_request", title: "Asks before joining"), .webPage),
+            ("https://t.me/+CheckOpen", groupCard(9_985, "https://t.me/+CheckOpen", type: "telegram_megagroup", title: "Open to everybody"), .webPage),
+            ("A film in two qualities", film(9_986, width: 1440, height: 816, codec: nil, name: "film.mp4", others: qualities), [.photoOrVideo, .video])
+        ]
+        group(Check.samples, title: "Check Samples", about: "A file, a place, two invitations and a film", created: old - 7200, transaction: transaction, timestamp: timestamp)
+        add(samples.enumerated().map { index, sample in store(Check.samples, Int32(index + 1), from: anna, sample.0, date: old - 600 + Int32(index), tags: sample.2, media: [sample.1]) }, to: Check.samples)
+
+        channel(Check.paid, title: "Check Paid Messages", price: 25)
+        add([store(Check.paid, 1, from: anna, "A message here costs 25 Stars", date: old - 1200)], to: Check.paid)
+        channel(Check.slow, title: "Check Slow Mode", info: .group(TelegramChannelGroupInfo(flags: [.slowModeEnabled])), slowMode: 3600)
+        add([store(Check.slow, 1, from: anna, "One message an hour", date: old - 1300), store(Check.slow, 2, from: selfId, "My message of this hour", date: old - 1290)], to: Check.slow)
+
+        transaction.updatePeersInternal([user(Check.managed, "Elena", "With a Bot")], update: { _, updated in updated })
+        transaction.updatePeerCachedData(peerIds: [Check.managed]) { _, _ in
+            CachedUserData().withUpdatedPeerStatusSettings(PeerStatusSettings(flags: [], managingBot: .init(id: Check.bot, manageUrl: "https://example.com/manage", isPaused: false, canReply: true)))
+        }
+        show(Check.managed)
+        add([store(Check.managed, 1, from: Check.managed, "A bot answers in this chat", date: old - 1800)], to: Check.managed)
+
+        group(Check.mention, title: "Check Mention", about: "One unread message for you", created: old - 7200, transaction: transaction, timestamp: timestamp)
+        let call = "Media, look at this", name = [TextEntitiesMessageAttribute(entities: [MessageTextEntity(range: 0 ..< 5, type: .TextMention(peerId: selfId))]), ConsumablePersonalMentionMessageAttribute(consumed: false, pending: false)] as [EngineMessage.Attribute]
+        add([store(Check.mention, 1, from: anna, "Read before", date: old - 2400), store(Check.mention, 2, from: anna, call, date: old - 2390, tags: .unseenPersonalMessage, attributes: name)], to: Check.mention)
+        transaction.resetIncomingReadStates([Check.mention: [Namespaces.Message.Cloud: .idBased(maxIncomingReadId: 1, maxOutgoingReadId: 2, maxKnownId: 2, count: 1, markedUnread: false)]])
+        transaction.replaceMessageTagSummary(peerId: Check.mention, threadId: nil, tagMask: .unseenPersonalMessage, namespace: Namespaces.Message.Cloud, customTag: nil, count: 1, maxId: 2)
 
         let sticker = file(items[6], id: 9_920, mimeType: "application/x-tgsticker", size: 4_096, attributes: [.Sticker(displayText: "😀", packReference: nil, maskData: nil), .FileName(fileName: "sticker.tgs")])
         let scheduled = [timestamp + 86_400, 0x7ffffffe].enumerated().map { index, date in
