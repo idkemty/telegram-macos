@@ -143,6 +143,7 @@ extension OfflineAccountSeed {
         }
 
         storeCheckFolders(transaction)
+        storeReactions(transaction: transaction)
         transaction.updatePeersInternal([
             user(selfId, "Media", "Lab", flags: Check.isPremium ? [.isPremium] : []), user(anna, "Anna", "Check"), user(boris, "Boris", "Check"), user(Check.clara, "Clara", "Check"),
             user(Check.dora, "Dora", "Check"), user(Check.deleted, nil, nil), user(Check.bot, "Check", "Bot", botInfo: BotUserInfo(flags: [], inlinePlaceholder: nil))
