@@ -8,23 +8,19 @@
    "--peer",
    "8597710712",
    "--wait",
-   "6",
-   "--tap",
-   "cluster|menu",
+   "12",
+   "--menu",
+   "560,714",
    "--wait",
    "1",
    "--type",
-   "Edit",
+   "Select",
    "--wait",
    "1",
    "--key",
    "return",
    "--wait",
    "2",
-   "--click",
-   "560,714",
-   "--wait",
-   "1",
    "--click",
    "560,655",
    "--wait",
@@ -57,14 +53,14 @@
  },
  "menu-pinned-unpin": {
   "bug": 183,
-  "build": "next8",
+  "build": "next9",
   "steps": [
    "--open",
    "chat.screen",
    "--peer",
    "4302737596",
    "--wait",
-   "6",
+   "12",
    "--menu",
    "600,84",
    "--wait",
@@ -83,14 +79,14 @@
  },
  "menu-pinned-show-message": {
   "bug": 194,
-  "build": "next8",
+  "build": "next9",
   "steps": [
    "--open",
    "chat.screen",
    "--peer",
    "4302737596",
    "--wait",
-   "6",
+   "12",
    "--click",
    "926,84",
    "--wait",
@@ -113,14 +109,14 @@
  },
  "menu-list-clear-history-icon": {
   "bug": 194,
-  "build": "next8",
+  "build": "next9",
   "steps": [
    "--open",
    "chat.screen",
    "--peer",
    "7770002",
    "--wait",
-   "6",
+   "12",
    "--menu",
    "200,265",
    "--wait",
@@ -138,28 +134,14 @@
  },
  "share-chosen-deselect": {
   "bug": 141,
-  "build": "next6",
+  "build": "next9",
   "steps": [
    "--open",
-   "chat.screen",
-   "--peer",
-   "7770002",
+   "stickers.installed",
    "--wait",
-   "6",
-   "--click",
-   "650,768",
-   "--wait",
-   "1",
-   "--type",
-   "tg://msg_url?url=https://example.com",
-   "--wait",
-   "1",
-   "--key",
-   "return",
-   "--wait",
-   "2",
-   "--click",
-   "800,722",
+   "12",
+   "--tap",
+   "archived",
    "--wait",
    "3",
    "--tap",
@@ -177,35 +159,28 @@
   "ids": [
    "peer:7770001"
   ],
-  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url, отправленной в чат Alice; 800,722 (ссылка внизу чата) прикинуто. Избранное отмечено, правый щелчок по нему: раньше «Select», теперь «Deselect». 480,174 (первая строка) посчитано по коду для окна 1000x800",
+  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url: она подставлена строке Archived на странице Stickers. Избранное отмечено, правый щелчок по нему: раньше «Select», теперь «Deselect». 480,174 (первая строка) посчитано по коду для окна 1000x800",
   "env": {
    "TG_CHECK_6": ""
+  },
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/stickers.installed.loom": {
+    "replace": {
+     "ui.open(\"stickers.archived\")": "navigate.url(\"tg://msg_url?url=https://example.com\")"
+    }
+   }
   }
  },
  "share-saved-reminder": {
   "bug": 142,
-  "build": "next6",
+  "build": "next9",
   "steps": [
    "--open",
-   "chat.screen",
-   "--peer",
-   "7770002",
+   "stickers.installed",
    "--wait",
-   "6",
-   "--click",
-   "650,768",
-   "--wait",
-   "1",
-   "--type",
-   "tg://msg_url?url=https://example.com",
-   "--wait",
-   "1",
-   "--key",
-   "return",
-   "--wait",
-   "2",
-   "--click",
-   "800,722",
+   "12",
+   "--tap",
+   "archived",
    "--wait",
    "3",
    "--tap",
@@ -225,35 +200,28 @@
   "ids": [
    "sendButton"
   ],
-  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url, отправленной в чат Alice; 800,722 (ссылка внизу чата) прикинуто. Получатель только «Избранное», правый щелчок по кнопке отправки: раньше «Send Without Sound» и «Schedule Message», теперь одно «Set a Reminder». 648,675 (кнопка отправки) посчитано по коду",
+  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url: она подставлена строке Archived на странице Stickers. Получатель только «Избранное», правый щелчок по кнопке отправки: раньше «Send Without Sound» и «Schedule Message», теперь одно «Set a Reminder». 648,675 (кнопка отправки) посчитано по коду",
   "env": {
    "TG_CHECK_6": ""
+  },
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/stickers.installed.loom": {
+    "replace": {
+     "ui.open(\"stickers.archived\")": "navigate.url(\"tg://msg_url?url=https://example.com\")"
+    }
+   }
   }
  },
  "share-number-picks": {
   "bug": 192,
-  "build": "next8",
+  "build": "next9",
   "steps": [
    "--open",
-   "chat.screen",
-   "--peer",
-   "7770002",
+   "stickers.installed",
    "--wait",
-   "6",
-   "--click",
-   "650,768",
-   "--wait",
-   "1",
-   "--type",
-   "tg://msg_url?url=https://example.com",
-   "--wait",
-   "1",
-   "--key",
-   "return",
-   "--wait",
-   "2",
-   "--click",
-   "800,722",
+   "12",
+   "--tap",
+   "archived",
    "--wait",
    "3",
    "--key",
@@ -269,35 +237,28 @@
   "ids": [
    "sendButton"
   ],
-  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url, отправленной в чат Alice; 800,722 (ссылка внизу чата) прикинуто. Нажаты ⌘2 и ⌘3 (на Windows Ctrl): раньше ничего не происходило, теперь отмечены второй и третий чат",
+  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url: она подставлена строке Archived на странице Stickers. Нажаты ⌘2 и ⌘3 (на Windows Ctrl): раньше ничего не происходило, теперь отмечены второй и третий чат",
   "env": {
    "TG_CHECK_6": ""
+  },
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/stickers.installed.loom": {
+    "replace": {
+     "ui.open(\"stickers.archived\")": "navigate.url(\"tg://msg_url?url=https://example.com\")"
+    }
+   }
   }
  },
  "share-number-saved": {
   "bug": 192,
-  "build": "next8",
+  "build": "next9",
   "steps": [
    "--open",
-   "chat.screen",
-   "--peer",
-   "7770002",
+   "stickers.installed",
    "--wait",
-   "6",
-   "--click",
-   "650,768",
-   "--wait",
-   "1",
-   "--type",
-   "tg://msg_url?url=https://example.com",
-   "--wait",
-   "1",
-   "--key",
-   "return",
-   "--wait",
-   "2",
-   "--click",
-   "800,722",
+   "12",
+   "--tap",
+   "archived",
    "--wait",
    "3",
    "--key",
@@ -309,27 +270,38 @@
   "ids": [
    "sendButton"
   ],
-  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url, отправленной в чат Alice; 800,722 (ссылка внизу чата) прикинуто. Нажато ⌘0 (на Windows Ctrl): раньше окно оставалось открытым, теперь ссылка отправлена в «Избранное» и окно закрыто",
+  "see": "Окно «Поделиться» открыто ссылкой tg://msg_url: она подставлена строке Archived на странице Stickers. Нажато ⌘0 (на Windows Ctrl): раньше окно оставалось открытым, теперь ссылка отправлена в «Избранное» и окно закрыто",
   "env": {
    "TG_CHECK_6": ""
+  },
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/stickers.installed.loom": {
+    "replace": {
+     "ui.open(\"stickers.archived\")": "navigate.url(\"tg://msg_url?url=https://example.com\")"
+    }
+   }
   }
  },
  "field-edit-voice-no-caption": {
   "bug": 182,
-  "build": "next8",
+  "build": "next9",
   "steps": [
    "--open",
    "chat.screen",
    "--peer",
-   "4302737396",
+   "7776005",
    "--wait",
-   "6",
-   "--click",
-   "650,768",
+   "12",
+   "--menu",
+   "900,712",
+   "--wait",
+   "1",
+   "--type",
+   "Edit",
    "--wait",
    "1",
    "--key",
-   "up",
+   "return",
    "--wait",
    "2",
    "--menu",
@@ -341,10 +313,7 @@
    "Move Caption Up"
   ],
   "ids": [],
-  "see": "Lab Group, правка своего голосового (стрелка вверх в пустом поле), правый щелчок по полосе правки: раньше меню с «Move Caption Up», которое ничего не меняло, теперь меню нет. 650,724 (полоса над полем) прикинуто",
-  "env": {
-   "TG_CHECK_6": ""
-  }
+  "see": "Dora Check, правка своего голосового через его меню, правый щелчок по полосе правки: раньше меню с «Move Caption Up», которое ничего не меняло, теперь меню нет. Прикинуты 900,712 (голосовое внизу чата) и 650,724 (полоса над полем)"
  },
  "field-dictation-key-removed": {
   "bug": 99,
@@ -353,7 +322,7 @@
    "--open",
    "settings.shortcuts",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "edit_media",
    "--wait",
@@ -387,7 +356,7 @@
    "--open",
    "stickers.installed",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "quickReaction",
    "--wait",
@@ -424,7 +393,7 @@
    "--peer",
    "7776003",
    "--wait",
-   "6",
+   "12",
    "--menu",
    "900,690",
    "--wait",
@@ -471,7 +440,7 @@
    "--peer",
    "8597710712",
    "--wait",
-   "6",
+   "12",
    "--menu",
    "350,256",
    "--wait",
@@ -504,7 +473,7 @@
    "--peer",
    "8597710712",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "cluster|menu",
    "--wait",
@@ -537,7 +506,7 @@
    "--peer",
    "7770002",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "k3.tap.scheduled",
    "--wait",

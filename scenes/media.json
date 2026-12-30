@@ -1,30 +1,28 @@
 {
  "shared-media-menu-deselect": {
   "bug": 166,
-  "build": "next6",
+  "build": "next9",
   "steps": [
    "--open",
    "peerinfo.media",
    "--peer",
    "4302737596",
    "--wait",
-   "6",
+   "12",
    "--click",
-   "650,82",
+   "700,97",
    "--wait",
    "2",
    "--menu",
-   "940,185",
+   "900,150",
    "--wait",
    "1",
-   "--type",
-   "Select",
-   "--key",
-   "return",
+   "--click",
+   "818,170",
    "--wait",
    "1",
    "--menu",
-   "940,185",
+   "900,150",
    "--wait",
    "1"
   ],
@@ -35,32 +33,18 @@
   "ids": [
    "tabs"
   ],
-  "see": "Message Lab, вкладка Links, строка уже выбрана: в её меню было Select, стало Deselect. Координаты прикинуты: 650,82 вкладка Links (порядок вкладок по коду Members, Media, Links, Polls, клик может попасть на границу с Media, тогда взять x около 690), 940,185 пустое место справа в строке"
+  "see": "Message Lab, вкладка Links, строка уже выбрана: в её меню было Select, стало Deselect. Координаты с прогона на Windows: 700,97 вкладка Links, 900,150 строка, 818,170 Select в меню"
  },
  "stories-archive-empty-no-menu-button": {
   "bug": 153,
-  "build": "next6",
+  "build": "next9",
   "steps": [
    "--open",
-   "chat.screen",
-   "--peer",
-   "7770002",
+   "stickers.installed",
    "--wait",
-   "6",
-   "--click",
-   "650,768",
-   "--wait",
-   "1",
-   "--type",
-   "tg://settings/my-stories",
-   "--wait",
-   "1",
-   "--key",
-   "return",
-   "--wait",
-   "2",
-   "--click",
-   "830,722",
+   "12",
+   "--tap",
+   "archived",
    "--wait",
    "3",
    "--tap",
@@ -83,7 +67,14 @@
   "ids": [
    "more"
   ],
-  "see": "Пустой архив историй: справа вверху была кнопка меню, которая ничего не открывала, стало пусто (id more есть только до). Путь: ссылка в чате, My Stories, меню, Archive. Координаты прикинуты: 830,722 отправленная ссылка внизу чата"
+  "see": "Пустой архив историй: справа вверху была кнопка меню, которая ничего не открывала, стало пусто (id more есть только до). Путь: My Stories, меню, Archive. Ссылка tg://settings/my-stories подставлена строке Archived на странице Stickers",
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/stickers.installed.loom": {
+    "replace": {
+     "ui.open(\"stickers.archived\")": "navigate.url(\"tg://settings/my-stories\")"
+    }
+   }
+  }
  },
  "calls-group-in-chat": {
   "bug": 157,
@@ -95,15 +86,15 @@
    "--peer",
    "7776002",
    "--wait",
-   "6"
+   "12"
   ],
   "words": [
    "Incoming Group Call",
    "Outgoing Group Call",
    "Missed Group Call",
-   "Cancelled Group Call"
+   "Declined Group Call"
   ],
-  "see": "Чат Boris Check: три состоявшихся групповых звонка названы Incoming или Outgoing Group Call с длиной под ними; до правки были Missed Group Call. Два последних, без ответа, по-прежнему Missed Group Call"
+  "see": "Чат Boris Check: три состоявшихся групповых звонка названы Incoming или Outgoing Group Call с длиной под ними; до правки были Missed Group Call. Два последних, без ответа, с пометкой isMissed названы Declined Group Call, так и должно быть"
  },
  "calls-group-in-recent": {
   "bug": 157,
@@ -113,7 +104,7 @@
    "--open",
    "calls.recent",
    "--wait",
-   "6"
+   "12"
   ],
   "words": [
    "Group Call (25 min)",
@@ -134,7 +125,7 @@
    "--peer",
    "8597710702",
    "--wait",
-   "6",
+   "12",
    "--menu",
    "400,720",
    "--wait",
@@ -162,7 +153,7 @@
    "--peer",
    "8597710703",
    "--wait",
-   "6",
+   "12",
    "--click",
    "580,720",
    "--wait",
@@ -176,20 +167,24 @@
  },
  "edit-clip-voice": {
   "bug": 181,
-  "build": "next8",
+  "build": "next9",
   "steps": [
    "--open",
    "chat.screen",
    "--peer",
-   "4302737396",
+   "7776005",
    "--wait",
-   "6",
-   "--click",
-   "650,768",
+   "12",
+   "--menu",
+   "900,712",
+   "--wait",
+   "1",
+   "--type",
+   "Edit",
    "--wait",
    "1",
    "--key",
-   "up",
+   "return",
    "--wait",
    "2",
    "--click",
@@ -201,7 +196,7 @@
    "Photo Or Video",
    "Edit Message"
   ],
-  "see": "Lab Group, правка своего голосового (стрелка вверх в пустом поле), скрепка: раньше меню предлагало Photo Or Video и File, теперь не предлагает. Координаты прикинуты: 650,768 поле, 332,768 скрепка"
+  "see": "Dora Check, правка своего голосового через его меню, скрепка: раньше меню предлагало Photo Or Video и File, теперь не предлагает. Координаты прикинуты: 900,712 голосовое внизу чата, 332,768 скрепка"
  },
  "edit-clip-link": {
   "bug": 181,
@@ -212,7 +207,7 @@
    "--peer",
    "4302743437",
    "--wait",
-   "6",
+   "12",
    "--click",
    "650,768",
    "--wait",
@@ -234,26 +229,26 @@
  },
  "photo-crop-flip-rotate": {
   "bug": 184,
-  "build": "next8",
+  "build": "next9",
   "steps": [
    "--open",
    "chat.screen",
    "--peer",
    "7770002",
    "--wait",
-   "6",
+   "12",
+   "--drag",
+   "650,650,C:\\Windows\\Web\\Wallpaper\\Windows\\img0.jpg",
+   "--wait",
+   "1",
    "--drop",
    "650,650,C:\\Windows\\Web\\Wallpaper\\Windows\\img0.jpg",
    "--wait",
-   "3",
+   "6",
+   "--tap",
+   "photo.crop",
    "--wait",
-   "1",
-   "--click",
-   "500,350",
-   "--wait",
-   "3",
-   "--wait",
-   "1",
+   "5",
    "--tap",
    "tool-flip",
    "--wait",
@@ -267,30 +262,42 @@
    "tool-flip",
    "tool-rotate"
   ],
-  "see": "Обрезка фото, «Отразить», затем «Повернуть»: раньше снимок поворачивался по часовой, теперь против, как стрелка на кнопке. Фото: обои Windows img0.jpg. Координаты прикинуты: 650,650 нижняя зона сброса файла, 500,350 фото в окне отправки"
+  "see": "Обрезка фото, «Отразить», затем «Повернуть»: раньше снимок поворачивался по часовой, теперь против, как стрелка на кнопке. Подставлено только, что кнопки на фото в окне отправки видны без курсора и кнопка обрезки имеет id photo.crop. Фото: обои Windows img0.jpg, 650,650 (нижняя зона сброса) прикинуто",
+  "supply": {
+   "packages/PreviewSenderUI/Sources/PreviewSenderUI/Loom/media.preview_sender.loom": {
+    "replace": {
+     "if hoveredAttachment == row.key && (editable || facts.deletable) {": "if editable || facts.deletable {"
+    }
+   },
+   "packages/PreviewSenderUI/Sources/PreviewSenderUI/Loom/media.preview_toolbar.loom": {
+    "replace": {
+     "key + \"crop\"": "\"photo.crop\""
+    }
+   }
+  }
  },
  "photo-draw-typed-color": {
   "bug": 185,
-  "build": "next8",
+  "build": "next9",
   "steps": [
    "--open",
    "chat.screen",
    "--peer",
    "7770002",
    "--wait",
-   "6",
+   "12",
+   "--drag",
+   "650,650,C:\\Windows\\Web\\Wallpaper\\Windows\\img0.jpg",
+   "--wait",
+   "1",
    "--drop",
    "650,650,C:\\Windows\\Web\\Wallpaper\\Windows\\img0.jpg",
    "--wait",
-   "3",
+   "6",
+   "--tap",
+   "photo.crop",
    "--wait",
-   "1",
-   "--click",
-   "500,350",
-   "--wait",
-   "3",
-   "--wait",
-   "1",
+   "5",
    "--tap",
    "tool-draw",
    "--wait",
@@ -334,7 +341,19 @@
    "color-picker-btn",
    "picker-hex"
   ],
-  "see": "Рисование на фото: код FF0000 набран без Return, панель закрыта, линия проведена: раньше она прежнего цвета, теперь красная. Координаты: 600,212 вкладка Sliders и 591,429 поле кода посчитаны по коду для окна 1000x800; 650,650 зона сброса, 500,350 фото и линия 420,330 прикинуты"
+  "see": "Рисование на фото: код FF0000 набран без Return, панель закрыта, линия проведена: раньше она прежнего цвета, теперь красная. Координаты: 600,212 вкладка Sliders и 591,429 поле кода посчитаны по коду для окна 1000x800, линия 420,330 прикинута. Подставлено только, что кнопки на фото в окне отправки видны без курсора и кнопка обрезки имеет id photo.crop. Фото: обои Windows img0.jpg, 650,650 (нижняя зона сброса) прикинуто",
+  "supply": {
+   "packages/PreviewSenderUI/Sources/PreviewSenderUI/Loom/media.preview_sender.loom": {
+    "replace": {
+     "if hoveredAttachment == row.key && (editable || facts.deletable) {": "if editable || facts.deletable {"
+    }
+   },
+   "packages/PreviewSenderUI/Sources/PreviewSenderUI/Loom/media.preview_toolbar.loom": {
+    "replace": {
+     "key + \"crop\"": "\"photo.crop\""
+    }
+   }
+  }
  },
  "voice-transcribe-label": {
   "bug": 77,
@@ -346,7 +365,7 @@
    "--peer",
    "4302737396",
    "--wait",
-   "6"
+   "12"
   ],
   "see": "На картинке разницы нет: смотреть в файле дерева. У кнопки расшифровки голосового раньше не было подписи (label), теперь Convert to Text. run.py подписи не ищет, проверять поиском по файлу"
  },
@@ -359,7 +378,7 @@
    "--peer",
    "4302743438",
    "--wait",
-   "6"
+   "12"
   ],
   "size": "1000x1400",
   "words": [
@@ -377,7 +396,7 @@
    "--peer",
    "7770002",
    "--wait",
-   "6",
+   "12",
    "--mouse-down",
    "299,700",
    "--wait",
@@ -407,7 +426,7 @@
    "--peer",
    "8597710725",
    "--wait",
-   "6",
+   "12",
    "--click",
    "650,768",
    "--wait",
@@ -428,7 +447,7 @@
    "--peer",
    "7776007",
    "--wait",
-   "6"
+   "12"
   ],
   "see": "Чат Elena With a Bot, полоса бота под шапкой. На картинке разницы нет, смотреть дерево: у фото бота появились label Profile Photo и role button"
  },
@@ -441,7 +460,7 @@
    "--peer",
    "4302743439",
    "--wait",
-   "6",
+   "12",
    "--click",
    "480,620",
    "--wait",
@@ -478,7 +497,7 @@
    "--peer",
    "4302743442",
    "--wait",
-   "6",
+   "12",
    "--click",
    "480,620",
    "--wait",
@@ -507,7 +526,7 @@
    "--peer",
    "7770002",
    "--wait",
-   "6",
+   "12",
    "--tap",
    "stories-expand",
    "--wait",
@@ -530,25 +549,11 @@
   "build": "next9",
   "steps": [
    "--open",
-   "chat.screen",
-   "--peer",
-   "7770002",
+   "stickers.installed",
    "--wait",
-   "6",
-   "--click",
-   "650,768",
-   "--wait",
-   "1",
-   "--type",
-   "tg://settings/my-stories",
-   "--wait",
-   "1",
-   "--key",
-   "return",
-   "--wait",
-   "2",
-   "--click",
-   "830,722",
+   "12",
+   "--tap",
+   "archived",
    "--wait",
    "3",
    "--tap",
@@ -578,7 +583,14 @@
   "ids": [
    "pin"
   ],
-  "see": "Мои истории, выбрана закреплённая: в панели внизу кнопка была «закрепить», стала «открепить» (label Unpin). Координаты прикинуты: 360,200 первая история, 830,722 ссылка в чате"
+  "see": "Мои истории, выбрана закреплённая: в панели внизу кнопка была «закрепить», стала «открепить» (label Unpin). 360,200 (первая история) прикинуто. Ссылка tg://settings/my-stories подставлена строке Archived на странице Stickers",
+  "supply": {
+   "packages/SettingsUI/Sources/SettingsUI/Loom/stickers.installed.loom": {
+    "replace": {
+     "ui.open(\"stickers.archived\")": "navigate.url(\"tg://settings/my-stories\")"
+    }
+   }
+  }
  },
  "song-without-tags": {
   "bug": 165,
@@ -589,7 +601,7 @@
    "--peer",
    "4302743441",
    "--wait",
-   "6",
+   "12",
    "--click",
    "392,712",
    "--wait",
@@ -614,7 +626,7 @@
    "--peer",
    "4302743441",
    "--wait",
-   "6",
+   "12",
    "--click",
    "392,712",
    "--wait",
@@ -639,7 +651,7 @@
    "--peer",
    "4302743439",
    "--wait",
-   "6"
+   "12"
   ],
   "words": [
    "REQUEST TO JOIN",
@@ -654,7 +666,7 @@
    "--open",
    "stories.privacy",
    "--wait",
-   "6"
+   "12"
   ],
   "supply": {
    "packages/StoriesUI/Sources/StoriesUI/Loom/stories.privacy.loom": {
@@ -705,7 +717,7 @@
    "--open",
    "calls.navigationbar",
    "--wait",
-   "6"
+   "12"
   ],
   "supply": {
    "packages/CallsUI/Sources/CallsUI/Loom/calls.navigationbar.loom": {
