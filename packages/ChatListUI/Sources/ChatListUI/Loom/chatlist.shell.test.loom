@@ -707,6 +707,7 @@ test "folder tags keep the original emoji and animate on selection" {
     expect(decision.text == "WORK 🎯" && decision.color == "chatListFolderTagInk.2" && decision.fill == "chatListFolderTagFill.2")
     expect(decision.spans[1].emoji == "42:still" && decision.spans[1].text == "🎯" && decision.spans[0].weight == "bold")
     expect(decision.selectedSpans[1].emoji == "42" && decision.width > 0)
+    expectCall("text.size", args: ["WORK 🤡", ["size": 10, "weight": "bold"]], count: 1)
     handle("folderTag", args: ["home", [], 0, true, true])
     expect(decision.singleLayout && decision.text == "HOME" && count(decision.spans) == 0 && decision.selectedSpans == nil)
     handle("folderTag", args: ["", [], 7, false, true])
