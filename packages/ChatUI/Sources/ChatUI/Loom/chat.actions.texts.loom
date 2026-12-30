@@ -50,7 +50,7 @@ func suggestedTexts(f) = suggestPublish(f.currency == nil ? f : mergeRecord(f, [
 func suggestedHeader(sender, value, timestamp, currency) = [
     "title": sender == nil ? l10n("Chat.Service.SuggestPost.Header.Title.You") : l10n("Chat.Service.SuggestPost.Header.Title", sender),
     "price": l10n("Chat.Service.SuggestPost.Header.Label.Price"),
-    "priceValue": value > 0 ? suggestedPrice(["currency": currency == "TON" ? "ton" : "stars", "value": value, "nanos": 0]) : l10n("Chat.Service.SuggestPost.Header.Price.Free"),
+    "priceValue": value > 0 ? (currency == "TON" ? formatUnits(value, 9) + " TON" : l10nPlural("Star.List.Item.Count", value)) : l10n("Chat.Service.SuggestPost.Header.Price.Free"),
     "time": l10n("Chat.Service.SuggestPost.Header.Label.Time"),
     "timeValue": timestamp > 0 ? dates.dateWithoutYear(timestamp) : l10n("Chat.Service.SuggestPost.Header.Time.Anytime")
 ]
