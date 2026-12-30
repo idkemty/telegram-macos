@@ -33,6 +33,7 @@ import people from "telegram:people"
 import nameMark from "telegram:peerStatus"
 
 state data = ["ready": false] from settingsRoot.state()
+state appLocale = nil from app.locale()
 state expandedPreferences = false
 state destination = nil from settingsRoot.destination()
 state appInfo = nil from app.info()
@@ -908,8 +909,8 @@ component SearchDirectory() {
                 if recent > 0 { Header(text: l10n("SettingsSearch.Recent")) }
                 if searchFoundNothing() { SearchEmpty(query: query).id("search_empty") }
                 for item, i in items key item.id {
-                    let title = searchText(item.title)
-                    let desc = join(searchPath(item), " > ")
+                    let title = resultText(item.title, appLocale.language)
+                    let desc = resultPath(item, appLocale.language)
                     let icon = icons[item.icon]
                     VStack(spacing: 0, alignment: .leading) {
                         if recent > 0 && i == recent { Header(text: l10n("AccountSettings.FAQ")) }
@@ -949,11 +950,11 @@ component SearchResults() {
             List(spacing: 0, alignment: .leading) {
                 if results.recentIds != nil && hasItems { RecentBar() }
                 for item, i in items key item.id {
-                    let desc = join(searchPath(item), " ")
+                    let desc = resultPath(item, appLocale.language)
                     let thumb = thumbs[item.icon] ?? ""
                     let same = i > 0 && items[i - 1].icon == item.icon
                     VStack(spacing: 0, alignment: .leading) {
-                        ResultRow(id: item.id, title: searchText(item.title), desc: desc, thumb: thumb, same: same)
+                        ResultRow(id: item.id, title: resultText(item.title, appLocale.language), desc: desc, thumb: thumb, same: same)
                     }.fillWidth().hardEdges()
                 }
             }.fillWidth()
