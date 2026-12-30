@@ -46,7 +46,7 @@ public final class SharedFolderBinding: LoomBoundLibrary, LoomAppDataHost {
     }
 
     public func bind(_ screen: inout LoomScreenConfiguration) {
-        let avatars = LoomPeerAvatars.make(account: context.account, fallback: (context as? LoomUIContextProviding)?.loomImages)
+        let avatars = ChatListLoomRows.dialogAvatars(context)
         avatars.update(content.peers)
         screen.images = avatars
         let mode: String
