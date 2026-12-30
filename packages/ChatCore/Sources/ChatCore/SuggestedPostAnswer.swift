@@ -7,7 +7,6 @@ import LoomCore
 import SwiftSignalKit
 import TelegramContext
 import TelegramCore
-import TelegramTheme
 import TelegramUtils
 
 public struct SuggestedPostAnswer {
@@ -49,10 +48,11 @@ public struct SuggestedPostAnswer {
     private func answer(_ handler: String, _ given: [String: Value]) {
         let post = Post(account: context.peerId, message: id)
         guard Self.busy.insert(post).inserted else { return }
+        let shown = ProcessInfo.processInfo.systemUptime + 0.5
         var isSent = false
         let step = facts() |> deliverOnMainQueue |> mapToSignal { facts -> Signal<LoomRecord, NoError> in
             guard let step = ChatPresentationDocument.actions.record(handler, facts.merging(given) { $1 }) else { return .complete() }
-            guard step["action"] == "approve" || step["action"] == "decline" else { return .single(step) }
+            guard step["action"] == "approve" || step["action"] == "decline" else { return .single(step) |> delay(max(0, shown - ProcessInfo.processInfo.systemUptime), queue: .mainQueue()) }
             isSent = true
             return Signal { subscriber in
                 _ = (perform(step) |> then(load |> ignoreValues) |> deliverOnMainQueue).startStandalone(completed: {
