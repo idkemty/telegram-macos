@@ -561,6 +561,9 @@ private extension LinkResolver {
                 }
             }
         }
+        #if DEBUG || SAMPLE_ACCOUNT
+        if InviteJoinScreens.presentSample(hash, context: context) { return }
+        #endif
         origin.perform {
             let signal = context.engine.peers.joinLinkInformation(hash) |> take(1) |> deliverOnMainQueue
             _ = origin.preserving(pending(signal)).start(next: { result in
