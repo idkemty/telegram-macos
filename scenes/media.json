@@ -1,14 +1,359 @@
 {
-  "shared-media-menu-deselect": {
-    "bug": 166, "build": "next6",
-    "steps": ["--open", "peerinfo.media", "--peer", "4302737596", "--wait", "6", "--click", "650,82", "--wait", "2", "--menu", "940,185", "--wait", "1", "--type", "Select", "--key", "return", "--wait", "1", "--menu", "940,185", "--wait", "1"],
-    "words": ["Deselect", "Select"], "ids": ["tabs"],
-    "see": "Message Lab, вкладка Links, строка уже выбрана: в её меню было Select, стало Deselect. Координаты прикинуты: 650,82 вкладка Links (середина полосы вкладок), 940,185 пустое место справа в строке"
-  },
-  "stories-archive-empty-no-menu-button": {
-    "bug": 153, "build": "next6",
-    "steps": ["--open", "chat.screen", "--peer", "7770002", "--wait", "6", "--click", "650,768", "--wait", "1", "--type", "tg://settings/my-stories", "--wait", "1", "--key", "return", "--wait", "2", "--click", "830,722", "--wait", "3", "--tap", "more", "--wait", "1", "--key", "down", "--wait", "1", "--key", "return", "--wait", "3"],
-    "words": ["Archive", "My Stories"], "ids": ["more"],
-    "see": "Пустой архив историй: справа вверху была кнопка меню, которая ничего не открывала, стало пусто (id more есть только до). Путь: ссылка в чате, My Stories, меню, Archive. Координаты прикинуты: 830,722 отправленная ссылка внизу чата"
-  }
+ "shared-media-menu-deselect": {
+  "bug": 166,
+  "build": "next6",
+  "steps": [
+   "--open",
+   "peerinfo.media",
+   "--peer",
+   "4302737596",
+   "--wait",
+   "6",
+   "--click",
+   "650,82",
+   "--wait",
+   "2",
+   "--menu",
+   "940,185",
+   "--wait",
+   "1",
+   "--type",
+   "Select",
+   "--key",
+   "return",
+   "--wait",
+   "1",
+   "--menu",
+   "940,185",
+   "--wait",
+   "1"
+  ],
+  "words": [
+   "Deselect",
+   "Select"
+  ],
+  "ids": [
+   "tabs"
+  ],
+  "see": "Message Lab, вкладка Links, строка уже выбрана: в её меню было Select, стало Deselect. Координаты прикинуты: 650,82 вкладка Links (порядок вкладок по коду Members, Media, Links, Polls, клик может попасть на границу с Media, тогда взять x около 690), 940,185 пустое место справа в строке"
+ },
+ "stories-archive-empty-no-menu-button": {
+  "bug": 153,
+  "build": "next6",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--click",
+   "650,768",
+   "--wait",
+   "1",
+   "--type",
+   "tg://settings/my-stories",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "2",
+   "--click",
+   "830,722",
+   "--wait",
+   "3",
+   "--tap",
+   "more",
+   "--wait",
+   "1",
+   "--key",
+   "down",
+   "--wait",
+   "1",
+   "--key",
+   "return",
+   "--wait",
+   "3"
+  ],
+  "words": [
+   "Archive",
+   "My Stories"
+  ],
+  "ids": [
+   "more"
+  ],
+  "see": "Пустой архив историй: справа вверху была кнопка меню, которая ничего не открывала, стало пусто (id more есть только до). Путь: ссылка в чате, My Stories, меню, Archive. Координаты прикинуты: 830,722 отправленная ссылка внизу чата"
+ },
+ "calls-group-in-chat": {
+  "bug": 157,
+  "build": "next6",
+  "before": false,
+  "size": "1000x900",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7776002",
+   "--wait",
+   "6"
+  ],
+  "words": [
+   "Incoming Group Call",
+   "Outgoing Group Call",
+   "Missed Group Call",
+   "Cancelled Group Call"
+  ],
+  "see": "Чат Boris Check: три состоявшихся групповых звонка названы Incoming или Outgoing Group Call с длиной под ними; до правки были Missed Group Call. Два последних, без ответа, по-прежнему Missed Group Call"
+ },
+ "calls-group-in-recent": {
+  "bug": 157,
+  "build": "next6",
+  "before": false,
+  "size": "1000x900",
+  "steps": [
+   "--open",
+   "calls.recent",
+   "--wait",
+   "6"
+  ],
+  "words": [
+   "Group Call (25 min)",
+   "Group Call (45 min)",
+   "Missed"
+  ],
+  "ids": [
+   "recentCalls"
+  ],
+  "see": "Recent Calls: у состоявшихся групповых звонков видна длина, у пропущенного слово Missed; до правки у всех было только Group Call. Если список пуст, он ждёт сервер"
+ },
+ "post-statistics-reactions": {
+  "bug": 163,
+  "build": "next6",
+  "before": false,
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "8597710702",
+   "--wait",
+   "6",
+   "--menu",
+   "400,720",
+   "--wait",
+   "1",
+   "--type",
+   "view stat",
+   "--key",
+   "return",
+   "--wait",
+   "3"
+  ],
+  "words": [
+   "Reactions",
+   "1,250",
+   "2,048"
+  ],
+  "see": "Check Channel, правый щелчок по посту, View Statistics: рядом с просмотрами появилась плитка Reactions с числом; раньше её не было. Координата 400,720 прикинута: единственный пост у нижнего края чата"
+ },
+ "suggested-post-amount": {
+  "bug": 168,
+  "build": "next6",
+  "before": false,
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "8597710703",
+   "--wait",
+   "6",
+   "--click",
+   "580,720",
+   "--wait",
+   "2"
+  ],
+  "words": [
+   "42.5 Stars (85%)",
+   "50 Stars (85%)"
+  ],
+  "see": "Check Channel Direct, Publish под постом за 50 Stars: вопрос обещает 42.5 Stars (85%), раньше 50 Stars (85%). Ничего не подтверждается. Координата 580,720 прикинута: правая кнопка под нижним сообщением"
+ },
+ "edit-clip-voice": {
+  "bug": 181,
+  "build": "next8",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302737396",
+   "--wait",
+   "6",
+   "--click",
+   "650,768",
+   "--wait",
+   "1",
+   "--key",
+   "up",
+   "--wait",
+   "2",
+   "--click",
+   "332,768",
+   "--wait",
+   "2"
+  ],
+  "words": [
+   "Photo Or Video",
+   "Edit Message"
+  ],
+  "see": "Lab Group, правка своего голосового (стрелка вверх в пустом поле), скрепка: раньше меню предлагало Photo Or Video и File, теперь не предлагает. Координаты прикинуты: 650,768 поле, 332,768 скрепка"
+ },
+ "edit-clip-link": {
+  "bug": 181,
+  "build": "next8",
+  "before": false,
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302743437",
+   "--wait",
+   "6",
+   "--click",
+   "650,768",
+   "--wait",
+   "1",
+   "--key",
+   "up",
+   "--wait",
+   "2",
+   "--click",
+   "332,768",
+   "--wait",
+   "2"
+  ],
+  "words": [
+   "Photo Or Video",
+   "File"
+  ],
+  "see": "Check Cards, правка своего последнего сообщения с карточкой My link, скрепка: теперь меню предлагает Photo Or Video и File, раньше было пустым. Координаты прикинуты: 650,768 поле, 332,768 скрепка"
+ },
+ "photo-crop-flip-rotate": {
+  "bug": 184,
+  "build": "next8",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--drop",
+   "650,650,C:\\Windows\\Web\\Wallpaper\\Windows\\img0.jpg",
+   "--wait",
+   "3",
+   "--wait",
+   "1",
+   "--click",
+   "500,350",
+   "--wait",
+   "3",
+   "--wait",
+   "1",
+   "--tap",
+   "tool-flip",
+   "--wait",
+   "2",
+   "--tap",
+   "tool-rotate",
+   "--wait",
+   "2"
+  ],
+  "ids": [
+   "tool-flip",
+   "tool-rotate"
+  ],
+  "see": "Обрезка фото, «Отразить», затем «Повернуть»: раньше снимок поворачивался по часовой, теперь против, как стрелка на кнопке. Фото: обои Windows img0.jpg. Координаты прикинуты: 650,650 нижняя зона сброса файла, 500,350 фото в окне отправки"
+ },
+ "photo-draw-typed-color": {
+  "bug": 185,
+  "build": "next8",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "7770002",
+   "--wait",
+   "6",
+   "--drop",
+   "650,650,C:\\Windows\\Web\\Wallpaper\\Windows\\img0.jpg",
+   "--wait",
+   "3",
+   "--wait",
+   "1",
+   "--click",
+   "500,350",
+   "--wait",
+   "3",
+   "--wait",
+   "1",
+   "--tap",
+   "tool-draw",
+   "--wait",
+   "3",
+   "--tap",
+   "color-picker-btn",
+   "--wait",
+   "1",
+   "--click",
+   "600,212",
+   "--wait",
+   "1",
+   "--click",
+   "591,429",
+   "--wait",
+   "1",
+   "--key",
+   "cmd+a",
+   "--wait",
+   "1",
+   "--type",
+   "FF0000",
+   "--wait",
+   "1",
+   "--tap",
+   "picker-close",
+   "--wait",
+   "1",
+   "--mouse-down",
+   "420,330",
+   "--mouse-drag",
+   "500,380",
+   "--mouse-drag",
+   "600,330",
+   "--mouse-up",
+   "600,330",
+   "--wait",
+   "1"
+  ],
+  "ids": [
+   "color-picker-btn",
+   "picker-hex"
+  ],
+  "see": "Рисование на фото: код FF0000 набран без Return, панель закрыта, линия проведена: раньше она прежнего цвета, теперь красная. Координаты: 600,212 вкладка Sliders и 591,429 поле кода посчитаны по коду для окна 1000x800; 650,650 зона сброса, 500,350 фото и линия 420,330 прикинуты"
+ },
+ "voice-transcribe-label": {
+  "bug": 77,
+  "build": "next6",
+  "before": false,
+  "size": "1000x1200",
+  "steps": [
+   "--open",
+   "chat.screen",
+   "--peer",
+   "4302737396",
+   "--wait",
+   "6"
+  ],
+  "see": "На картинке разницы нет: смотреть в файле дерева. У кнопки расшифровки голосового раньше не было подписи (label), теперь Convert to Text. run.py подписи не ищет, проверять поиском по файлу"
+ }
 }
