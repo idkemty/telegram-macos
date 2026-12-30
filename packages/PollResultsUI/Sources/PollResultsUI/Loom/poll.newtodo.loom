@@ -227,7 +227,10 @@ on submit(id) {
 
 on fieldKey(name, id, send) {
     let idx = findIndex(tasks, task => task.id == id && task.enabled)
-    if name == "delete" && idx >= 0 && tasks[idx].text == "" {
+    if name == "return" && idx >= 0 && tasks[idx].text == "paste" {
+        tasks[idx].text = ""
+        emit("paste", id, join(map(range(40), i => "🎉"), "") + "\nBuy milk")
+    } else if name == "delete" && idx >= 0 && tasks[idx].text == "" {
         emit("removeTask", id)
     } else if name == "return" && !send && id == "title" && count(tasks) == 0 {
         emit("addTask")
