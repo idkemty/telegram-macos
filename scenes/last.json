@@ -22,7 +22,7 @@
   "supply": {
    "packages/SettingsUI/Sources/SettingsUI/Loom/stickers.installed.loom": {
     "replace": {
-     "ui.open(\"stickers.archived\")": "ui.open(\"stories.viewer.chrome\", [\"height\": 600, \"width\": 360, \"protected\": true, \"cap\": [\"on\": true, \"revealed\": true, \"animated\": false, \"overflows\": false, \"serial\": 1, \"appear\": false, \"textW\": 336, \"textH\": 40, \"text\": [[\"text\": \"let a = 1\", \"color\": \"#3390ec\"]], \"spoken\": \"let a = 1\", \"headers\": [[\"index\": 0, \"x\": 0, \"y\": 0, \"w\": 336, \"h\": 20]], \"more\": nil, \"endsLeft\": false, \"h\": 60, \"repost\": [\"on\": false]]])"
+     "ui.open(\"stickers.archived\")": "ui.open(\"stories.viewer.chrome\", [\"height\": 600, \"width\": 360, \"protected\": true, \"cap\": [\"on\": true, \"revealed\": true, \"animated\": false, \"overflows\": false, \"serial\": 1, \"appear\": false, \"textW\": 336, \"textH\": 40, \"text\": [[\"text\": \"let a = 1\", \"color\": \"#3390ec\"]], \"spoken\": \"let a = 1\", \"headers\": [[\"index\": 0, \"x\": 0, \"y\": 0, \"w\": 336, \"h\": 20]], \"more\": nil, \"endsLeft\": false, \"h\": 400, \"repost\": [\"on\": false]]])"
     }
    }
   },
