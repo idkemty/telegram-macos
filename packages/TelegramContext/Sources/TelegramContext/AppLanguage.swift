@@ -13,7 +13,10 @@ public final class AppLanguage {
         self.folder = folder
         self.changed = changed
         #if DEBUG || SAMPLE_ACCOUNT
-        if let sample = Self.sample { return applyUILocalization(sample) }
+        if let sample = Self.sample {
+            applyUILocalization(sample)
+            return
+        }
         #endif
         guard let strings = ColdStartStrings.load(from: folder) else { return }
         applyUILocalization(strings.localizationSettings)
