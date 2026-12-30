@@ -54,6 +54,7 @@ public enum OfflineAccountSeed {
         disposable.set((proxy |> map { _ in } |> then(.complete() |> delay(1.5, queue: .mainQueue())) |> then(seed) |> then(populate) |> then(switchAccount)).start(completed: {
             NSLog("OfflineAccountSeed: switched to the offline account")
             stress?.start(accounts)
+            if CheckSample.isOn { countCheckTraffic(accounts) }
             if ProcessInfo.processInfo.environment["TG_OFFLINE_SEED_ONLINE"] == "1" { disposable.set(stayOnline(accounts).start()) }
         }))
     }
@@ -98,8 +99,8 @@ public enum OfflineAccountSeed {
         }
     }
 
-    static func user(_ id: PeerId, _ firstName: String, _ lastName: String, storiesHidden: Bool? = nil) -> TelegramUser {
-        return TelegramUser(id: id, accessHash: .personal(id.toInt64()), firstName: firstName, lastName: lastName, username: nil, phone: nil, photo: [], botInfo: nil, restrictionInfo: nil, flags: [], emojiStatus: nil, usernames: [], storiesHidden: storiesHidden, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
+    static func user(_ id: PeerId, _ firstName: String?, _ lastName: String?, storiesHidden: Bool? = nil, flags: UserInfoFlags = [], botInfo: BotUserInfo? = nil) -> TelegramUser {
+        return TelegramUser(id: id, accessHash: .personal(id.toInt64()), firstName: firstName, lastName: lastName, username: nil, phone: nil, photo: [], botInfo: botInfo, restrictionInfo: nil, flags: flags, emojiStatus: nil, usernames: [], storiesHidden: storiesHidden, nameColor: nil, backgroundEmojiId: nil, profileColor: nil, profileBackgroundEmojiId: nil, subscriberCount: nil, verificationIconFileId: nil)
     }
 
     static func file(_ item: Item, id: Int64? = nil, mimeType: String, size: Int,
@@ -167,6 +168,9 @@ public enum OfflineAccountSeed {
         }
         add("the album is on example.org/trip with code 4815", media: [], tags: [], incoming: false,
             entities: [MessageTextEntity(range: 0 ..< 9, type: .TextUrl(url: "https://example.org/album")), MessageTextEntity(range: 16 ..< 32, type: .Url), MessageTextEntity(range: 43 ..< 47, type: .Code)])
+        for (offset, name) in (CheckSample.isOn ? ["Interview.m4a", "Rehearsal.m4a"] : []).enumerated() {
+            add("", media: [file(items[5], id: 9_910 + Int64(offset), mimeType: "audio/mp4", size: size("audio.m4a"), attributes: [.Audio(isVoice: false, duration: 3, title: nil, performer: nil, waveform: nil), .FileName(fileName: name)])], tags: [.music], incoming: true)
+        }
         let _ = transaction.addMessages(messages, location: .UpperHistoryBlock)
         transaction.closeHistoryRange(peerId: friendId, threadId: nil, namespace: Namespaces.Message.Cloud, space: .everywhere, range: 1 ... Int32.max)
         if ProcessInfo.processInfo.environment["TG_OFFLINE_SEED_SEARCH"] == "1", let entry = CodableEntry(RecentPeerItem(rating: 0.0)) {
@@ -195,6 +199,7 @@ public enum OfflineAccountSeed {
         if ProcessInfo.processInfo.environment["TG_OFFLINE_SEED_STORIES"] == "1" {
             populateStoryChats(transaction: transaction, timestamp: now)
         }
+        if CheckSample.isOn { populateCheckChats(transaction: transaction, timestamp: now) }
         if let chats = ProcessInfo.processInfo.environment["TG_OFFLINE_SEED_CHATS"].flatMap(Int.init) { populateLongList(chats, transaction: transaction, timestamp: now - 3600) }
     }
 
@@ -236,7 +241,7 @@ public enum OfflineAccountSeed {
         let faces = ["😀", "🎂", "👍", "🔥", "🎉", "❤️"]
         let files = faces.enumerated().map { stickerFile(8_810_001 + Int64($0.offset), $0.element, pack: stickerPack, premium: $0.offset == faces.count - 1) }
         let emojis = faces.prefix(4).enumerated().map { customEmojiFile(8_820_001 + Int64($0.offset), $0.element, pack: emojiPack) }
-        if ProcessInfo.processInfo.environment["TG_OFFLINE_SEED_STRESS"] != nil {
+        if CheckSample.isOn || ProcessInfo.processInfo.environment["TG_OFFLINE_SEED_STRESS"] != nil {
             for emoji in emojis {
                 transaction.storeMediaIfNotPresent(media: TelegramMediaFile(fileId: MediaId(namespace: Namespaces.Media.CloudFile, id: emoji.fileId.id), partialReference: nil,
                     resource: emoji.resource, previewRepresentations: [], videoThumbnails: [], immediateThumbnailData: nil, mimeType: emoji.mimeType, size: emoji.size,
