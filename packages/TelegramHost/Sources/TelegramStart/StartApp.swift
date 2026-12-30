@@ -255,6 +255,12 @@ final class StartApp {
         openArrivals()
         searchRequests.openWaiting()
         guard context != nil, let screen else { return }
+        #if DEBUG || SAMPLE_ACCOUNT
+        if screen == "calls.groupcall", CheckSample.isOn, let context {
+            _ = ChatUIHooks.requestOrJoinGroupCall(context, CheckSample.manyMember, context.peerId, CheckSample.call, nil, nil, nil).start()
+            return
+        }
+        #endif
         if open(screen, state: peer.map { ["peerId": .int($0)] } ?? [:]) {
             #if DEBUG || SAMPLE_ACCOUNT
             if screen == "chat.screen", let peer,

@@ -1633,6 +1633,9 @@ open class GroupCallSession {
         guard let membersValue = self.membersValue else { return }
         let myPeerId = GroupCallParticipantsContext.Participant.Id.peer(self.joinAsPeerId)
         guard membersValue.participants.first(where: { $0.id == myPeerId })?.hasRaiseHand != raised else { return }
+        #if DEBUG || SAMPLE_ACCOUNT
+        if isSample { return showSampleHand(raised) }
+        #endif
         if raised {
             self.participantsContext?.raiseHand()
         } else {
@@ -1799,7 +1802,44 @@ open class GroupCallSession {
         self.participantsContext?.updateShouldBeRecording(shouldBeRecording, title: title, videoOrientation: videoOrientation)
     }
     
+    #if DEBUG || SAMPLE_ACCOUNT
+    private let sampleHandDisposable = MetaDisposable()
+    private var isSample: Bool { CheckSample.isOn && initialCall?.description.id == CheckSample.call.id }
+
+    private func joinSample() {
+        let people = [joinAsPeerId, CheckSample.anna, CheckSample.boris]
+        let peers = engine.data.get(EngineDataMap(people.map { TelegramEngine.EngineData.Item.Peer.Peer(id: $0) }))
+        participantsContextStateDisposable.set((peers |> deliverOnMainQueue).start(next: { [weak self] peers in
+            guard let self else { return }
+            let participants = people.compactMap { id in
+                (peers[id] ?? nil).map { self.makeTemporaryLocalParticipant(myPeerId: id, peer: $0._asPeer(), about: .known(nil), defaultMuteState: .init(canUnmute: false, mutedByYou: false)) }
+            }
+            membersValue = .init(participants: participants, speakingParticipants: [], totalCount: participants.count, loadMoreToken: nil)
+            summaryParticipantsState.set(.single(.init(participantCount: participants.count, topParticipants: participants, activeSpeakers: [])))
+            var state = stateValue
+            state.networkState = .connected
+            state.canManageCall = false
+            state.muteState = .init(canUnmute: false, mutedByYou: false)
+            stateValue = state
+            showSampleHand(true)
+        }))
+    }
+
+    /// Whoever leads the call lowers a raised hand after 15 seconds.
+    private func showSampleHand(_ raised: Bool) {
+        guard var members = membersValue, let index = members.participants.firstIndex(where: { $0.id == .peer(joinAsPeerId) }) else { return }
+        members.participants[index].hasRaiseHand = raised
+        membersValue = members
+        stateValue.raisedHand = raised
+        let lowered = Signal<Void, NoError>.single(()) |> delay(15, queue: .mainQueue())
+        sampleHandDisposable.set(raised ? lowered.start(next: { [weak self] in self?.showSampleHand(false) }) : nil)
+    }
+    #endif
+
     private func requestCall(movingFromBroadcastToRtc: Bool) {
+        #if DEBUG || SAMPLE_ACCOUNT
+        if isSample { return joinSample() }
+        #endif
         guard !self.leaving && !self.markedAsCanBeRemoved else { return }
         self.currentConnectionMode = .none
         self.genericCallContext?.setMode(.none, keepsBroadcast: movingFromBroadcastToRtc)
