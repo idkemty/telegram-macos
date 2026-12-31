@@ -7,6 +7,7 @@ import TelegramContext
 import TelegramEngineBackend
 import InputDataUI
 import TelegramMedia
+import TelegramUtils
 import AppAnalytics
 import LoomApp
 
@@ -15,7 +16,6 @@ public final class StarReceipt: LoomBoundLibrary, LoomPageBackend {
         let images = UniqueGiftLoomImages(context: context, fallback: avatars)
         backdropImages = images
         screen.images = images
-        screen.layers = GiftStickerHost.layers(context) { [weak self] in $0 == "receipt" ? self?.currentGiftFile : nil }
         let analytics: AnalyticsScreen = switch purpose {
         case .starGift: .giftsGift
         case .unavailableGift: .giftsSoldOut
@@ -37,7 +37,7 @@ public final class StarReceipt: LoomBoundLibrary, LoomPageBackend {
     let currency: CurrencyAmount.Currency
     let mediaImages: LoomMediaImages
     let avatars: any LoomPeerAvatarSource
-    var currentGiftFile: TelegramMediaFile?
+    var giftFrame: EmojiFrameRegistration?
     var currentUniqueContent: UniqueGiftBackgroundContent?
     weak var backdropImages: UniqueGiftLoomImages?
     static let backdropStyle: UniqueGiftBackgroundStyle = .header(patternCenterY: 91)
@@ -54,7 +54,7 @@ public final class StarReceipt: LoomBoundLibrary, LoomPageBackend {
         initialPeer = arguments.native("peer")
         peer = initialPeer
         self.mediaImages = LoomMediaImages(fallback: (context as? LoomUIContextProviding)?.loomImages)
-        self.avatars = giftPeerAvatars(context: context, fallback: mediaImages) { $0.width >= 50 ? .avatar(20) : .avatar(6) }
+        self.avatars = LoomPeerAvatars.make(account: context.account, fallback: mediaImages) { $0.width >= 50 ? .avatar(20) : .avatar(6) }
     }
 
     func bind(_ tx: StarsContext.State.Transaction, _ peer: EnginePeer?, _ peers: [EnginePeer]) -> String {
@@ -66,7 +66,7 @@ public final class StarReceipt: LoomBoundLibrary, LoomPageBackend {
         } else {
             currentUniqueContent = nil
         }
-        currentGiftFile = giftFile()
+        giftFrame = EmojiFrames.register(file: giftFile(), context: context)
 
         var items: [String: LoomMediaImages.Item] = [:]
         items["paid"] = starsTransactionMediaItem(account: context.account, transaction: tx, side: 80)
