@@ -44,7 +44,7 @@ Lines of Swift in `Sources/` that use an unsafe API or touch a raw base address,
 | `LoomCMSVerifierServer` | 2 | Passing signature bytes to the Security framework |
 | Historical: `LoomFuzz` and former Swift benchmarks | 4 + 5 + 8 | Test and benchmark harnesses |
 
-No unsafe API is used in `LoomCompiler`, `LoomGLTF`, `LoomModelPayload`, `LoomAudioPayload`, `LoomAssetClient`, `LoomAssetWire`, `LoomPayloadTransport`, `LoomServiceSandbox`, `LoomNavigation`, `LoomDeformables`, `LoomCommandLine` or `loomc`.
+No unsafe API is used in `LoomCompiler`, `LoomGLTF`, `LoomModelPayload`, `LoomAssetClient`, `LoomAssetWire`, `LoomPayloadTransport`, `LoomServiceSandbox`, `LoomNavigation`, `LoomDeformables`, `LoomCommandLine` or `loomc`.
 
 ## Document execution
 
@@ -104,7 +104,7 @@ Untrusted values reach these loops only through admission points that check or c
 |---|---|---|
 | `.loomb` from the host's compiler | `Document(data:)` in the host process, checked Swift | A validated document |
 | JSON, regex, dates and rich text in documents | `LoomJSON` (checked Swift: 64 KiB, 8,192 values and depth 24 by default; duplicate keys refused on request), a bounded regex automaton, fixed-width date fields | Values within the runtime limits |
-| Model, audio and GID payloads; asset replies | `ModelPreviewPayload.decode`, `LoomAudioPayload.decode`, `LoomAssetValuePayload.decode`, `LoomAssetArchivePayload`, all on `LoomWireBytes`: checked `Span` loads on macOS 10.14.4 and later, checked `Data` indexing on 10.13 | Typed payloads whose counts, ranges and lengths are verified (`validate(limits:)`) |
+| Model, audio and GID payloads; asset replies | `ModelPreviewPayload.decode`, `Pcm::parse` in Rust for sounds, `LoomAssetValuePayload.decode`, `LoomAssetArchivePayload`, all on `LoomWireBytes`: checked `Span` loads on macOS 10.14.4 and later, checked `Data` indexing on 10.13 | Typed payloads whose counts, ranges and lengths are verified (`validate(limits:)`) |
 | Plugin archives (ZIP, deflate, CRC), legacy plist packages, JSON and plist metadata, legacy store records, localization tables | `LoomAssetService` (`LoomAssetProcessor.answer` in Telegram, `LoomAssetServer` in other hosts), for an isolated helper | Files, or a flat value record |
 | CMS signatures | `LoomCMSVerifierServer`, for an isolated helper | Only the signer's signature, algorithm and signed attributes (`LoomCMSSignerRecord`, bounded); the host verifies the signature against its pinned leaf key itself |
 | glTF and GLB | `LoomGLTF`: a nesting-depth scan, Foundation JSON, then checked buffer reads; positions must be finite and within ±10⁹ (`ModelPreviewPayload.maxPositionMagnitude`, the bound Loom3D applies when it loads a payload) | A `ModelPreviewPayload` the host validates again |
@@ -119,7 +119,7 @@ The service refuses to answer unless it runs in an App Sandbox that cannot open 
 A host has inputs of its own that never reach the engine's parsers: its own JSON and property lists, network responses, media files outside Loom documents. They are outside this page's guarantee. A host that runs documents, plugins or media it did not ship should, for each such input:
 
 - read structured data that came from outside with `LoomJSON` (checked Swift, bounded) or in a sandboxed helper, rather than with Foundation's parsers in the app process;
-- decode images, models and compressed audio for plugins in a sandboxed helper and accept only the bounded payloads the engine validates again (`ModelPreviewPayload.decode`, `LoomAudioPayload.decode`);
+- decode images, models and compressed audio for plugins in a sandboxed helper and accept only the bounded payloads the engine validates again (`ModelPreviewPayload.decode`, `Pcm::parse` in Rust for sounds);
 - keep a list of what it still parses in its own process, with the size bound of each.
 
 ## Testing

@@ -1,6 +1,5 @@
 import XCTest
 @testable import LoomAudio
-import LoomAudioPayload
 import LoomCompiler
 @testable import LoomCore
 import LoomTelegram
@@ -212,8 +211,13 @@ final class AudioPluginTests: XCTestCase {
         func audioPayloadData(named name: String) -> Data? { data[name] }
     }
 
+    private func tone(_ frames: [UInt8]) -> Data {
+        let head: [UInt8] = Array("TGA1".utf8) + [1, 0, 1, 0, 0xc0, 0x5d, 0, 0] + frames + [0, 0]
+        return Data(head + (0..<Int(frames[1]) << 8 + Int(frames[0])).flatMap { _ in [0xcd, 0xcc, 0x4c, 0x3e] as [UInt8] })
+    }
+
     func testPluginSoundsComeFromTheirSourceOnly() throws {
-        let payload = LoomAudioPayload(sampleRate: 24000, channels: 1, frames: 2400, samples: [Float](repeating: 0.2, count: 2400)).encoded()
+        let payload = tone([0x60, 9])
         let sounds = Sounds(["jump.wav": payload])
         LoomAudio.register(name: "app-sound", clip: .mono(name: "app-sound", samples: [Float](repeating: 0.1, count: 4800)))
         defer { LoomAudio.unregister(name: "app-sound") }
@@ -236,7 +240,7 @@ final class AudioPluginTests: XCTestCase {
     }
 
     func testRejectsMalformedPluginPayloads() throws {
-        var bad = LoomAudioPayload(sampleRate: 24000, channels: 1, frames: 100, samples: [Float](repeating: 0.2, count: 100)).encoded()
+        var bad = tone([100, 0])
         bad[20] = 0xff
         bad[21] = 0xff
         bad[22] = 0xc0
